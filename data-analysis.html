@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据分析 Skill 工作流 · 案例 · 史可</title>
+<meta name="description" content="data_analysis_pro：Agent 语义判断 + 25 个确定性脚本 + JSON 工件契约 + 9 道硬 Gate。经碳酸锂产业链 6 主题实战审计暴露并修复 16 项缺陷。">
+<style>
+:root{
+  --paper:#F4F1E8; --card:#FBF9F3; --ink:#1A1A18; --soft:#6E695E; --faint:#9C9587;
+  --rule:#D9D2C2; --red:#A8442F;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",Songti,serif;
+  --sans:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.8 var(--sans);
+  background-image:radial-gradient(120% 60% at 50% -10%, #FCFAF4 0%, rgba(252,250,244,0) 60%);
+}
+a{color:inherit}
+main{max-width:1040px; margin:0 auto; padding:0 40px 96px}
+.bar{
+  display:flex; justify-content:space-between; align-items:baseline;
+  max-width:1040px; margin:0 auto; padding:26px 40px 0;
+  font-size:13px; letter-spacing:.14em; color:var(--faint);
+}
+.bar b{color:var(--ink); font-weight:700; letter-spacing:.06em}
+.bar a{text-decoration:none; border-bottom:1px solid var(--rule)}
+
+.lede{padding:56px 0 0; border-bottom:1px solid var(--rule)}
+.kicker{font-size:12.5px; letter-spacing:.2em; color:var(--red); margin:0 0 24px}
+h1{font-family:var(--serif); font-size:clamp(34px,5vw,58px); line-height:1.14; font-weight:700; margin:0 0 24px; letter-spacing:-.008em}
+h1 em{font-style:normal; color:var(--red)}
+.sub{font-size:17px; line-height:1.95; color:#39362F; max-width:42em; margin:0 0 38px}
+.sub b{font-weight:700}
+.figures{list-style:none; padding:22px 0 26px; margin:0; display:flex; flex-wrap:wrap; border-top:1px solid var(--rule)}
+.figures li{padding:0 26px; border-left:1px solid var(--rule)}
+.figures li:first-child{padding-left:0; border-left:0}
+.figures b{display:block; font:700 26px/1.3 var(--serif); font-variant-numeric:tabular-nums}
+.figures span{display:block; font-size:12px; letter-spacing:.1em; color:var(--faint); margin-top:3px}
+
+section{padding-top:66px}
+h2{font-size:14.5px; font-weight:700; letter-spacing:.2em; margin:0 0 24px; padding-top:14px; border-top:1px solid var(--ink)}
+h2>i{font-style:normal; color:var(--red); margin-right:12px}
+p{font-size:15.5px; line-height:1.9; color:#33302A}
+p b{font-weight:700}
+code{font-family:"Noto Sans Mono CJK SC",ui-monospace,monospace; font-size:12.5px; background:#EAE5D7; padding:1px 5px}
+
+.arch .scroll{overflow-x:auto; overflow-y:hidden; padding-bottom:6px}
+.arch svg{display:block; width:100%; min-width:760px; height:auto}
+.tw{overflow-x:auto; overflow-y:hidden}
+.hint{display:none}
+.arch figcaption{font-size:13px; color:var(--faint); margin-top:12px}
+
+table{width:100%; border-collapse:collapse; font-size:13.6px; font-family:var(--sans)}
+caption{caption-side:bottom; text-align:left; font-size:12.5px; color:var(--faint); padding-top:12px}
+th{text-align:left; font-weight:700; font-size:12px; letter-spacing:.1em; color:var(--faint); border-bottom:1px solid var(--ink); padding:0 10px 8px 0}
+td{border-bottom:1px solid var(--rule); padding:9px 10px 9px 0; vertical-align:top}
+td.mono{font-family:"Noto Sans Mono CJK SC",ui-monospace,monospace; font-size:12.5px; font-variant-numeric:tabular-nums}
+tr.hl td{background:#F0EBDB}
+
+.two{display:grid; grid-template-columns:1fr 1fr; gap:0 44px}
+.two h3{font-family:var(--serif); font-size:18px; margin:0 0 10px}
+.two ul{margin:0; padding-left:1.1em; font-size:14.8px; line-height:1.9; color:#33302A}
+.two li{margin-bottom:6px}
+
+.gates{display:grid; grid-template-columns:repeat(3,1fr); gap:14px 20px; margin-top:12px}
+.gate-card{background:var(--card); border:1px solid var(--rule); padding:14px 16px}
+.gate-card .g-head{display:flex; justify-content:space-between; font-size:12px; color:var(--red); letter-spacing:.1em; margin-bottom:4px}
+.gate-card b{display:block; font-family:var(--serif); font-size:15.5px; margin-bottom:4px}
+.gate-card p{margin:0; font-size:13px; line-height:1.65; color:var(--soft)}
+
+footer{margin-top:70px; padding-top:24px; border-top:1px solid var(--ink); font-size:14px; color:var(--soft)}
+footer p{margin:0 0 10px; font-size:14px}
+footer a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+footer a:hover{color:var(--red); border-color:var(--red)}
+footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-top:22px}
+
+@media screen and (max-width:860px){
+  main{padding:0 22px 64px} .bar{padding:20px 22px 0}
+  .two,.gates{grid-template-columns:1fr; gap:18px}
+  .figures li{padding:0 14px}
+  .figures b{font-size:21px}
+  table{font-size:12.4px; min-width:620px}
+  .hint{display:inline; color:var(--faint)}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><span><b>史可</b> · 案例 02</span><span><a href="index.html">← 项目总览</a></span></div>
+
+<main>
+
+  <div class="lede">
+    <p class="kicker">数据分析 Skill 工作流 · data_analysis_pro</p>
+    <h1>让数据 Agent 不猜口径、<br>不带泄漏、<em>不硬写结论</em></h1>
+    <p class="sub">
+      2026 年 3 月搭建初版后，因早期模型长链路指令遵循不稳而挂起；11 月随着新一代模型可用，用<b>碳酸锂产业链真实数据</b>（海关 203 行明细 + LC2701 期货 193 日 + 会员持仓 576 行）跑通六大主题实战审计，暴露出无泄漏拦截、时序用随机 KFold、空目录 Gate 放行等 <b>16 项真实缺陷</b>，随后彻底重构为「Agent 语义判断 + 25 个确定性脚本 + JSON 工件契约 + 9 道硬 Gate」。
+    </p>
+    <ul class="figures">
+      <li><b>25</b><span>确定性脚本</span></li>
+      <li><b>17</b><span>篇规范文档</span></li>
+      <li><b>4</b><span>条分析分支</span></li>
+      <li><b>16</b><span>项实战暴露缺陷</span></li>
+      <li><b>9</b><span>道硬 Gate 门禁</span></li>
+      <li><b>6</b><span>碳酸锂验证主题</span></li>
+    </ul>
+  </div>
+
+  <section class="arch">
+    <h2><i>壹</i>三层解耦：Agent 负责语义，脚本守住底线</h2>
+    <p>传统数据分析 Agent 容易把「问什么」和「怎么算」混在一段长脚本或自由对话里：跳过基线对比、把未来变量放进特征、对时间序列做随机抽样。重构后的核心原则是<b>判断与计算分离，阶段交接全部落成带 Schema 的 JSON 工件</b>（源码见 <a href="https://github.com/sk123qaq/useful_skill/tree/main/data_analysis_pro">useful_skill / data_analysis_pro</a>）。</p>
+    <figure style="margin:24px 0 0">
+      <div class="scroll">
+      <svg viewBox="0 0 1000 320" role="img" aria-label="契约化分析工作流：P1问题契约 → P2数据清单清洗 → P3特征风险确认 → P4路由 → P5四分支执行 → P6九道硬Gate与Report Lint">
+        <defs>
+          <style>
+            .bx{fill:#FBF9F3;stroke:#CFC7B5;stroke-width:1}
+            .bxr{fill:#FBF9F3;stroke:#A8442F;stroke-width:1.25}
+            .t{font-family:"Noto Serif CJK SC",serif;font-size:14px;fill:#1A1A18}
+            .s{font-family:"Noto Sans CJK SC",sans-serif;font-size:10px;fill:#8C8578}
+            .k{font-family:"Noto Sans CJK SC",sans-serif;font-size:10px;fill:#A8442F;letter-spacing:.14em}
+            .ar{fill:none;stroke:#B3AA97;stroke-width:1}
+          </style>
+          <marker id="ar" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L6,3 L0,6 z" fill="#B3AA97"/>
+          </marker>
+        </defs>
+
+        <text class="k" x="0" y="14">前置契约与风险拦截 · 任一阻断即停</text>
+        <g>
+          <rect class="bxr" x="0" y="28" width="215" height="72"/>
+          <text class="t" x="14" y="54">P1 分析契约</text>
+          <text class="s" x="14" y="75">contract.py → analysis_contract.json</text>
+          <text class="s" x="14" y="90">锁定 target / 粒度 / 停止条件</text>
+
+          <rect class="bx" x="255" y="28" width="215" height="72"/>
+          <text class="t" x="269" y="54">P2 显式加载与清洗</text>
+          <text class="s" x="269" y="75">io_router + clean.py（禁猜文件）</text>
+          <text class="s" x="269" y="90">显式选 Sheet / 跳 # 注释</text>
+
+          <rect class="bxr" x="510" y="28" width="225" height="72"/>
+          <text class="t" x="524" y="54">P3 特征泄漏扫描</text>
+          <text class="s" x="524" y="75">feature_risk.py scan + confirm</text>
+          <text class="s" x="524" y="90">hard_leakage / post_outcome 阻断</text>
+
+          <rect class="bx" x="775" y="28" width="215" height="72"/>
+          <text class="t" x="789" y="54">P4 路由决策</text>
+          <text class="s" x="789" y="75">route.py → route_decision.json</text>
+          <text class="s" x="789" y="90">Agent 写理由，只走一条分支</text>
+        </g>
+        <path class="ar" d="M215,64 H250" marker-end="url(#ar)"/>
+        <path class="ar" d="M470,64 H505" marker-end="url(#ar)"/>
+        <path class="ar" d="M735,64 H770" marker-end="url(#ar)"/>
+        <path class="ar" d="M882,100 V132 H105 V158" marker-end="url(#ar)"/>
+
+        <text class="k" x="0" y="148">P5 四分支执行 → P6 硬 Gate 准入与报告校验</text>
+        <g>
+          <rect class="bx" x="0" y="164" width="225" height="122"/>
+          <text class="t" x="14" y="190">描述 / 预测 / 因果 / 实验</text>
+          <text class="s" x="14" y="213">· describe.py（不做因果措辞）</text>
+          <text class="s" x="14" y="230">· split_plan + baseline_runner</text>
+          <text class="s" x="14" y="247">· causal_design + causal_analysis</text>
+          <text class="s" x="14" y="264">· experiment_analysis（SRM/功效）</text>
+
+          <rect class="bx" x="275" y="184" width="215" height="82"/>
+          <text class="t" x="289" y="210">Claim 登记表</text>
+          <text class="s" x="289" y="232">claim_registry.json</text>
+          <text class="s" x="289" y="248">每条结论绑定 supported_by 路径</text>
+
+          <rect class="bxr" x="540" y="184" width="215" height="82"/>
+          <text class="t" x="554" y="210">9 道硬 Gate 评审</text>
+          <text class="s" x="554" y="232">gate_evaluator.py → gate_review</text>
+          <text class="s" x="554" y="248">report-ready / exploratory / not_usable</text>
+
+          <rect class="bxr" x="805" y="184" width="185" height="82"/>
+          <text class="t" x="819" y="210">报告组装与 Lint</text>
+          <text class="s" x="819" y="232">report_bundle + report_lint</text>
+          <text class="s" x="819" y="248">越级或无证据直接退回</text>
+        </g>
+        <path class="ar" d="M225,225 H270" marker-end="url(#ar)"/>
+        <path class="ar" d="M490,225 H535" marker-end="url(#ar)"/>
+        <path class="ar" d="M755,225 H800" marker-end="url(#ar)"/>
+      </svg>
+      </div>
+      <figcaption><span class="hint">左右滑动看完整架构 · </span>红框步骤为确定性硬门禁：无契约、存在硬泄漏、时间倒流或无支撑工件时直接阻断。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><i>贰</i>真实数据审计：为什么把“工具堆”重写成契约工作流</h2>
+    <p>2026 年 11 月 10 日用真实碳酸锂数据（海关进出口 + 广期所 LC2701 日线 + 六家期货会员持仓）对初版 skill 跑了完整压力审计，共定位 <b>16 项真实工程缺陷</b>（其中 4 个 P0、6 个 P1、6 个 P2），并据此完成整套重构：</p>
+    <div class="tw">
+    <table>
+      <caption><span class="hint">左右滑动看全表 · </span>摘自审计与重构记录 <code>REDESIGN.md</code> 与 <code>锂分析_20261110/REPORT.md</code>。</caption>
+      <thead><tr><th>实战踩出的缺陷</th><th>初版表现（静默错误）</th><th>重构后的硬约束</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><b>P0 · 目标泄漏无拦截</b></td><td><code>next_ret_settle</code>、<code>gap_next</code> 等未来/派生列被直接纳入相关性与模型报告</td><td>新增 <code>feature_risk.py</code> 扫描未来列/结果后列/定义恒等式，Agent 必须逐列确认才放行</td></tr>
+        <tr class="hl"><td><b>P0 · 时序用随机 KFold</b></td><td><code>baseline_runner</code> 内部 <code>del time_col</code> 后直接走随机 <code>KFold(shuffle=True)</code></td><td>强制先建 <code>split_plan.json</code>，存在时间列时仅允许 temporal / expanding / rolling 切分</td></tr>
+        <tr class="hl"><td><b>P0 · 空目录 Gate 放行</b></td><td>空目录跑 <code>gate_evaluator</code>，<code>passed_gates=[]</code> 却返回最高级 <code>report-ready</code></td><td>9 道硬 Gate 实算工件：缺契约/基线/硬泄漏即 <code>not_usable</code>，不赢 dummy 降级 <code>exploratory</code></td></tr>
+        <tr><td><b>P1 · 加载器猜文件</b></td><td>目录输入自动选最大文件，结果读成 521 行编码对照表；Excel 只读首 Sheet 元数据；CSV <code>#</code> 注释崩</td><td>拆出 <code>io_router.py manifest</code> 只列候选、显式选 Sheet 与 <code>--comment "#"</code></td></tr>
+        <tr><td><b>P1 · 报告只拼固定文件名</b></td><td>忽略 <code>baseline_results.json</code>，却将未运行检验的结论写进正文</td><td>先写 <code>claim_registry.json</code>，<code>report_lint.py</code> 校验每条 claim 对应真实文件与证据等级</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>叁</i>碳酸锂产业链六主题实战产出（2026-11-10）</h2>
+    <p>在同一套真实业务数据（海关 2026 年 1–8 月进出口明细、LC2701 193 个交易日行情与 44 日仓单、6 会员 96 日持仓面板）上完成六主题交叉验证，每条结论均标出证据边界与不可推断范围：</p>
+    <div class="tw">
+    <table>
+      <thead><tr><th>主题</th><th>核心可复核结论</th><th>证据强度与边界</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. 进出口 LCE 平衡</b></td><td>净进口约 <b>71.6 万吨 LCE</b>（进口 74.2% 为锂辉石，出口 79.8% LCE / 93.2% 金额为电池）；出口单位 LCE 创汇为进口 <b>11.0 倍</b></td><td>中高（缺国内产量/库存，不做严格对外依存度；做 3×3 系数情景）</td></tr>
+        <tr><td><b>2. 进口成本 vs 期货</b></td><td>1–6 月进口套利窗口打开（1 月 +8.9 万元/吨），7 月归零、8 月仅剩 +0.4 万；9–11 月期货跌至 9.0 万后按 8 月篮子倒挂 <b>-1.0 / -4.5 / -5.5 万</b></td><td>中（成本为海关单位价值，未含关税港杂；锂辉石路线对加工费极敏感）</td></tr>
+        <tr><td><b>3. 出口价值梯度</b></td><td>电池出口 <b>116.7 万元/吨 LCE</b>，约为锂辉石进口单价（5.77 万）的 <b>20 倍</b>，但 8 月呈现「量增价减」</td><td>中（电池 LCE 折算系数 0.09 为假设主导，非锂制造价值占大头）</td></tr>
+        <tr class="hl"><td><b>4. 结算价–收盘价偏离</b></td><td>下跌日 88% 结算价高于收盘属机械伴生；「次日开盘低于结算」73.5% 不是交易优势；4 个信号对次日收盘收益均不显著，HAC <b>R²=0.003</b></td><td>高（172 个交易日；证伪伪信号，不硬写交易策略）</td></tr>
+        <tr><td><b>5. 六家会员持仓</b></td><td>价格跌 23% 期间六家合计仍净多 1.90 万手，按 10/13 估算净浮亏 <b>4.86 亿元</b>（多头主力逆势浮亏 vs 空头席位盈利）</td><td>中（仅 6 家样本、按持仓均价估算）</td></tr>
+        <tr class="hl"><td><b>6. 仓单–持仓–价格</b></td><td>仓单自 9/9 4.98 万手降至 10/29 1.70 万手（-62.8%）；水平值相关 0.94 为共同趋势，<b>日度差分相关仅 -0.07（p=0.64）</b>，无领先关系</td><td>中（控制趋势做差分检验，避免伪相关结论）</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>肆</i>九道硬 Gate 与三档证据等级</h2>
+    <div class="gates">
+      <div class="gate-card"><div class="g-head"><span>GATE 01–03</span><span>前置合规</span></div><b>契约 · 质量 · 泄漏</b><p>target 存在且时间/粒度锁定；样本 ≥30 行、缺失 ≤50%；全部特征人工确认标签且无硬泄漏。</p></div>
+      <div class="gate-card"><div class="g-head"><span>GATE 04–07</span><span>分支验证</span></div><b>切分 · 基线 · 因果 · 实验</b><p>时序严禁随机 KFold；预测须赢 dummy 且折间 CV≤0.2；因果缺假设降级；实验 SRM p≤0.001 停。</p></div>
+      <div class="gate-card"><div class="g-head"><span>GATE 08–09</span><span>交付准入</span></div><b>Claim 溯源 · Report Lint</b><p>每条结论的 <code>supported_by</code> 指向真实文件；报告用词不得越过 Gate 等级（report-ready / exploratory / not_usable）。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>源码：<a href="https://github.com/sk123qaq/useful_skill/tree/main/data_analysis_pro">useful_skill / data_analysis_pro</a>
+      · 其余案例：<a href="book-corpus/index.html">01 长文档混合检索与 AI 伴读</a> · <a href="video-pipeline.html">03 内容生产自动化流水线</a></p>
+    <p><a href="index.html">← 回到项目总览</a> · 史可 · 2026-11</p>
+    <p class="sign">数字取自 data_analysis_pro/REDESIGN.md（25 脚本、17 规范、9 道 Gate）与 锂分析_20261110/REPORT.md</p>
+  </footer>
+
+</main>
+</body>
+</html>

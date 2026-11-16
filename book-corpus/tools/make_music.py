@@ -15,13 +15,14 @@
 from __future__ import annotations
 
 import math
+import os
 import wave
 from pathlib import Path
 
 import numpy as np
 
 SR = 48_000
-DUR = 89.2  # 与 demo.mp4 等长，后面统一裁/补
+DUR = float(os.environ.get("DEMO_DUR") or 89.2)  # 与 demo.mp4 等长，可通过环境变量覆盖
 OUT = Path(__file__).resolve().parent / ".build" / "music.wav"
 
 # D 大调，四小节一循环；不追求进行感，只求不抢画面

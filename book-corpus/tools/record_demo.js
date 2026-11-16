@@ -1,15 +1,14 @@
-// 录一遍真实操作：打开本地跑着的实例，用假光标真的点，Playwright 原样录屏。
+// 录一遍新版 book-corpus 的真实操作：
+//   8773 统一入口 → 8771 正文伴读工作台（知识地图/术语/SVG图解/划词旁批）→ 8765 研究台（混合检索/SSE流式问书/引文回查）
 //
-//   node showcase/tools/record_demo.js            # 录片段
-//   bash showcase/tools/make_video.sh             # 拼成 demo.mp4
-//
-// 依赖 8771（四读）、8773（入口）、8765（问书）三个本地服务在跑。
-// 输出：showcase/tools/.build/clips/*.webm + marks.json（每个片段的时长与关键时间点）
+//   node book-corpus/tools/record_demo.js
+//   bash book-corpus/tools/make_video.sh
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
-const PW = '/home/colaqaq/.local/share/mise/installs/playwright/latest/node_modules/playwright';
+const PW = '/home/shike/open-design/node_modules/.pnpm/playwright@1.60.0/node_modules/playwright';
+const CHROME = '/usr/bin/google-chrome';
 const { chromium } = require(PW);
 
 const BUILD = path.join(__dirname, '.build');
@@ -21,7 +20,6 @@ const DEMO = 'http://127.0.0.1:8765/';
 
 const VIEW = { width: 1920, height: 1080 };
 
-// 假光标：一道朱红小点 + 点击涟漪（Playwright 不录真实指针）
 const CURSOR = () => {
   const boot = () => {
     if (!document.body) return setTimeout(boot, 12);
@@ -67,17 +65,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function spot(page, selector, nth = 0) {
   const loc = page.locator(selector).nth(nth);
-  // 滚到视口中线，免得落到吸顶栏底下点不着
-  await loc.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' })).catch(() => {});
-  await sleep(120);
+  await loc.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'center' })).catch(() => {});
+  await sleep(160);
   const box = await loc.boundingBox();
   if (!box) throw new Error('找不到可以点的位置：' + selector);
   return { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2) };
 }
 
-async function glide(page, x, y, steps = 26) {
+async function glide(page, x, y, steps = 24) {
   await page.mouse.move(x, y, { steps });
-  await sleep(220);
+  await sleep(180);
 }
 
 async function hoverTo(page, selector, nth = 0) {
@@ -86,7 +83,7 @@ async function hoverTo(page, selector, nth = 0) {
   return p;
 }
 
-async function clickAt(page, selector, nth = 0, after = 260) {
+async function clickAt(page, selector, nth = 0, after = 320) {
   const p = await hoverTo(page, selector, nth);
   await page.mouse.down();
   await sleep(70);
@@ -95,13 +92,13 @@ async function clickAt(page, selector, nth = 0, after = 260) {
   return p;
 }
 
-async function wheel(page, x, y, dy, times = 6, gap = 55) {
+async function wheel(page, x, y, dy, times = 5, gap = 60) {
   await page.mouse.move(x, y, { steps: 6 });
   for (let i = 0; i < times; i++) {
     await page.mouse.wheel(0, dy);
     await sleep(gap);
   }
-  await sleep(180);
+  await sleep(220);
 }
 
 async function still(page, name) {
@@ -142,146 +139,145 @@ async function recorder(browser, name, fn) {
 
 (async () => {
   fs.mkdirSync(CLIPS, { recursive: true });
+  fs.mkdirSync(SHOTS, { recursive: true });
   for (const f of fs.readdirSync(CLIPS)) fs.unlinkSync(path.join(CLIPS, f));
-  const browser = await chromium.launch();
+  for (const f of fs.readdirSync(SHOTS)) fs.unlinkSync(path.join(SHOTS, f));
+
+  const browser = await chromium.launch({ executablePath: CHROME });
   const marks = {};
-  const at = (marks, key, t0) => {
-    marks[key] = (Date.now() - t0) / 1000;
+  const at = (m, key, t0) => {
+    m[key] = (Date.now() - t0) / 1000;
   };
 
   // ---------------------------------------------------------------- 片头
   marks.title = await recorder(browser, 'card-title', async (page) => {
     await page.goto('file://' + path.join(__dirname, 'cards.html') + '?c=title');
     await page.waitForTimeout(260);
-    await sleep(4300);
+    await sleep(4200);
   });
 
-  // ---------------------------------------------------------------- 入口
+  // ---------------------------------------------------------------- 统一入口 8773
   marks.home = await recorder(browser, 'home', async (page) => {
     await page.goto(HOME, { waitUntil: 'load' });
-    await page.waitForTimeout(1400);
+    await page.waitForTimeout(1000);
     await hoverTo(page, '.row[data-key="1"]');
-    await sleep(950);
+    await sleep(750);
     await hoverTo(page, '.row[data-key="2"]');
-    await sleep(950);
+    await sleep(750);
     await hoverTo(page, '.row[data-key="3"]');
-    await sleep(950);
-    await hoverTo(page, 'a.read');
-    await sleep(900);
+    await sleep(750);
+    await hoverTo(page, '.admin');
+    await sleep(700);
   });
 
-  // ------------------------------------------ 书架 → 书页 → 工单 → 读本
+  // ------------------------------------------ 书架 → 书页 → 正文伴读工作台 8771
   marks.browse = await recorder(browser, 'browse', async (page, m, t0) => {
-    await page.goto(READING + '/', { waitUntil: 'load' });
-    await page.waitForTimeout(1800);
-
-    // 书架：扫一遍书脊
-    await page.mouse.move(1000, 640, { steps: 18 });
-    await sleep(320);
-    await page.mouse.move(700, 620, { steps: 26 });
-    await sleep(420);
-    await page.mouse.move(430, 590, { steps: 24 });
-    await sleep(620);
+    await page.goto(READING + '/', { waitUntil: 'networkidle' });
+    // 过滤非职场展示书目，确保录屏书墙仅展示经典文学/社科/科幻/历史等书目
+    await page.evaluate(async () => {
+      const badTitle = /BDSM|Erotic|Femdom|Sklavin|Crimson Kings|Fck|超害羞|高H|1V1/i;
+      const badSubj = /两性与情色|图册与写真|漫画与画集/;
+      const res = await fetch('/api/shelf').then((r) => r.json()).catch(() => ({ books: [] }));
+      const hiddenUids = new Set(
+        (res.books || [])
+          .filter((b) => badTitle.test(b.title || '') || (b.subjects || []).some((s) => badSubj.test(s)))
+          .map((b) => b.uid)
+      );
+      document.querySelectorAll('#shelf a.spine').forEach((a) => {
+        const uid = (a.getAttribute('href') || '').split('/').pop();
+        if (hiddenUids.has(uid) || badTitle.test(a.getAttribute('aria-label') || '')) a.remove();
+      });
+      document.querySelectorAll('#cat-body tr').forEach((tr) => {
+        const a = tr.querySelector('a[href*="/book/"]');
+        const uid = a ? a.getAttribute('href').split('/').pop() : '';
+        if (hiddenUids.has(uid) || badTitle.test(tr.innerText) || badSubj.test(tr.innerText)) tr.remove();
+      });
+    });
+    await page.waitForTimeout(1000);
     await still(page, '01-shelf');
-    await hoverTo(page, 'a.spine[href="/book/B0001"]');
-    await sleep(900);
-    at(m, 'shelfToBook', t0);
+
+    // 进入阿Q正传书页（B1957）
+    await hoverTo(page, 'a.spine[href="/book/B1957"]');
+    await sleep(650);
     await page.mouse.down();
     await sleep(70);
     await page.mouse.up();
-    await page.waitForURL(/\/book\/B0001/, { timeout: 15000 });
-    await page.waitForTimeout(1700);
+    await page.waitForURL(/\/book\/B1957/, { timeout: 15000 });
+    await page.waitForSelector('.ch-row', { timeout: 15000 });
+    await page.waitForTimeout(1100);
 
-    // 书页：章目里选第三章
-    await wheel(page, 960, 700, 200, 3, 60);
-    await sleep(360);
-    await hoverTo(page, '.ch-row[data-n="03"]');
-    await sleep(700);
-    await still(page, '02-book');
-    await clickAt(page, '.ch-row[data-n="03"]', 0, 460);
-    at(m, 'bookToChapter', t0);
-    const p = await spot(page, '.book-actions a[href*="/chapter/"]');
-    await glide(page, p.x, p.y, 20);
-    await sleep(520);
+    // 打开第三章《续优胜记略》：100% 原文直出
+    await hoverTo(page, '.ch-row[href="/chapter/B1957/03"]');
+    await sleep(650);
     await page.mouse.down();
     await sleep(70);
     await page.mouse.up();
-    await page.waitForURL(/\/chapter\/B0001\/03/, { timeout: 15000 });
-    await page.waitForTimeout(1500);
+    await page.waitForURL(/\/chapter\/B1957\/03/, { timeout: 15000 });
+    await page.waitForSelector('#btn-map', { timeout: 15000 });
+    await page.waitForTimeout(900);
 
-    // 工单：切块 + 四档配额
-    await still(page, '03-chapter');
-    await wheel(page, 900, 700, 150, 2, 70);
-    await sleep(560);
-    await hoverTo(page, 'a[href="/reader/B0001/03?tier=standard"]');
-    await sleep(820);
-    at(m, 'chapterToReader', t0);
-    await page.mouse.down();
-    await sleep(70);
-    await page.mouse.up();
-    await page.waitForURL(/\/reader\/B0001\/03/, { timeout: 15000 });
-    await page.waitForTimeout(1700);
+    // 展开全章知识地图与核心术语
+    await clickAt(page, '#btn-map', 0, 500);
+    await clickAt(page, '#btn-terms', 0, 700);
+    await still(page, '02-workbench-map');
 
-    // 读本：标准本 → 旁注 → 深读 → 只看原文 → 回标准
-    await still(page, '04-reader-standard');
-    await wheel(page, 1000, 700, 230, 4, 60);
-    await sleep(560);
-    await still(page, '05-reader-notes');
-    await clickAt(page, '[data-tier-tab="deep"]', 0, 900);
-    await still(page, '06-reader-deep');
-    await wheel(page, 1000, 700, 260, 3, 60);
-    await sleep(460);
-    await clickAt(page, '#only-btn', 0, 900);
-    await still(page, '07-reader-source');
-    await wheel(page, 1000, 700, 240, 3, 60);
-    await sleep(340);
-    await clickAt(page, '#only-btn', 0, 600);
-    await clickAt(page, '[data-tier-tab="standard"]', 0, 700);
-    await sleep(700);
+    // 点击地图节点跳转到 B03，展示已钉住的 B02「拆解前提」与 B16 纯 SVG 关系图
+    await clickAt(page, '.map-node[data-jump="B03"]', 0, 1200);
+    await hoverTo(page, '#blk-B16 .assist-svg');
+    await sleep(1400);
+    await still(page, '03-workbench-svg');
+
+    // 在 B03 点击段尾 ✦ 唤起随文工具条，并点击「讲人话举例」触发右侧伴读抽屉实时流式生成
+    await clickAt(page, '[data-trigger="B03"]', 0, 700);
+    at(m, 'explainAt', t0);
+    await clickAt(page, '#selection-bar [data-action="explain"]', 0, 0);
+    const tExp = Date.now();
+    await page.waitForFunction(() => {
+      const btn = document.getElementById('btn-pin');
+      const ans = document.getElementById('drawer-answer');
+      return btn && !btn.disabled && ans && ans.innerText.trim().length > 20;
+    }, null, { timeout: 120000 });
+    at(m, 'explainDoneAt', t0);
+    m.explainWall = (Date.now() - tExp) / 1000;
+    await sleep(2200);
   });
 
-  // ---------------------------------------------------------------- 问书
+  // ---------------------------------------------------------------- 研究台 8765：混合检索 + SSE 流式问书 + 引文回查
   marks.ask = await recorder(browser, 'ask', async (page, m, t0) => {
     await page.goto(DEMO, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(1400);
+    await page.waitForTimeout(900);
+    const newBtn = await page.$('#new-session');
+    if (newBtn && await newBtn.isVisible()) {
+      await clickAt(page, '#new-session', 0, 400);
+    }
     const q = '《阿Q正传》里，阿Q在未庄的「精神胜利法」具体有哪几种表现？';
-    await clickAt(page, '#q', 0, 320);
-    await page.keyboard.type(q, { delay: 62 });
-    await sleep(650);
+    await clickAt(page, '#q', 0, 260);
+    await page.keyboard.type(q, { delay: 48 });
+    await sleep(450);
     await clickAt(page, '#send', 0, 0);
     at(m, 'sendAt', t0);
-    // 真实等真实回答，不快进、不改时长
-    const started = Date.now();
-    let ready = false;
-    while (Date.now() - started < 240000) {
-      ready = await page.evaluate(() => {
-        const ev = document.querySelector('.evidences .ev');
-        const busy = document.querySelector('#send[disabled], #send[aria-busy="true"]');
-        return !!ev && !busy;
-      });
-      if (ready) break;
-      await page.waitForTimeout(500);
-    }
-    if (!ready) throw new Error('回答没等到（超过 4 分钟）');
+
+    // 等真实检索 + SSE 回答完成 + 引文回查通过
+    await page.waitForFunction(() => {
+      return /检索\s*[0-9.]+\s*s\s*·\s*回答\s*[0-9.]+\s*s/.test(document.body.innerText);
+    }, null, { timeout: 240000 });
     at(m, 'answerAt', t0);
-    m.elapsed = await page.evaluate(() => {
-      const hit = document.body.innerText.match(/回答\s*([0-9.]+)\s*s/);
-      return hit ? hit[1] : '';
+    const meta = await page.evaluate(() => {
+      const hit = document.body.innerText.match(/检索\s*([0-9.]+)\s*s\s*·\s*回答\s*([0-9.]+)\s*s/);
+      return hit ? { search: hit[1], answer: hit[2] } : { search: '', answer: '' };
     });
-    await page.waitForTimeout(1600);
-    await still(page, '08-answer');
-    await wheel(page, 900, 700, 280, 3, 65);
-    await sleep(700);
-    await hoverTo(page, '.evidences .ev[data-cite="2"]');
+    m.searchSec = meta.search;
+    m.answerSec = meta.answer;
+
+    await sleep(1100);
+    // 展开 5 阶段检索进度条展示混合检索/打分/书卡耗时的真实明细
+    await clickAt(page, '.strip-bar', 0, 1400);
+    await clickAt(page, '.strip-bar', 0, 600);
+    // 滚一点回答区，确保右栏已高亮命中行
+    await wheel(page, 900, 700, 180, 3, 60);
     await sleep(900);
-    at(m, 'askEnd', t0);
-    await page.mouse.down();
-    await sleep(70);
-    await page.mouse.up();
-    await page.waitForTimeout(1700);
-    await still(page, '09-citation');
-    await wheel(page, 1600, 700, 240, 3, 65);
-    await sleep(1500);
+    await still(page, '04-qa-citation');
+    await sleep(1200);
   });
 
   // ---------------------------------------------------------------- 片尾

@@ -1,15 +1,16 @@
-// 把本地跑着的几套页面导出成可以离线点开的静态样例。
+// 把本地跑着的几套新版页面导出成可以离线点开的静态样例。
 //
-//   node showcase/tools/export_pages.js
+//   SESSION_ID=fac1e21a51a7 node book-corpus/tools/export_pages.js
 //
-// 需要这些服务在本地跑着（都只绑 127.0.0.1）：
-//   8771 四读 reading   8773 统一入口 home   8765 检索/问书 demo
-// 只导出公有领域的《阿Q正传》（B0001，鲁迅，9 章），其余书一律不进样例。
+// 需要本地服务在跑（只绑 127.0.0.1）：
+//   8771 正文伴读工作台   8773 统一入口   8765 检索/流式问答
+// 只导出公有领域的《阿Q正传》（B1957，鲁迅，9 章），其余书正文不进样例。
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
-const PW = '/home/colaqaq/.local/share/mise/installs/playwright/latest/node_modules/playwright';
+const PW = '/home/shike/open-design/node_modules/.pnpm/playwright@1.60.0/node_modules/playwright';
+const CHROME = '/usr/bin/google-chrome';
 const { chromium } = require(PW);
 
 const OUT = path.join(__dirname, '..', 'pages');
@@ -18,11 +19,9 @@ const READING = 'http://127.0.0.1:8771';
 const HOME = 'http://127.0.0.1:8773';
 const DEMO = 'http://127.0.0.1:8765';
 
-const BOOK = 'B0001';
+const BOOK = 'B1957';
 const CHAPTERS = ['01', '02', '03', '04', '05', '06', '07', '08', '09'];
 
-// ---------------------------------------------------------------- 路由映射
-// 静态样例里哪些路由存在（其余内链一律变成「这一页没有导出」）
 const ROUTES = new Map();
 const add = (from, to) => ROUTES.set(from, to);
 
@@ -30,7 +29,6 @@ add(READING + '/', 'shelf.html');
 add(READING + '/catalog', 'catalog.html');
 add(READING + '/book/' + BOOK, 'book-' + BOOK + '.html');
 for (const nn of CHAPTERS) {
-  add(READING + '/reader/' + BOOK + '/' + nn, 'reader-' + BOOK + '-' + nn + '.html');
   add(READING + '/chapter/' + BOOK + '/' + nn, 'chapter-' + BOOK + '-' + nn + '.html');
 }
 add(HOME + '/', 'home.html');
@@ -51,26 +49,96 @@ const DEAD_JS = `
   box.id = 'dead-toast';
   document.body.appendChild(box);
   var timer = 0;
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('[data-dead]');
-    if (!a) return;
-    e.preventDefault();
-    box.textContent = '静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出';
+  function showToast(msg) {
+    box.textContent = msg;
     box.classList.add('on');
     clearTimeout(timer);
     timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-dead]');
+    if (a) {
+      e.preventDefault();
+      showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
+      return;
+    }
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+    // 伴读页离线交互：知识地图 / 术语 / 旁批 / 抽屉 / 节点跳转
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms') {
+      var drawer = document.getElementById('map-drawer');
+      if (drawer) {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!on));
+        var mapOn = document.getElementById('btn-map')?.getAttribute('aria-pressed') === 'true';
+        var termOn = document.getElementById('btn-terms')?.getAttribute('aria-pressed') === 'true';
+        drawer.hidden = !(mapOn || termOn);
+        var secs = drawer.querySelector('.map-sections');
+        var terms = drawer.querySelector('.term-pills');
+        if (secs) secs.style.display = mapOn ? '' : 'none';
+        if (terms) terms.style.display = termOn ? '' : 'none';
+      }
+      return;
+    }
+    if (btn.id === 'btn-toggle-pins') {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      document.body.classList.toggle('hide-pins', on);
+      return;
+    }
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-close') {
+      var dr = document.getElementById('assist-drawer');
+      var grid = document.getElementById('wb-grid');
+      if (dr && grid) {
+        var open = btn.id === 'btn-drawer' ? dr.hidden : false;
+        dr.hidden = !open;
+        grid.classList.toggle('has-drawer', open);
+        document.getElementById('btn-drawer')?.setAttribute('aria-pressed', String(open));
+      }
+      return;
+    }
+    if (btn.hasAttribute('data-jump')) {
+      var bid = btn.getAttribute('data-jump');
+      var el = bid && document.getElementById('blk-' + bid);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash');
+        setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+      }
+      return;
+    }
+    // 问书页离线交互：展开/收起 5 阶段条、折叠单行、原文抽屉开关
+    if (btn.classList.contains('strip-bar')) {
+      var st = document.getElementById('stages');
+      if (st) {
+        var isOpen = st.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      }
+      return;
+    }
+    if (btn.classList.contains('stage-row-head')) {
+      var row = btn.closest('.stage-row');
+      if (row) row.classList.toggle('is-open');
+      return;
+    }
+    if (btn.id === 'drawer-toggle') {
+      var dr = document.getElementById('drawer');
+      if (dr) dr.classList.toggle('is-collapsed');
+      return;
+    }
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .think-opt, [data-reanswer]')) {
+      e.preventDefault();
+      showToast('静态样例 · 在线模型调用需本地运行服务');
+    }
   }, true);
 })();
 `;
 
 function rewriteLinks(html, base) {
-  // 资产（<link rel=stylesheet>、图片、字体）先落到本地 pages/assets/：必须在导航重写之前，
-  // 否则 /assets/app.css 会被当成没导出的页面改写成 data-dead，整站就丢了样式。
   html = html.replace(
     /(href|src)="(?:https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?)?\/(assets\/[^"]+|style\.css|session\.css)"/g,
     (whole, attr, p) => attr + '="assets/' + p.replace(/^assets\//, '') + '"',
   );
-  // 再把绝对地址换成 path/query 形式方便统一处理
   for (const origin of [READING, HOME, DEMO]) {
     html = html.split('href="' + origin + '"').join('href="' + origin + '/"');
   }
@@ -90,18 +158,12 @@ function rewriteLinks(html, base) {
       const label = url.pathname === '/' ? '首页' : '「' + url.pathname + '」';
       return 'href="#" data-dead="' + label.replace(/"/g, '&quot;') + '"';
     }
-    return whole; // 外链保持原样
+    return whole;
   });
 }
 
-// 静态包里没有后端，也没有 /session.js、/common.js 这些外链脚本：
-// 一律去掉带 src 的 <script>；内联脚本按需保留（读本页的四档切换就是内联的）。
-function stripScripts(html, opts) {
-  const keepInline = !!(opts && opts.keepInline);
-  return html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (whole, attrs) => {
-    if (/\bsrc\s*=/.test(attrs)) return '';
-    return keepInline ? whole : '';
-  });
+function stripScripts(html) {
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
 }
 
 function injectDeadLink(html) {
@@ -110,8 +172,6 @@ function injectDeadLink(html) {
     .replace('</body>', '<script>' + DEAD_JS + '</script></body>');
 }
 
-// 会话存档里带着检索过程的原文片段（best_text / snippet / text …），其中不少来自有版权的书。
-// 静态包只留开头一小截做示意，其余截掉——不把整段别人的正文分发出去。
 function scrubTraces(html) {
   return html.replace(/"(best_text|hit_text|snippet|text)"\s*:\s*"((?:[^"\\]|\\.)*)"/g, (whole, key, val) => {
     const plain = val.replace(/\\n/g, ' ').replace(/\\"/g, '"');
@@ -120,9 +180,10 @@ function scrubTraces(html) {
   });
 }
 
-// 首页右栏的「今日日课」引当期原文（有版权）：静态包里换成一句说明
 async function prepHome(p) {
   await p.evaluate(() => {
+    const readDesc = document.querySelector('a.row[data-key="2"] .desc');
+    if (readDesc) readDesc.textContent = '100% 完整正文直出，按需展开知识地图与划词伴读。';
     const slip = document.querySelector('aside .slip');
     if (slip) {
       slip.innerHTML =
@@ -135,24 +196,42 @@ async function prepHome(p) {
   });
 }
 
+async function cleanShelfDom(p) {
+  await p.evaluate(async () => {
+    const badTitle = /BDSM|Erotic|Femdom|Sklavin|Crimson Kings|Fck|超害羞|高H|1V1/i;
+    const badSubj = /两性与情色|图册与写真|漫画与画集/;
+    const res = await fetch('/api/shelf').then((r) => r.json()).catch(() => ({ books: [] }));
+    const hiddenUids = new Set(
+      (res.books || [])
+        .filter((b) => badTitle.test(b.title || '') || (b.subjects || []).some((s) => badSubj.test(s)))
+        .map((b) => b.uid)
+    );
+    document.querySelectorAll('#shelf a.spine').forEach((a) => {
+      const uid = (a.getAttribute('href') || '').split('/').pop();
+      if (hiddenUids.has(uid) || badTitle.test(a.getAttribute('aria-label') || '')) a.remove();
+    });
+    document.querySelectorAll('#cat-body tr, #results tr, .cat-card').forEach((el) => {
+      const a = el.querySelector('a[href*="/book/"]');
+      const uid = a ? a.getAttribute('href').split('/').pop() : '';
+      if (hiddenUids.has(uid) || badTitle.test(el.innerText) || badSubj.test(el.innerText)) el.remove();
+    });
+    document.querySelectorAll('#filters button, #chips button').forEach((b) => {
+      if (badSubj.test(b.innerText)) b.remove();
+    });
+  });
+}
+
 async function save(page, url, out, opts) {
-  const o = Object.assign({ keepInline: false, settle: 500, prep: null }, opts);
+  const o = Object.assign({ settle: 600, prep: null }, opts);
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.waitForTimeout(o.settle);
   if (o.prep) await o.prep(page);
   let html = await page.content();
-  html = stripScripts(html, o);
+  html = stripScripts(html);
   html = rewriteLinks(html, url);
   html = scrubTraces(html);
   html = injectDeadLink(html);
-  // 资产指向本地
   html = html.replace(/(href|src)="\/assets\/([^"]+)"/g, '$1="assets/$2"');
-  // 还没出片的章，读本页是「这一章还没有生成读本」的空页：不导出，链到它的地方按死链处理
-  if (/^reader-/.test(out) && /还没有生成读本|还没有读本/.test(html)) {
-    try { fs.unlinkSync(path.join(OUT, out)); } catch (e) {}
-    console.log('  ' + out.padEnd(28) + '跳过（该章未出片）');
-    return;
-  }
   fs.writeFileSync(path.join(OUT, out), html);
   const size = (fs.statSync(path.join(OUT, out)).size / 1024).toFixed(0);
   console.log('  ' + out.padEnd(28) + size + ' KB');
@@ -161,7 +240,7 @@ async function save(page, url, out, opts) {
 async function grabAssets() {
   fs.mkdirSync(ASSETS, { recursive: true });
   let n = 0;
-  for (const name of ['tokens.css', 'app.css', 'pages.css', 'theme.css', 'home.css', 'style.css']) {
+  for (const name of ['tokens.css', 'app.css', 'pages.css', 'theme.css', 'workbench.css', 'home.css', 'style.css']) {
     const res = await fetch(READING + '/assets/' + name).catch(() => null);
     const res2 = res && res.ok ? res : await fetch(HOME + '/' + name).catch(() => null);
     const use = res && res.ok ? res : res2;
@@ -169,7 +248,6 @@ async function grabAssets() {
     fs.writeFileSync(path.join(ASSETS, name), Buffer.from(await use.arrayBuffer()));
     n++;
   }
-  // 问书页的样式表挂在 /session.css（不在 /assets/ 下）
   for (const [url, name] of [[DEMO + '/session.css', 'session.css']]) {
     const res = await fetch(url).catch(() => null);
     if (!res || !res.ok) continue;
@@ -181,51 +259,42 @@ async function grabAssets() {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  console.log('导出静态页面 →', OUT);
+  // 清理旧版残留静态页
+  for (const f of fs.readdirSync(OUT)) {
+    if (/^(reader-|chapter-B0001|book-B0001)/.test(f)) {
+      fs.unlinkSync(path.join(OUT, f));
+    }
+  }
+  console.log('导出新版静态页面 →', OUT);
   await grabAssets();
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: CHROME });
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
 
-  // 首页：服务端渲染，无脚本
   await save(page, HOME + '/', 'home.html', { settle: 400, prep: prepHome });
+  await save(page, READING + '/', 'shelf.html', { settle: 1200, prep: cleanShelfDom });
+  await save(page, READING + '/catalog', 'catalog.html', { settle: 1000, prep: cleanShelfDom });
+  await save(page, READING + '/book/' + BOOK, 'book-' + BOOK + '.html', { settle: 900 });
 
-  // 书架 / 书目 / 书页：客户端渲染，保存 DOM 后必须剔除脚本
-  await save(page, READING + '/', 'shelf.html', { settle: 1200 });
-  await save(page, READING + '/catalog', 'catalog.html', { settle: 900 });
-  await save(page, READING + '/book/' + BOOK, 'book-' + BOOK + '.html', {
-    settle: 900,
-    
-  });
-
-  // 阅读页：CSS 与切换逻辑全内联，原样保留（离线仍能四档切换、只看原文）
-  for (const nn of CHAPTERS) {
-    await save(page, READING + '/reader/' + BOOK + '/' + nn + '?tier=standard', 'reader-' + BOOK + '-' + nn + '.html', {
-      settle: 700,
-      keepInline: true,
-    });
-  }
-  // 章节工单：
   for (const nn of CHAPTERS) {
     await save(page, READING + '/chapter/' + BOOK + '/' + nn, 'chapter-' + BOOK + '-' + nn + '.html', {
-      settle: 800,
-      
+      settle: 700,
+      prep: nn === '03' ? async (p) => {
+        await p.click('#btn-map').catch(() => {});
+        await p.click('#btn-terms').catch(() => {});
+        await p.waitForTimeout(300);
+      } : null,
     });
   }
 
-  // 问书：一个有真实回答的会话（从本地会话存档打开，不再调模型）
-  const sid = process.env.SESSION_ID || '';
-  if (sid) {
-    await save(page, DEMO + '/?session=' + encodeURIComponent(sid), 'answer.html', {
-      settle: 1500,
-      prep: async (p) => {
-        await p.waitForSelector('text=本轮依据', { timeout: 20000 }).catch(() => {});
-        await p.evaluate(() => window.scrollTo(0, 0));
-      },
-    });
-  } else {
-    console.log('  answer.html 跳过：没有传 SESSION_ID=');
-  }
+  const sid = process.env.SESSION_ID || 'fac1e21a51a7';
+  await save(page, DEMO + '/?session=' + encodeURIComponent(sid), 'answer.html', {
+    settle: 1400,
+    prep: async (p) => {
+      await p.waitForSelector('.answer-body, .answer, .cite', { timeout: 15000 }).catch(() => {});
+      await p.evaluate(() => window.scrollTo(0, 0));
+    },
+  });
 
   await browser.close();
   console.log('完成。');

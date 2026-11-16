@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>第六章 从中兴到末路 · 阿Q正传</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/workbench.css">
+<style>
+#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:99;
+  padding:10px 18px;border-radius:2px;background:#211e1a;color:#f3f0e7;font-size:13px;
+  letter-spacing:.04em;opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+#dead-toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="shelf.html"><span class="marks"><i></i><i></i><i></i></span>分层读</a>
+  <label class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+    <input id="top-q" placeholder="搜书名、作者、分类或章名" aria-label="搜索">
+    <span class="kbd">/</span>
+  </label>
+  <nav class="nav">
+    <a href="shelf.html">书架</a>
+    <a href="catalog.html">书目</a>
+    <a href="#" data-dead="「/records」">操作日志</a>
+  </nav>
+  <button class="icon-btn theme-btn" data-theme-toggle="" aria-label="切换冷纸版" title="当前暖纸版，点击切换冷纸" aria-pressed="false">
+    <span class="when-warm">冷纸</span><span class="when-cold">暖纸</span>
+  </button>
+  <button class="icon-btn" id="night" aria-label="切换夜读" title="夜读" aria-pressed="false">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"></path></svg>
+  </button>
+</header>
+
+<main class="wb-shell">
+  <div class="crumb" id="crumb"><a href="shelf.html">书架</a><i>/</i><a href="book-B1957.html">阿Q正传</a><i>/</i><span>第 06 章</span></div>
+  <div id="wb-root"><section class="wb-head"><div><div class="eyebrow">阿Q正传 · 文学</div><h1>第六章 从中兴到末路</h1><div class="wb-sub">2,665 字 · 35 个原文块 · 约 6 分钟 · 100% 完整正文直出</div></div><div><a class="btn btn-ghost" href="#" data-dead="「/records」">本章日志 →</a></div></section><div class="wb-toolbar" id="wb-toolbar"><button type="button" class="wb-btn" id="btn-map" aria-pressed="false">知识地图</button><button type="button" class="wb-btn" id="btn-terms" aria-pressed="false">核心术语</button><span class="wb-sep"></span><button type="button" class="wb-btn" id="btn-toggle-pins" aria-pressed="true">旁批 <b id="pin-count">0</b></button><button type="button" class="wb-btn" id="btn-model-box" aria-pressed="false">模型设置</button><span class="wb-spacer"></span><span class="wb-sub" style="font-size:11.5px">提示：拖选任意正文或点段尾 ✦ 唤起图解 / 讲人话 / 翻译 / 拆前提</span><button type="button" class="wb-btn" id="btn-drawer" aria-pressed="false">伴读抽屉</button></div><div class="wb-top-drawer" id="model-box" hidden=""><div class="model-row"><label class="model-field"><span>模型</span><input id="model-input" list="model-options" value="deepseek-v4.1-flash" spellcheck="false" autocomplete="off"></label><label class="model-field effort"><span>推理</span><select id="effort-select"><option value="max">max</option><option value="high" selected="">high</option><option value="medium">medium</option><option value="low">low</option></select></label><datalist id="model-options"><option value="deepseek-v4.1-flash"></option><option value="glm-5.3-flash"></option></datalist></div><p class="model-note">默认 deepseek-v4.1-flash · high；修改后用于伴读与知识地图。</p></div><div class="wb-top-drawer" id="map-drawer" hidden=""></div><div class="wb-grid" id="wb-grid"><article class="reader-column"><div class="reader-body" id="reader-body"><div class="reader-block" id="blk-B01" data-block="B01" data-kind="paragraph"><p>在未庄再看见阿Q出现的时候，是刚过了这年的中秋。人们都惊异，说是阿Q回来了，于是又回上去想道，他先前那里去了呢？阿Q前几回的上城，大抵早就兴高采烈的对人说，但这一次却并不，所以也没有一个人留心到。他或者也曾告诉过管土谷祠的老头子，然而未庄老例，只有赵太爷钱太爷和秀才大爷上城才算一件事。假洋鬼子尚且不足数，何况是阿Q：因此老头子也就不替他宣传，而未庄的社会上也就无从知道了。</p><button type="button" class="blk-trigger" data-trigger="B01" title="对第 B01 段伴读">✦</button></div><div class="reader-block" id="blk-B02" data-block="B02" data-kind="paragraph"><p>但阿Q这回的回来，却与先前大不同，确乎很值得惊异。天色将黑，他睡眼蒙胧的在酒店门前出现了，他走近柜台，从腰间伸出手来，满把是银的和铜的，在柜上一扔说，“现钱！打酒来！”穿的是新夹袄，看去腰间还挂着一个大搭连，沉钿钿的将裤带坠成了很弯很弯的弧线。未庄老例，看见略有些醒目的人物，是与其慢也宁敬的，现在虽然明知道是阿Q，但因为和破夹袄的阿Q有些两样了，古人云，“士别三日便当刮目相待” ，所以堂倌，掌柜，酒客，路人，便自然显出一种凝而且敬的形态来。掌柜既先之以点头，又继之以谈话：“豁，阿Q，你回来了！”</p><button type="button" class="blk-trigger" data-trigger="B02" title="对第 B02 段伴读">✦</button></div><div class="reader-block" id="blk-B03" data-block="B03" data-kind="paragraph"><p>“回来了。”</p><button type="button" class="blk-trigger" data-trigger="B03" title="对第 B03 段伴读">✦</button></div><div class="reader-block" id="blk-B04" data-block="B04" data-kind="paragraph"><p>“发财发财，你是——在……”</p><button type="button" class="blk-trigger" data-trigger="B04" title="对第 B04 段伴读">✦</button></div><div class="reader-block" id="blk-B05" data-block="B05" data-kind="paragraph"><p>“上城去了！”</p><button type="button" class="blk-trigger" data-trigger="B05" title="对第 B05 段伴读">✦</button></div><div class="reader-block" id="blk-B06" data-block="B06" data-kind="paragraph"><p>这一件新闻，第二天便传遍了全未庄。人人都愿意知道现钱和新夹袄的阿Q的中兴史，所以在酒店里，茶馆里，庙檐下，便渐渐的探听出来了。这结果，是阿Q得了新敬畏。</p><button type="button" class="blk-trigger" data-trigger="B06" title="对第 B06 段伴读">✦</button></div><div class="reader-block" id="blk-B07" data-block="B07" data-kind="paragraph"><p>据阿Q说，他是在举人老爷家里帮忙。这一节，听的人都肃然了。这老爷本姓白，但因为合城里只有他一个举人，所以不必再冠姓，说起举人来就是他。这也不独在未庄是如此，便是一百里方圆之内也都如此，人们几乎多以为他的姓名就叫举人老爷的了。在这人的府上帮忙，那当然是可敬的。但据阿Q又说，他却不高兴再帮忙了，因为这举人老爷实在太“妈妈的”了。这一节，听的人都叹息而且快意，因为阿Q本不配在举人老爷家里帮忙，而不帮忙是可惜的。</p><button type="button" class="blk-trigger" data-trigger="B07" title="对第 B07 段伴读">✦</button></div><div class="reader-block" id="blk-B08" data-block="B08" data-kind="paragraph"><p>据阿Q说，他的回来，似乎也由于不满意城里人，这就在他们将长凳称为条凳，而且煎鱼用葱丝，加以最近观察所得的缺点，是女人的走路也扭得不很好。然而也偶有大可佩服的地方，即如未庄的乡下人不过打三十二张的竹牌 ，只有假洋鬼子能够叉“麻酱”，城里却连小乌龟子都叉得精熟的。什么假洋鬼子，只要放在城里的十几岁的小乌龟子的手里，也就立刻是“小鬼见阎王”。这一节，听的人都赧然了。</p><button type="button" class="blk-trigger" data-trigger="B08" title="对第 B08 段伴读">✦</button></div><div class="reader-block" id="blk-B09" data-block="B09" data-kind="paragraph"><p>“你们可看见过杀头么？”阿Q说，“咳，好看。杀革命党。唉，好看好看，……”</p><button type="button" class="blk-trigger" data-trigger="B09" title="对第 B09 段伴读">✦</button></div><div class="reader-block" id="blk-B10" data-block="B10" data-kind="paragraph"><p>他摇摇头，将唾沫飞在正对面的赵司晨的脸上。这一节，听的人都凛然了。但阿Q又四面一看，忽然扬起右手，照着伸长脖子听得出神的王胡的后项窝上直劈下去道：“嚓！”</p><button type="button" class="blk-trigger" data-trigger="B10" title="对第 B10 段伴读">✦</button></div><div class="reader-block" id="blk-B11" data-block="B11" data-kind="paragraph"><p>王胡惊得一跳，同时电光石火似的赶快缩了头，而听的人又都悚然而且欣然了。</p><button type="button" class="blk-trigger" data-trigger="B11" title="对第 B11 段伴读">✦</button></div><div class="reader-block" id="blk-B12" data-block="B12" data-kind="paragraph"><p>从此王胡瘟头瘟脑的许多日，并且再不敢走近阿Q的身边；别的人也一样。</p><button type="button" class="blk-trigger" data-trigger="B12" title="对第 B12 段伴读">✦</button></div><div class="reader-block" id="blk-B13" data-block="B13" data-kind="paragraph"><p>阿Q这时在未庄人眼楮里的地位，虽不敢说超过赵太爷，但谓之差不多，大约也就没有什么语病的了。</p><button type="button" class="blk-trigger" data-trigger="B13" title="对第 B13 段伴读">✦</button></div><div class="reader-block" id="blk-B14" data-block="B14" data-kind="paragraph"><p>然而不多久，这阿Q的大名忽又传遍了未庄的闺中。虽然未庄只有钱赵两姓是大屋，此外十之九都是浅闺，但闺中究竟是闺中，所以也算得一件神异。女人们见面时一定说，邹七嫂在阿Q那里买了一条蓝绸裙，旧固然是旧的，但只化了九角钱。还有赵白眼的母亲，——一说是赵司晨的母亲，待考，——也买了一件孩子穿的大红洋纱衫，七成新，只用三百大钱九二串 。于是伊们都眼巴巴的想见阿Q，缺绸裙的想问他买绸裙，要洋纱衫的想问他买洋纱衫，不但见了不逃避，有时阿Q已经走过了，也还要追上去叫住他，问道：“阿Q，你还有绸裙么？没有？纱衫也要的，有罢？”</p><button type="button" class="blk-trigger" data-trigger="B14" title="对第 B14 段伴读">✦</button></div><div class="reader-block" id="blk-B15" data-block="B15" data-kind="paragraph"><p>后来这终于从浅闺传进深闺里去了。因为邹七嫂得意之余，将伊的绸裙请赵太太去鉴赏，赵太太又告诉了赵太爷而且着实恭维了一番。赵太爷便在晚饭桌上，和秀才大爷讨论，以为阿Q实在有些古怪，我们门窗应该小心些；但他的东西，不知道可还有什么可买，也许有点好东西罢。加以赵太太也正想买一件价廉物美的皮背心。</p><button type="button" class="blk-trigger" data-trigger="B15" title="对第 B15 段伴读">✦</button></div><div class="reader-block" id="blk-B16" data-block="B16" data-kind="paragraph"><p>于是家族决议，便托邹七嫂即刻去寻阿Q，而且为此新辟了第三种的例外：这晚上也姑且特准点油灯。</p><button type="button" class="blk-trigger" data-trigger="B16" title="对第 B16 段伴读">✦</button></div><div class="reader-block" id="blk-B17" data-block="B17" data-kind="paragraph"><p>油灯干了不少了，阿Q还不到。赵府的全眷都很焦急，打着呵欠，或恨阿Q太飘忽，或怨邹七嫂不上紧。赵太太还怕他因为春天的条件不敢来，而赵太爷以为不足虑：因为这是“我”去叫他的。果然，到底赵太爷有见识，阿Q终于跟着邹七嫂进来了。</p><button type="button" class="blk-trigger" data-trigger="B17" title="对第 B17 段伴读">✦</button></div><div class="reader-block" id="blk-B18" data-block="B18" data-kind="paragraph"><p>“他只说没有没有，我说你自己当面说去，他还要说，我说……”邹七嫂气喘吁吁的走着说。</p><button type="button" class="blk-trigger" data-trigger="B18" title="对第 B18 段伴读">✦</button></div><div class="reader-block" id="blk-B19" data-block="B19" data-kind="paragraph"><p>“太爷！”阿Q似笑非笑的叫了一声，在檐下站住了。</p><button type="button" class="blk-trigger" data-trigger="B19" title="对第 B19 段伴读">✦</button></div><div class="reader-block" id="blk-B20" data-block="B20" data-kind="paragraph"><p>“阿Q，听说你在外面发财，”赵太爷踱开去，眼楮打量着他的全身，一面说。</p><button type="button" class="blk-trigger" data-trigger="B20" title="对第 B20 段伴读">✦</button></div><div class="reader-block" id="blk-B21" data-block="B21" data-kind="paragraph"><p>“那很好，那很好的。这个，……听说你有些旧东西，……可以都拿来看一看，……</p><button type="button" class="blk-trigger" data-trigger="B21" title="对第 B21 段伴读">✦</button></div><div class="reader-block" id="blk-B22" data-block="B22" data-kind="paragraph"><p>这也并不是别的，因为我倒要……”</p><button type="button" class="blk-trigger" data-trigger="B22" title="对第 B22 段伴读">✦</button></div><div class="reader-block" id="blk-B23" data-block="B23" data-kind="paragraph"><p>“我对邹七嫂说过了。都完了。”</p><button type="button" class="blk-trigger" data-trigger="B23" title="对第 B23 段伴读">✦</button></div><div class="reader-block" id="blk-B24" data-block="B24" data-kind="paragraph"><p>“完了？”赵太爷不觉失声的说，“那里会完得这样快呢？”</p><button type="button" class="blk-trigger" data-trigger="B24" title="对第 B24 段伴读">✦</button></div><div class="reader-block" id="blk-B25" data-block="B25" data-kind="paragraph"><p>“那是朋友的，本来不多。他们买了些，……”</p><button type="button" class="blk-trigger" data-trigger="B25" title="对第 B25 段伴读">✦</button></div><div class="reader-block" id="blk-B26" data-block="B26" data-kind="paragraph"><p>“总该还有一点罢。”</p><button type="button" class="blk-trigger" data-trigger="B26" title="对第 B26 段伴读">✦</button></div><div class="reader-block" id="blk-B27" data-block="B27" data-kind="paragraph"><p>“现在，只剩了一张门幕了。”</p><button type="button" class="blk-trigger" data-trigger="B27" title="对第 B27 段伴读">✦</button></div><div class="reader-block" id="blk-B28" data-block="B28" data-kind="paragraph"><p>“就拿门幕来看看罢。”赵太太慌忙说。</p><button type="button" class="blk-trigger" data-trigger="B28" title="对第 B28 段伴读">✦</button></div><div class="reader-block" id="blk-B29" data-block="B29" data-kind="paragraph"><p>“那么，明天拿来就是，”赵太爷却不甚热心了。“阿Q，你以后有什么东西的时候，你尽先送来给我们看，……”</p><button type="button" class="blk-trigger" data-trigger="B29" title="对第 B29 段伴读">✦</button></div><div class="reader-block" id="blk-B30" data-block="B30" data-kind="paragraph"><p>“价钱决不会比别家出得少！”秀才说。秀才娘子忙一瞥阿Q的脸，看他感动了没有。</p><button type="button" class="blk-trigger" data-trigger="B30" title="对第 B30 段伴读">✦</button></div><div class="reader-block" id="blk-B31" data-block="B31" data-kind="paragraph"><p>“我要一件皮背心。”赵太太说。</p><button type="button" class="blk-trigger" data-trigger="B31" title="对第 B31 段伴读">✦</button></div><div class="reader-block" id="blk-B32" data-block="B32" data-kind="paragraph"><p>阿Q虽然答应着，却懒洋洋的出去了，也不知道他是否放在心上。这使赵太爷很失望，气愤而且担心，至于停止了打呵欠。秀才对于阿Q的态度也很不平，于是说，这忘八蛋要提防，或者不如吩咐地保，不许他住在未庄。但赵太爷以为不然，说这也怕要结怨，况且做这路生意的大概是“老鹰不吃窝下食”，本村倒不必担心的；只要自己夜里警醒点就是了。秀才听了这“庭训” ，非常之以为然，便即刻撤消了驱逐阿Q的提议，而且叮嘱邹七嫂，请伊千万不要向人提起这一段话。</p><button type="button" class="blk-trigger" data-trigger="B32" title="对第 B32 段伴读">✦</button></div><div class="reader-block" id="blk-B33" data-block="B33" data-kind="paragraph"><p>但第二日，邹七嫂便将那蓝裙去染了皂，又将阿Q可疑之点传扬出去了，可是确没有提起秀才要驱逐他这一节。然而这已经于阿Q很不利。最先，地保寻上门了，取了他的门幕去，阿Q说是赵太太要看的，而地保也不还并且要议定每月的孝敬钱。其次，是村人对于他的敬畏忽而变相了，虽然还不敢来放肆，却很有远避的神情，而这神情和先前的防他来“嚓”的时候又不同，颇混着“敬而远之”的分子了。</p><button type="button" class="blk-trigger" data-trigger="B33" title="对第 B33 段伴读">✦</button></div><div class="reader-block" id="blk-B34" data-block="B34" data-kind="paragraph"><p>只有一班闲人们却还要寻根究底的去探阿Q的底细。阿Q也并不讳饰，傲然的说出他的经验来。从此他们才知道，他不过是一个小脚色，不但不能上墙，并且不能进洞，只站在洞外接东西。有一夜，他刚才接到一个包，正手再进去，不一会，只听得里面大嚷起来，他便赶紧跑，连夜爬出城，逃回未庄来了，从此不敢再去做。</p><button type="button" class="blk-trigger" data-trigger="B34" title="对第 B34 段伴读">✦</button></div><div class="reader-block" id="blk-B35" data-block="B35" data-kind="paragraph"><p>然而这故事却于阿Q更不利，村人对于阿Q的“敬而远之”者，本因为怕结怨，谁料他不过是一个不敢再偷的偷儿呢？这实在是“斯亦不足畏也矣” 。</p><button type="button" class="blk-trigger" data-trigger="B35" title="对第 B35 段伴读">✦</button></div></div></article><aside class="assist-drawer" id="assist-drawer" hidden=""><div class="drawer-head"><h3 id="drawer-title">随文伴读</h3><div style="display:flex;gap:6px"><button type="button" class="wb-btn" id="btn-pin" disabled="">钉住到段落</button><button type="button" class="wb-btn" id="btn-drawer-close" aria-label="关闭抽屉">×</button></div></div><div class="drawer-body" id="drawer-body"><div class="empty" id="drawer-empty">在左侧正文中拖选一段文字，或点段落右上角 <b>✦</b>，即可流式图解、举例、翻译或拆解前提。</div><div class="drawer-quote" id="drawer-quote" hidden=""></div><div class="drawer-diagram" id="drawer-diagram"></div><div class="drawer-answer" id="drawer-answer"></div><div class="wb-sub" id="drawer-meta" style="margin-top:10px;font-size:11.5px"></div></div><div class="drawer-foot"><form class="drawer-ask" id="drawer-ask-form"><input id="drawer-ask-input" placeholder="针对所选段落继续追问…" aria-label="追问内容"><button type="submit" class="wb-btn primary">追问</button></form></div></aside></div></div>
+</main>
+
+<div class="selection-bar" id="selection-bar" role="toolbar" aria-label="划词伴读工具"><button type="button" data-action="explain">讲人话举例</button><button type="button" data-action="translate">翻译原意</button><button type="button" data-action="diagram">图解此段</button><button type="button" data-action="critique">拆解前提</button><button type="button" data-action="ask">自由追问</button></div>
+
+
+
+
+
+
+
+<script>
+(function(){
+  var box = document.createElement('div');
+  box.id = 'dead-toast';
+  document.body.appendChild(box);
+  var timer = 0;
+  function showToast(msg) {
+    box.textContent = msg;
+    box.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-dead]');
+    if (a) {
+      e.preventDefault();
+      showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
+      return;
+    }
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+    // 伴读页离线交互：知识地图 / 术语 / 旁批 / 抽屉 / 节点跳转
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms') {
+      var drawer = document.getElementById('map-drawer');
+      if (drawer) {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!on));
+        var mapOn = document.getElementById('btn-map')?.getAttribute('aria-pressed') === 'true';
+        var termOn = document.getElementById('btn-terms')?.getAttribute('aria-pressed') === 'true';
+        drawer.hidden = !(mapOn || termOn);
+        var secs = drawer.querySelector('.map-sections');
+        var terms = drawer.querySelector('.term-pills');
+        if (secs) secs.style.display = mapOn ? '' : 'none';
+        if (terms) terms.style.display = termOn ? '' : 'none';
+      }
+      return;
+    }
+    if (btn.id === 'btn-toggle-pins') {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      document.body.classList.toggle('hide-pins', on);
+      return;
+    }
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-close') {
+      var dr = document.getElementById('assist-drawer');
+      var grid = document.getElementById('wb-grid');
+      if (dr && grid) {
+        var open = btn.id === 'btn-drawer' ? dr.hidden : false;
+        dr.hidden = !open;
+        grid.classList.toggle('has-drawer', open);
+        document.getElementById('btn-drawer')?.setAttribute('aria-pressed', String(open));
+      }
+      return;
+    }
+    if (btn.hasAttribute('data-jump')) {
+      var bid = btn.getAttribute('data-jump');
+      var el = bid && document.getElementById('blk-' + bid);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash');
+        setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+      }
+      return;
+    }
+    // 问书页离线交互：展开/收起 5 阶段条、折叠单行、原文抽屉开关
+    if (btn.classList.contains('strip-bar')) {
+      var st = document.getElementById('stages');
+      if (st) {
+        var isOpen = st.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      }
+      return;
+    }
+    if (btn.classList.contains('stage-row-head')) {
+      var row = btn.closest('.stage-row');
+      if (row) row.classList.toggle('is-open');
+      return;
+    }
+    if (btn.id === 'drawer-toggle') {
+      var dr = document.getElementById('drawer');
+      if (dr) dr.classList.toggle('is-collapsed');
+      return;
+    }
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .think-opt, [data-reanswer]')) {
+      e.preventDefault();
+      showToast('静态样例 · 在线模型调用需本地运行服务');
+    }
+  }, true);
+})();
+</script></body></html>

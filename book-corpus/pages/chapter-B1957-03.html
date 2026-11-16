@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>第三章 续优胜记略 · 阿Q正传</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/workbench.css">
+<style>
+#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:99;
+  padding:10px 18px;border-radius:2px;background:#211e1a;color:#f3f0e7;font-size:13px;
+  letter-spacing:.04em;opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+#dead-toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="shelf.html"><span class="marks"><i></i><i></i><i></i></span>分层读</a>
+  <label class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+    <input id="top-q" placeholder="搜书名、作者、分类或章名" aria-label="搜索">
+    <span class="kbd">/</span>
+  </label>
+  <nav class="nav">
+    <a href="shelf.html">书架</a>
+    <a href="catalog.html">书目</a>
+    <a href="#" data-dead="「/records」">操作日志</a>
+  </nav>
+  <button class="icon-btn theme-btn" data-theme-toggle="" aria-label="切换冷纸版" title="当前暖纸版，点击切换冷纸" aria-pressed="false">
+    <span class="when-warm">冷纸</span><span class="when-cold">暖纸</span>
+  </button>
+  <button class="icon-btn" id="night" aria-label="切换夜读" title="夜读" aria-pressed="false">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"></path></svg>
+  </button>
+</header>
+
+<main class="wb-shell">
+  <div class="crumb" id="crumb"><a href="shelf.html">书架</a><i>/</i><a href="book-B1957.html">阿Q正传</a><i>/</i><span>第 03 章</span></div>
+  <div id="wb-root"><section class="wb-head"><div><div class="eyebrow">阿Q正传 · 文学</div><h1>第三章 续优胜记略</h1><div class="wb-sub">2,154 字 · 37 个原文块 · 约 4 分钟 · 100% 完整正文直出</div></div><div><a class="btn btn-ghost" href="#" data-dead="「/records」">本章日志 →</a></div></section><div class="wb-toolbar" id="wb-toolbar"><button type="button" class="wb-btn" id="btn-map" aria-pressed="true">知识地图（已缓存）</button><button type="button" class="wb-btn" id="btn-terms" aria-pressed="true">核心术语</button><span class="wb-sep"></span><button type="button" class="wb-btn" id="btn-toggle-pins" aria-pressed="true">旁批 <b id="pin-count">2</b></button><button type="button" class="wb-btn" id="btn-model-box" aria-pressed="false">模型设置</button><span class="wb-spacer"></span><span class="wb-sub" style="font-size:11.5px">提示：拖选任意正文或点段尾 ✦ 唤起图解 / 讲人话 / 翻译 / 拆前提</span><button type="button" class="wb-btn" id="btn-drawer" aria-pressed="false">伴读抽屉</button></div><div class="wb-top-drawer" id="model-box" hidden=""><div class="model-row"><label class="model-field"><span>模型</span><input id="model-input" list="model-options" value="deepseek-v4.1-flash" spellcheck="false" autocomplete="off"></label><label class="model-field effort"><span>推理</span><select id="effort-select"><option value="max">max</option><option value="high" selected="">high</option><option value="medium">medium</option><option value="low">low</option></select></label><datalist id="model-options"><option value="deepseek-v4.1-flash"></option><option value="glm-5.3-flash"></option></datalist></div><p class="model-note">默认 deepseek-v4.1-flash · high；修改后用于伴读与知识地图。</p></div><div class="wb-top-drawer" id="map-drawer"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>全章知识地图</b> · <span class="wb-sub">4 节 · 3 个术语</span></div><button type="button" class="wb-btn" id="btn-gen-map-force">重新生成</button></div><div class="map-sections"><div class="map-card"><h4>出了名</h4><div class="map-nodes"><button type="button" class="map-node" data-jump="B01">阿Q虽常优胜，却是在蒙赵太爷打他嘴巴之后才出名；他反把赵太爷想成儿子打老子，转怒为得意。 <span class="wb-sub">[B01]</span></button><button type="button" class="map-node" data-jump="B03">未庄通例：一上口碑，则打的既有名，被打的也就托庇有了名；阿Q被打后受敬，因赵太爷不会错、又疑他是赵家本家。 <span class="wb-sub">[B03]</span></button><button type="button" class="map-node" data-jump="B04">阿Q此后得意多年。 <span class="wb-sub">[B04]</span></button></div></div><div class="map-card"><h4>王胡的屈辱</h4><div class="map-nodes"><button type="button" class="map-node" data-jump="B05">春日阿Q醉行，见王胡赤膊捉虱；王胡又癞又胡，别人都叫他王癞胡，阿Q却删去癞字并渺视他。 <span class="wb-sub">[B05]</span></button><button type="button" class="map-node" data-jump="B06">阿Q翻检破夹袄只捉到三四个虱子，王胡却一个又一个；他由失望转为不平，觉得自己捉的少且咬得不响，大失体统。 <span class="wb-sub">[B06]</span></button><button type="button" class="map-node" data-jump="B08">阿Q骂王胡“这毛虫”，王胡回骂“癞皮狗”；阿Q因近来受敬而异常武勇，两人站起对峙。 <span class="wb-sub">[B08]</span></button><button type="button" class="map-node" data-jump="B13">王胡扭住阿Q辫子往墙上碰，一连给他踫了五下，又推得跌出六尺多远；阿Q视之为生平第一件的屈辱，并疑心皇帝停考、赵家减威。 <span class="wb-sub">[B13]</span></button></div></div><div class="map-card"><h4>哭丧棒</h4><div class="map-nodes"><button type="button" class="map-node" data-jump="B17">阿Q无可适从地站着，又见钱太爷的大儿子；此人进过洋学堂、到过东洋，腿直辫无，阿Q偏称他“假洋鬼子”，视为里通外国之人。 <span class="wb-sub">[B17]</span></button><button type="button" class="map-node" data-jump="B19">阿Q最恨假洋鬼子的假辫子，认定辫子而至于假，就是没了做人的资格；连他老婆不跳第四回井也被判为不是好女人。 <span class="wb-sub">[B19]</span></button><button type="button" class="map-node" data-jump="B20">假洋鬼子近来，阿Q因气忿和报仇轻声骂出“秃儿。驴……”；对方拿一支黄漆棍子——就是阿Q所谓哭丧棒——走来，拍的一声打在他头上。 <span class="wb-sub">[B20]</span></button><button type="button" class="map-node" data-jump="B23">阿Q挨打后指着孩子分辩“我说他”，又连挨拍打；他视之为生平第二件的屈辱，却靠忘却的祖传宝贝很快轻松高兴。 <span class="wb-sub">[B23]</span></button></div></div><div class="map-card"><h4>小尼姑</h4><div class="map-nodes"><button type="button" class="map-node" data-jump="B26">阿Q正无可适从，对面来了静修庵里的小尼姑；他平时见伊必唾骂，屈辱后更发生敌忾，认为今天晦气就因为见了她。 <span class="wb-sub">[B26]</span></button><button type="button" class="map-node" data-jump="B29">阿Q迎上小尼姑吐唾沫，又摸她新剃的头皮，说“秃儿！快回去，和尚等着你……”；尼姑满脸通红，赶快走开。 <span class="wb-sub">[B29]</span></button><button type="button" class="map-node" data-jump="B31">酒店里的人大笑，阿Q因勋业得赏识而更得意，扭面颊又用力一拧；他这一战忘却王胡和假洋鬼子，觉得今天一切晦气都报了仇，全身轻松飘飘然。 <span class="wb-sub">[B31]</span></button><button type="button" class="map-node" data-jump="B35">远处传来小尼姑带哭的“断子绝孙的阿Q”，阿Q十分得意地笑，酒店里的人也九分得意的笑。 <span class="wb-sub">[B35]</span></button></div></div></div><div class="term-pills"><button type="button" class="term-pill" data-jump="B03"><b>口碑</b>：未庄通例中，挨打之事经众人议论便可使打者、被打者获得名声的舆论资格。</button><button type="button" class="term-pill" data-jump="B22"><b>哭丧棒</b>：阿Q对假洋鬼子所拿黄漆棍子的称呼。</button><button type="button" class="term-pill" data-jump="B18"><b>假洋鬼子</b>：阿Q对钱太爷大儿子——进过洋学堂、到东洋后剪去辫子者的蔑称。</button></div></div><div class="wb-grid" id="wb-grid"><article class="reader-column"><div class="reader-body" id="reader-body"><div class="reader-block" id="blk-B01" data-block="B01" data-kind="paragraph"><p>然而阿Q虽然常优胜，却直待蒙赵太爷打他嘴巴之后，这才出了名。</p><button type="button" class="blk-trigger" data-trigger="B01" title="对第 B01 段伴读">✦</button></div><div class="reader-block" id="blk-B02" data-block="B02" data-kind="paragraph"><p>他付过地保二百文酒钱，愤愤的躺下了，后来想：“现在的世界太不成话，儿子打老子……”于是忽而想到赵太爷的威风，而现在是他的儿子了，便自己也渐渐的得意起来，爬起身，唱着《小孤孀上坟》到酒店去。这时候，他又觉得赵太爷高人一等了。</p><button type="button" class="blk-trigger" data-trigger="B02" title="对第 B02 段伴读">✦</button><div class="pinned-notes"><div class="pin-card" data-note-id="note-e338c98d"><div class="pin-card-head"><b>拆解前提 · 精神胜利法的偷换前提</b><span>B02</span><button type="button" class="pin-del" data-del-pin="note-e338c98d">移除</button></div><div class="drawer-answer"><h4>1. 明面表述 <code><span class="src-tag tag-src">[原文]</span></code></h4><ul><li><code>[他付过地保二百文酒钱，愤愤的躺下了]</code>：阿Q在挨打后还有一笔实际损失——向地保付钱；情绪是“愤愤”。</li><li><code>[后来想：“现在的世界太不成话，儿子打老子……”]</code>：他把“被赵太爷打”翻译成父子伦理中的“儿子打老子”。</li><li><code>[于是忽而想到赵太爷的威风，而现在是他的儿子了，便自己也渐渐的得意起来]</code>：由“赵太爷是儿子”这一名分联想，转为自我得意。</li><li><code>[爬起身，唱着《小孤孀上坟》到酒店去。这时候，他又觉得赵太爷高人一等了。]</code>：情绪转为行动，但末句又承认赵太爷“高人一等”。</li></ul><h4>2. 未明说的隐含前提 <code><span class="src-tag tag-ext">[补充]</span></code></h4><ul><li><strong>默认乡土伦理中“名分”可以压过事实暴力。</strong> 这段话成立，依赖读者知道“儿子打老子”在传统伦理里是大逆不道；阿Q正是借“我是老子”把挨打改写成对方理亏，从而把屈辱转成尊严。叙述者没有明说这套换算是否有效，只呈现阿Q“想”。</li><li><strong>默认权威可以经亲属/本家关系被“沾光”。</strong> 阿Q先想到“赵太爷的威风”，又想到“现在是他的儿子了”，等于默认：赵太爷的威风可作为“儿子”的属性被父亲分享。但末句“他又觉得赵太爷高人一等了”又默认等级并未真正取消——阿Q只是把“儿子/父亲”的名分挪来临时安慰自己。</li><li><strong>默认“地保二百文”是权力结构中的实际盘剥，而“得意”只是心理换算。</strong> 叙述不解释为何付钱，却让“付过……愤愤”与“渐渐得意”并置；这默认读者能看出：阿Q的“优胜”没有改变经济损失和权力压迫，只改变了内心解释。</li><li><strong>默认第三人称限知/自由间接的叙述视角。</strong> 叙述者只写“他想”“他觉得”，不直接判断“这是自欺”；反讽来自前后矛盾：刚把赵太爷降为“儿子”，末尾又觉得赵太爷“高人一等”；刚“愤愤”，随即“得意”。这默认读者不把阿Q的内心话直接当作作者判断。</li><li><strong>默认“得意”是短时情绪平衡，不是社会地位上升。</strong> 唱戏、到酒店是日常行为，文本没有给出旁人尊敬或实际利益；因此“得意”被默认为心理层面的自我消解。</li></ul><h4>3. 适用边界 / 反例情景 <code><span class="src-tag tag-ext">[补充]</span></code></h4><ul><li><strong>若按现代平等/法律观读，“儿子打老子”只是暴力伤害，不能提供尊严。</strong> 父子隐喻一旦脱离未庄的等级伦理，就不再能解释阿Q的得意；这句话会显得只是荒谬自欺。</li><li><strong>若赵太爷不具“威风”，或阿Q不被认为与赵家“有些真”，沾光逻辑就失效。</strong> B03也说明大家“仿佛格外尊敬”是“怕有些真，总不如尊敬一些稳当”，并非真信阿Q是赵太爷父亲；所以B02的得意依赖未庄的面子/本家氛围。</li><li><strong>若读者把叙述者等同于阿Q，把“儿子打老子”当作文本结论，就会丢失反讽。</strong> 反过来，若只把它当笑话，又会忽略“地保二百文”和“赵太爷的威风”所标记的现实压迫。</li><li><strong>段内“得意”本身不稳定：</strong> 刚觉得赵太爷是“儿子”，末尾又觉得赵太爷“高人一等”。因此不能把这段话概括为彻底的“精神胜利”，只能说是短暂的情绪换算；一旦外部压迫继续（付钱、舆论、等级秩序），得意会被打破。</li><li><strong>若人物有实际申诉、反抗或赔偿渠道，心理转译就不是唯一反应。</strong> 这段话的适用边界是：阿Q处于无处说理、只能在内心里重排名分的处境。</li></ul></div></div></div></div><div class="reader-block" id="blk-B03" data-block="B03" data-kind="paragraph"><p>说也奇怪，从此之后，果然大家也仿佛格外尊敬他。这在阿Q，或者以为因为他是赵太爷的父亲，而其实也不然。未庄通例，倘如阿七打阿八，或者李四打张三，向来本不算口碑。一上口碑，则打的既有名，被打的也就托庇有了名。至于错在阿Q，那自然是不必说。所以者何？就因为赵太爷是不会错的。但他既然错，为什么大家又仿佛格外尊敬他呢？这可难解，穿凿起来说，或者因为阿Q说是赵太爷的本家，虽然挨了打，大家也还怕有些真，总不如尊敬一些稳当。否则，也如孔庙里的太牢々一般，虽然与猪羊一样，同是畜生，但既经圣人下箸，先儒们便不敢妄动了。</p><button type="button" class="blk-trigger" data-trigger="B03" title="对第 B03 段伴读">✦</button></div><div class="reader-block" id="blk-B04" data-block="B04" data-kind="paragraph"><p>阿Q此后倒得意了许多年。</p><button type="button" class="blk-trigger" data-trigger="B04" title="对第 B04 段伴读">✦</button></div><div class="reader-block" id="blk-B05" data-block="B05" data-kind="paragraph"><p>有一年的春天，他醉醺醺的在街上走，在墙根的日光下，看见王胡在那里赤着膊捉虱子，他忽然觉得身上也痒起来了。这王胡，又癞又胡，别人都叫他王癞胡，阿Q却删去了一个癞字，然而非常渺视他。阿Q的意思，以为癞是不足为奇的，只有这一部络腮胡子，实在太新奇，令人看不上眼。他于是并排坐下去了。倘是别的闲人们，阿Q本不敢大意坐下去。但这王胡旁边，他有什么怕呢？老实说：他肯坐下去，简直还是抬举他。</p><button type="button" class="blk-trigger" data-trigger="B05" title="对第 B05 段伴读">✦</button></div><div class="reader-block" id="blk-B06" data-block="B06" data-kind="paragraph"><p>阿Q也脱下破夹袄来，翻检了一回，不知道因为新洗呢还是因为粗心，许多工夫，只捉到三四个。他看那王胡，却是一个又一个，两个又三个，只放在嘴里毕毕剥剥的响。</p><button type="button" class="blk-trigger" data-trigger="B06" title="对第 B06 段伴读">✦</button></div><div class="reader-block" id="blk-B07" data-block="B07" data-kind="paragraph"><p>阿Q最初是失望，后来却不平了：看不上眼的王胡尚且那么多，自己倒反这样少，这是怎样的大失体统的事呵！他很想寻一两个大的，然而竟没有，好容易才捉到一个中的，恨恨的塞在厚嘴唇里，狠命一咬，劈的一声，又不及王胡的响。</p><button type="button" class="blk-trigger" data-trigger="B07" title="对第 B07 段伴读">✦</button></div><div class="reader-block" id="blk-B08" data-block="B08" data-kind="paragraph"><p>他癞疮疤块块通红了，将衣服摔在地上，吐一口唾沫，说：“这毛虫！”</p><button type="button" class="blk-trigger" data-trigger="B08" title="对第 B08 段伴读">✦</button></div><div class="reader-block" id="blk-B09" data-block="B09" data-kind="paragraph"><p>“癞皮狗，你骂谁？”王胡轻蔑的抬起眼来说。</p><button type="button" class="blk-trigger" data-trigger="B09" title="对第 B09 段伴读">✦</button></div><div class="reader-block" id="blk-B10" data-block="B10" data-kind="paragraph"><p>阿Q近来虽然比较的受人尊敬，自己也更高傲些，但和那些打惯的闲人们见面还胆怯，独有这回却非常武勇了。这样满脸胡子的东西，也敢出言无状么？</p><button type="button" class="blk-trigger" data-trigger="B10" title="对第 B10 段伴读">✦</button></div><div class="reader-block" id="blk-B11" data-block="B11" data-kind="paragraph"><p>“谁认便骂谁！”他站起来，两手叉在腰间说。</p><button type="button" class="blk-trigger" data-trigger="B11" title="对第 B11 段伴读">✦</button></div><div class="reader-block" id="blk-B12" data-block="B12" data-kind="paragraph"><p>“你的骨头痒了么？”王胡也站起来，披上衣服说。</p><button type="button" class="blk-trigger" data-trigger="B12" title="对第 B12 段伴读">✦</button></div><div class="reader-block" id="blk-B13" data-block="B13" data-kind="paragraph"><p>阿Q以为他要逃了，抢进去就是一拳。这拳头还未达到身上，已经被他抓住了，只一拉，阿Q跄跄踉踉的跌进去，立刻又被王胡扭住了辫子，要拉到墙上照例去踫头。</p><button type="button" class="blk-trigger" data-trigger="B13" title="对第 B13 段伴读">✦</button></div><div class="reader-block" id="blk-B14" data-block="B14" data-kind="paragraph"><p>“‘君子动口不动手’！”阿Q歪着头说。</p><button type="button" class="blk-trigger" data-trigger="B14" title="对第 B14 段伴读">✦</button></div><div class="reader-block" id="blk-B15" data-block="B15" data-kind="paragraph"><p>王胡似乎不是君子，并不理会，一连给他踫了五下，又用力的一推，至于阿Q跌出六尺多远，这才满足的去了。</p><button type="button" class="blk-trigger" data-trigger="B15" title="对第 B15 段伴读">✦</button></div><div class="reader-block" id="blk-B16" data-block="B16" data-kind="paragraph"><p>在阿Q的记忆上，这大约要算是生平第一件的屈辱，因为王胡以络腮胡子的缺点，向来只被他奚落，从没有奚落他，更不必说动手了。而他现在竟动手，很意外，难道真如市上所说，皇帝已经停了考，不要秀才和举人了，因此赵家减了威风，因此他们也便小觑了他么？</p><button type="button" class="blk-trigger" data-trigger="B16" title="对第 B16 段伴读">✦</button><div class="pinned-notes"><div class="pin-card" data-note-id="note-b14af314"><div class="pin-card-head"><b>图解此段 · 阿Q与王胡的虱子冲突</b><span>B16</span><button type="button" class="pin-del" data-del-pin="note-b14af314">移除</button></div><div><figure class="assist-figure" data-family="flow"><figcaption><b>阿Q与王胡的虱子冲突</b><span>虱子多少引爆自尊，冲突一路升级为受辱。</span></figcaption><svg class="assist-svg" viewBox="0 0 670 286" role="img" aria-label="阿Q与王胡的虱子冲突"><defs><marker id="rd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#A8442F"></path></marker></defs><line x1="206.0" y1="47.0" x2="240.0" y2="47.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="223.0" y="43.0" text-anchor="middle" font-size="10.5" fill="#A8442F">看见加入</text><line x1="430.0" y1="47.0" x2="464.0" y2="47.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="447.0" y="43.0" text-anchor="middle" font-size="10.5" fill="#A8442F">暗中比较</text><line x1="559.0" y1="78.0" x2="111.0" y2="112.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="335.0" y="91.0" text-anchor="middle" font-size="10.5" fill="#A8442F">落差生怨</text><line x1="206.0" y1="143.0" x2="240.0" y2="143.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="223.0" y="139.0" text-anchor="middle" font-size="10.5" fill="#A8442F">迁怒辱骂</text><line x1="430.0" y1="143.0" x2="464.0" y2="143.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="447.0" y="139.0" text-anchor="middle" font-size="10.5" fill="#A8442F">冲突升级</text><line x1="559.0" y1="174.0" x2="111.0" y2="208.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="335.0" y="187.0" text-anchor="middle" font-size="10.5" fill="#A8442F">反被制伏</text><line x1="206.0" y1="239.0" x2="240.0" y2="239.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="223.0" y="235.0" text-anchor="middle" font-size="10.5" fill="#A8442F">构成屈辱</text><line x1="430.0" y1="239.0" x2="464.0" y2="239.0" stroke="#A8442F" stroke-width="1.4" marker-end="url(#rd-arrow)"></line><text x="447.0" y="235.0" text-anchor="middle" font-size="10.5" fill="#A8442F">猜疑归因</text><g class="svg-node" data-node="N1"><rect x="16" y="16" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="28" y="42" font-size="13" font-weight="600" fill="#181817">春日醉行见王胡</text><text x="28" y="62" font-size="11" fill="#6d6962">墙根日光下</text></g><g class="svg-node" data-node="N2"><rect x="240" y="16" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="252" y="42" font-size="13" font-weight="600" fill="#181817">并排坐下捉虱</text><text x="252" y="62" font-size="11" fill="#6d6962">自认抬举王胡</text></g><g class="svg-node" data-node="N3"><rect x="464" y="16" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="476" y="42" font-size="13" font-weight="600" fill="#181817">虱少声弱</text><text x="476" y="62" font-size="11" fill="#6d6962">只捉三四，咬声不响</text></g><g class="svg-node" data-node="N4"><rect x="16" y="112" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="28" y="138" font-size="13" font-weight="600" fill="#181817">失望转不平</text><text x="28" y="158" font-size="11" fill="#6d6962">觉得大失体统</text></g><g class="svg-node" data-node="N5"><rect x="240" y="112" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="252" y="138" font-size="13" font-weight="600" fill="#181817">骂王胡毛虫</text><text x="252" y="158" font-size="11" fill="#6d6962">癞疮疤通红</text></g><g class="svg-node" data-node="N6"><rect x="464" y="112" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="476" y="138" font-size="13" font-weight="600" fill="#181817">抢先出拳被制</text><text x="476" y="158" font-size="11" fill="#6d6962">被抓拉扭辫</text></g><g class="svg-node" data-node="N7"><rect x="16" y="208" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="28" y="234" font-size="13" font-weight="600" fill="#181817">被碰五下推倒</text><text x="28" y="254" font-size="11" fill="#6d6962">跌出六尺远</text></g><g class="svg-node" data-node="N8"><rect x="240" y="208" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="252" y="234" font-size="13" font-weight="600" fill="#181817">生平第一屈辱</text><text x="252" y="254" font-size="11" fill="#6d6962">王胡竟敢动手</text></g><g class="svg-node" data-node="N9"><rect x="464" y="208" width="190" height="62" rx="7" fill="#faf7ef" stroke="#1E3A36" stroke-width="1.3"></rect><text x="476" y="234" font-size="13" font-weight="600" fill="#181817">猜疑赵家失势</text><text x="476" y="254" font-size="11" fill="#6d6962">疑皇帝停考</text></g></svg></figure></div><div class="drawer-answer"><p><span class="src-tag tag-src">[原文]</span>呈现阿Q从看王胡捉虱、比较虱子多少，到因落败而骂人、动手反被痛打的连续过程。<span class="src-tag tag-ext">[补充]</span>选段略去B09—B12的对话，图按动作与心理的因果链连接；末段又把受辱归因于赵家失势的猜疑。</p></div></div></div></div><div class="reader-block" id="blk-B17" data-block="B17" data-kind="paragraph"><p>阿Q无可适从的站着。</p><button type="button" class="blk-trigger" data-trigger="B17" title="对第 B17 段伴读">✦</button></div><div class="reader-block" id="blk-B18" data-block="B18" data-kind="paragraph"><p>远远的走来了一个人，他的对头又到了。这也是阿Q最厌恶的一个人，就是钱太爷的大儿子。他先前跑上城里去进洋学堂，不知怎么又跑到东洋去了，半年之后他回到家里来，腿也直了，辫子也不见了，他的母亲大哭了十几场，他的老婆跳了三回井。后来，他的母亲到处说，“这辫子是被坏人灌醉了酒剪去了。本来可以做大官，现在只好等留长再说了。”然而阿Q不肯信，偏称他“假洋鬼子”，也叫作“里通外国的人”，一见他，一定在肚子里暗暗的咒骂。</p><button type="button" class="blk-trigger" data-trigger="B18" title="对第 B18 段伴读">✦</button></div><div class="reader-block" id="blk-B19" data-block="B19" data-kind="paragraph"><p>阿Q尤其“深恶而痛绝之”的，是他的一条假辫子。辫子而至于假，就是没了做人的资格；他的老婆不跳第四回井，也不是好女人。</p><button type="button" class="blk-trigger" data-trigger="B19" title="对第 B19 段伴读">✦</button></div><div class="reader-block" id="blk-B20" data-block="B20" data-kind="paragraph"><p>这“假洋鬼子”近来了。</p><button type="button" class="blk-trigger" data-trigger="B20" title="对第 B20 段伴读">✦</button></div><div class="reader-block" id="blk-B21" data-block="B21" data-kind="paragraph"><p>秃儿。驴……”阿Q历来本只在肚子里骂，没有出过声，这回因为正气忿，因为要报仇，便不由的轻轻的说出来了。</p><button type="button" class="blk-trigger" data-trigger="B21" title="对第 B21 段伴读">✦</button></div><div class="reader-block" id="blk-B22" data-block="B22" data-kind="paragraph"><p>不料这秃儿却拿着一支黄漆的棍子——就是阿Q所谓哭丧棒——大蹋步走了过来。阿Q在这刹那，便知道大约要打了，赶紧抽紧筋骨，耸了肩膀等候着，果然，拍的一声，似乎确凿打在自己头上了。</p><button type="button" class="blk-trigger" data-trigger="B22" title="对第 B22 段伴读">✦</button></div><div class="reader-block" id="blk-B23" data-block="B23" data-kind="paragraph"><p>“我说他！”阿Q指着近旁的一个孩子，分辩说。</p><button type="button" class="blk-trigger" data-trigger="B23" title="对第 B23 段伴读">✦</button></div><div class="reader-block" id="blk-B24" data-block="B24" data-kind="paragraph"><p>拍！拍拍！</p><button type="button" class="blk-trigger" data-trigger="B24" title="对第 B24 段伴读">✦</button></div><div class="reader-block" id="blk-B25" data-block="B25" data-kind="paragraph"><p>在阿Q的记忆上，这大约要算是生平第二件的屈辱。幸而拍拍的响了之后，于他倒似乎完结了一件事，反而觉得轻松些，而且“忘却”这一件祖传的宝贝也发生了效力，他慢慢的走，将到酒店门口，早已有些高兴了。</p><button type="button" class="blk-trigger" data-trigger="B25" title="对第 B25 段伴读">✦</button></div><div class="reader-block" id="blk-B26" data-block="B26" data-kind="paragraph"><p>但对面走来了静修庵里的小尼姑。阿Q便在平时，看见伊也一定要唾骂，而况在屈辱之后呢？他于是发生了回忆，又发生了敌忾了。</p><button type="button" class="blk-trigger" data-trigger="B26" title="对第 B26 段伴读">✦</button></div><div class="reader-block" id="blk-B27" data-block="B27" data-kind="paragraph"><p>“我不知道我今天为什么这样晦气，原来就因为见了你！”他想。</p><button type="button" class="blk-trigger" data-trigger="B27" title="对第 B27 段伴读">✦</button></div><div class="reader-block" id="blk-B28" data-block="B28" data-kind="paragraph"><p>他迎上去，大声的吐一口唾沫：“咳，呸！”</p><button type="button" class="blk-trigger" data-trigger="B28" title="对第 B28 段伴读">✦</button></div><div class="reader-block" id="blk-B29" data-block="B29" data-kind="paragraph"><p>小尼姑全不睬，低了头只是走。阿Q走近伊身旁，突然伸出手去摩着伊新剃的头皮，呆笑着，说：“秃儿！快回去，和尚等着你……”</p><button type="button" class="blk-trigger" data-trigger="B29" title="对第 B29 段伴读">✦</button></div><div class="reader-block" id="blk-B30" data-block="B30" data-kind="paragraph"><p>“你怎么动手动脚……”尼姑满脸通红的说，一面赶快走。</p><button type="button" class="blk-trigger" data-trigger="B30" title="对第 B30 段伴读">✦</button></div><div class="reader-block" id="blk-B31" data-block="B31" data-kind="paragraph"><p>酒店里的人大笑了。阿Q看见自己的勋业得了赏识，便愈加兴高采烈起来：“和尚动得，我动不得？”他扭住伊的面颊。</p><button type="button" class="blk-trigger" data-trigger="B31" title="对第 B31 段伴读">✦</button></div><div class="reader-block" id="blk-B32" data-block="B32" data-kind="paragraph"><p>酒店里的人大笑了。阿Q更得意，而且为了满足那些赏鉴家起见，再用力的一拧，才放手。</p><button type="button" class="blk-trigger" data-trigger="B32" title="对第 B32 段伴读">✦</button></div><div class="reader-block" id="blk-B33" data-block="B33" data-kind="paragraph"><p>他这一战，早忘却了王胡，也忘却了假洋鬼子，似乎对于今天的一切“晦气”</p><button type="button" class="blk-trigger" data-trigger="B33" title="对第 B33 段伴读">✦</button></div><div class="reader-block" id="blk-B34" data-block="B34" data-kind="paragraph"><p>都报了仇；而且奇怪，又仿佛全身比拍拍的响了之后轻松，飘飘然的似乎要飞去了。</p><button type="button" class="blk-trigger" data-trigger="B34" title="对第 B34 段伴读">✦</button></div><div class="reader-block" id="blk-B35" data-block="B35" data-kind="paragraph"><p>“这断子绝孙的阿Q！”远远地听得小尼姑的带哭的声音。</p><button type="button" class="blk-trigger" data-trigger="B35" title="对第 B35 段伴读">✦</button></div><div class="reader-block" id="blk-B36" data-block="B36" data-kind="paragraph"><p>“哈哈哈！”阿Q十分得意的笑。</p><button type="button" class="blk-trigger" data-trigger="B36" title="对第 B36 段伴读">✦</button></div><div class="reader-block" id="blk-B37" data-block="B37" data-kind="paragraph"><p>“哈哈哈！”酒店里的人也九分得意的笑。</p><button type="button" class="blk-trigger" data-trigger="B37" title="对第 B37 段伴读">✦</button></div></div></article><aside class="assist-drawer" id="assist-drawer" hidden=""><div class="drawer-head"><h3 id="drawer-title">随文伴读</h3><div style="display:flex;gap:6px"><button type="button" class="wb-btn" id="btn-pin" disabled="">钉住到段落</button><button type="button" class="wb-btn" id="btn-drawer-close" aria-label="关闭抽屉">×</button></div></div><div class="drawer-body" id="drawer-body"><div class="empty" id="drawer-empty">在左侧正文中拖选一段文字，或点段落右上角 <b>✦</b>，即可流式图解、举例、翻译或拆解前提。</div><div class="drawer-quote" id="drawer-quote" hidden=""></div><div class="drawer-diagram" id="drawer-diagram"></div><div class="drawer-answer" id="drawer-answer"></div><div class="wb-sub" id="drawer-meta" style="margin-top:10px;font-size:11.5px"></div></div><div class="drawer-foot"><form class="drawer-ask" id="drawer-ask-form"><input id="drawer-ask-input" placeholder="针对所选段落继续追问…" aria-label="追问内容"><button type="submit" class="wb-btn primary">追问</button></form></div></aside></div></div>
+</main>
+
+<div class="selection-bar" id="selection-bar" role="toolbar" aria-label="划词伴读工具"><button type="button" data-action="explain">讲人话举例</button><button type="button" data-action="translate">翻译原意</button><button type="button" data-action="diagram">图解此段</button><button type="button" data-action="critique">拆解前提</button><button type="button" data-action="ask">自由追问</button></div>
+
+
+
+
+
+
+
+<script>
+(function(){
+  var box = document.createElement('div');
+  box.id = 'dead-toast';
+  document.body.appendChild(box);
+  var timer = 0;
+  function showToast(msg) {
+    box.textContent = msg;
+    box.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-dead]');
+    if (a) {
+      e.preventDefault();
+      showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
+      return;
+    }
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+    // 伴读页离线交互：知识地图 / 术语 / 旁批 / 抽屉 / 节点跳转
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms') {
+      var drawer = document.getElementById('map-drawer');
+      if (drawer) {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!on));
+        var mapOn = document.getElementById('btn-map')?.getAttribute('aria-pressed') === 'true';
+        var termOn = document.getElementById('btn-terms')?.getAttribute('aria-pressed') === 'true';
+        drawer.hidden = !(mapOn || termOn);
+        var secs = drawer.querySelector('.map-sections');
+        var terms = drawer.querySelector('.term-pills');
+        if (secs) secs.style.display = mapOn ? '' : 'none';
+        if (terms) terms.style.display = termOn ? '' : 'none';
+      }
+      return;
+    }
+    if (btn.id === 'btn-toggle-pins') {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      document.body.classList.toggle('hide-pins', on);
+      return;
+    }
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-close') {
+      var dr = document.getElementById('assist-drawer');
+      var grid = document.getElementById('wb-grid');
+      if (dr && grid) {
+        var open = btn.id === 'btn-drawer' ? dr.hidden : false;
+        dr.hidden = !open;
+        grid.classList.toggle('has-drawer', open);
+        document.getElementById('btn-drawer')?.setAttribute('aria-pressed', String(open));
+      }
+      return;
+    }
+    if (btn.hasAttribute('data-jump')) {
+      var bid = btn.getAttribute('data-jump');
+      var el = bid && document.getElementById('blk-' + bid);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash');
+        setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+      }
+      return;
+    }
+    // 问书页离线交互：展开/收起 5 阶段条、折叠单行、原文抽屉开关
+    if (btn.classList.contains('strip-bar')) {
+      var st = document.getElementById('stages');
+      if (st) {
+        var isOpen = st.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      }
+      return;
+    }
+    if (btn.classList.contains('stage-row-head')) {
+      var row = btn.closest('.stage-row');
+      if (row) row.classList.toggle('is-open');
+      return;
+    }
+    if (btn.id === 'drawer-toggle') {
+      var dr = document.getElementById('drawer');
+      if (dr) dr.classList.toggle('is-collapsed');
+      return;
+    }
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .think-opt, [data-reanswer]')) {
+      e.preventDefault();
+      showToast('静态样例 · 在线模型调用需本地运行服务');
+    }
+  }, true);
+})();
+</script></body></html>

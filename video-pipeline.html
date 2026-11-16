@@ -101,7 +101,7 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
 </head>
 <body>
 
-<div class="bar"><span><b>史可</b> · 案例 02</span><span><a href="index.html">← 项目总览</a></span></div>
+<div class="bar"><span><b>史可</b> · 案例 03</span><span><a href="index.html">← 项目总览</a></span></div>
 
 <main>
 
@@ -110,8 +110,7 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
     <h1>一集 60 分钟，<br>压成 22 分钟的 <em>中文解说</em></h1>
     <p class="sub">
       外语影视做中文解说，人工版一集要两天：听片、写稿、配音、找切点、压字幕、调音。
-      这套流水线把这六步全脚本化——<b>ASR 定位原台词，切点按台词反推，原声自动闪避，字幕烧进画面</b>，
-      交付前跑 9 项核对。本机跑过 23 集（三个整季 + 第四季第一集）；抖音已发 23 条，9 万+ 播放、2000+ 点击。
+      这套流水线把全流程固化为 <b>17 个模块化脚本（4,650+ 行）</b>——ASR 吞尾补测、Pilot 分位语速标定（净吐字率 CV 从 6.3% 压至 1.8%）、TTS 配音 + ASR 回读校验、按语音缝反推切点、GPU <code>h264_vaapi</code> 4.1 倍提速渲染与 <code>.part.mp4</code> 原子替换，交付前跑 <code>verify.py</code> 9 项普查及 9 组回归测试。已批产 23 集，抖音 9 万+ 播放、2,000+ 点击。
     </p>
     <ul class="figures">
       <li><b>60:13</b><span>原片</span></li>
@@ -268,9 +267,9 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
   <footer>
     <p>源码：<a href="https://github.com/sk123qaq/useful_skill/tree/main/video-commentary">useful_skill / video-commentary</a>
       · 抖音：<a href="https://v.douyin.com/hrzYgGBNUNE/">代表作品</a>
-      · 本片工作目录：<code>视频剪辑/是大臣第三季/是,大臣S3特别篇-党派之戏/</code></p>
+      · 其余案例：<a href="book-corpus/index.html">01 长文档混合检索与 AI 伴读</a> · <a href="data-analysis.html">02 数据分析 Skill 工作流</a></p>
     <p><a href="index.html">← 回到项目总览</a> · 史可 · 2026-11</p>
-    <p class="sign">数字取自本集 work/ 产物：selfcheck.txt（29 段）、cut_audit.txt（首轮审计）、成片 ffprobe 时长 1342.5s</p>
+    <p class="sign">数字取自 video-commentary（17 个脚本 4,657 行、9 组回归测试）与本集 work/ 产物（29 段切点、1342.5s 成片）</p>
   </footer>
 
 </main>

@@ -20,8 +20,8 @@
       </div>
     </div>
     <div class="dateline">
-      <div><b>2026.11.10</b><span class="sep">/</span>星期二</div>
-      <div>5 本可读</div>
+      <div><b>2026.11.16</b><span class="sep">/</span>星期一</div>
+      <div>1,819 本可读</div>
     </div>
   </header>
 
@@ -48,9 +48,9 @@
             <span class="num">贰</span>
             <span>
               <span class="title">翻开书</span>
-              <span class="desc">速读、通读、细读、深研，今天读多深由你定。</span>
+              <span class="desc">100% 完整正文直出，按需展开知识地图与划词伴读。</span>
             </span>
-            <span class="meta">5 本可读</span>
+            <span class="meta">1,819 本可读</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -61,7 +61,7 @@
               <span class="title">往期日课</span>
               <span class="desc">每天一章，一段话。前面几期都在这里。</span>
             </span>
-            <span class="meta">8 期</span>
+            <span class="meta">10 期</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -91,14 +91,87 @@
   box.id = 'dead-toast';
   document.body.appendChild(box);
   var timer = 0;
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('[data-dead]');
-    if (!a) return;
-    e.preventDefault();
-    box.textContent = '静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出';
+  function showToast(msg) {
+    box.textContent = msg;
     box.classList.add('on');
     clearTimeout(timer);
     timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-dead]');
+    if (a) {
+      e.preventDefault();
+      showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
+      return;
+    }
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+    // 伴读页离线交互：知识地图 / 术语 / 旁批 / 抽屉 / 节点跳转
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms') {
+      var drawer = document.getElementById('map-drawer');
+      if (drawer) {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!on));
+        var mapOn = document.getElementById('btn-map')?.getAttribute('aria-pressed') === 'true';
+        var termOn = document.getElementById('btn-terms')?.getAttribute('aria-pressed') === 'true';
+        drawer.hidden = !(mapOn || termOn);
+        var secs = drawer.querySelector('.map-sections');
+        var terms = drawer.querySelector('.term-pills');
+        if (secs) secs.style.display = mapOn ? '' : 'none';
+        if (terms) terms.style.display = termOn ? '' : 'none';
+      }
+      return;
+    }
+    if (btn.id === 'btn-toggle-pins') {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      document.body.classList.toggle('hide-pins', on);
+      return;
+    }
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-close') {
+      var dr = document.getElementById('assist-drawer');
+      var grid = document.getElementById('wb-grid');
+      if (dr && grid) {
+        var open = btn.id === 'btn-drawer' ? dr.hidden : false;
+        dr.hidden = !open;
+        grid.classList.toggle('has-drawer', open);
+        document.getElementById('btn-drawer')?.setAttribute('aria-pressed', String(open));
+      }
+      return;
+    }
+    if (btn.hasAttribute('data-jump')) {
+      var bid = btn.getAttribute('data-jump');
+      var el = bid && document.getElementById('blk-' + bid);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash');
+        setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+      }
+      return;
+    }
+    // 问书页离线交互：展开/收起 5 阶段条、折叠单行、原文抽屉开关
+    if (btn.classList.contains('strip-bar')) {
+      var st = document.getElementById('stages');
+      if (st) {
+        var isOpen = st.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      }
+      return;
+    }
+    if (btn.classList.contains('stage-row-head')) {
+      var row = btn.closest('.stage-row');
+      if (row) row.classList.toggle('is-open');
+      return;
+    }
+    if (btn.id === 'drawer-toggle') {
+      var dr = document.getElementById('drawer');
+      if (dr) dr.classList.toggle('is-collapsed');
+      return;
+    }
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .think-opt, [data-reanswer]')) {
+      e.preventDefault();
+      showToast('静态样例 · 在线模型调用需本地运行服务');
+    }
   }, true);
 })();
 </script></body></html>

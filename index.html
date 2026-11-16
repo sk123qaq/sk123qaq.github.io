@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>史可 · 项目总览 · AI 解决方案 / FDE</title>
-<meta name="description" content="4 个独立完成的 agent 项目：企业知识库检索问答、内容生产自动化流水线、数据分析 Skill 库、Linux 桌面客户端。每个都能演示、能核验、能交接。">
+<title>史可 · 项目总览 · 数据智能体工程师</title>
+<meta name="description" content="3 个独立自研的 Agent 与数据工程系统：长文档混合检索与 AI 伴读、数据分析 Skill 工作流、内容生产自动化流水线。每个都可演示、可核验、可重跑。">
 <style>
 :root{
   --paper:#F4F1E8; --card:#FBF9F3; --ink:#1A1A18; --soft:#6E695E; --faint:#9C9587;
@@ -36,7 +36,7 @@ h1{
   letter-spacing:-.01em; font-weight:700; margin:0 0 26px;
 }
 h1 em{font-style:normal; color:var(--red)}
-.sub{font-size:17.5px; line-height:1.95; color:#39362F; max-width:40em; margin:0 0 40px}
+.sub{font-size:17.5px; line-height:1.95; color:#39362F; max-width:42em; margin:0 0 40px}
 .sub b{font-weight:700}
 .figures{
   list-style:none; padding:22px 0 26px; margin:0; display:flex; flex-wrap:wrap;
@@ -70,7 +70,7 @@ h2>i{font-style:normal; color:var(--red); margin-right:12px}
 .facts li{border-top:1px dashed var(--rule); padding:7px 0; display:flex; justify-content:space-between; gap:16px}
 .facts li:first-child{border-top:0; padding-top:0}
 .facts span{color:var(--faint); letter-spacing:.04em; white-space:nowrap}
-.facts b{font-weight:700; font-variant-numeric:tabular-nums}
+.facts b{font-weight:700; font-variant-numeric:tabular-nums; text-align:right}
 .links{margin:16px 0 0; padding-left:calc(2em + 16px); display:flex; flex-wrap:wrap; gap:10px}
 .links a{
   display:inline-block; font-family:var(--sans); font-size:13px; letter-spacing:.04em;
@@ -115,37 +115,36 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
 @page{size:A4; margin:10mm 13mm}
 @media print{
   :root{--paper:#fff; --card:#fff}
-  body{background:#fff; font-size:11.4pt; line-height:1.62}
+  body{background:#fff; font-size:11pt; line-height:1.6}
   main{padding:0; max-width:none}
   .bar{padding:0 0 6px; font-size:8pt; letter-spacing:.1em}
   .lede{padding:6px 0 0}
   .kicker{margin:0 0 8px; font-size:8pt}
-  h1{font-size:25pt; margin:0 0 5px; line-height:1.08}
-  .sub{font-size:9pt; line-height:1.55; margin:0 0 6px; max-width:none}
-  .figures{padding:5px 0 6px}
+  h1{font-size:25pt; margin:0 0 6px; line-height:1.08}
+  .sub{font-size:9pt; line-height:1.58; margin:0 0 8px; max-width:none}
+  .figures{padding:6px 0 7px}
   .figures li{padding:0 18px}
-  .figures b{font-size:12.5pt}
-  .figures span{font-size:7.4pt; margin-top:0}
-  section{padding-top:7px}
-  h2{font-size:8.6pt; margin-bottom:3px; padding-top:5px}
+  .figures b{font-size:13pt}
+  .figures span{font-size:7.5pt; margin-top:0}
+  section{padding-top:10px}
+  h2{font-size:8.8pt; margin-bottom:4px; padding-top:6px}
   .secnote{display:none}
-  .pj{padding:4px 0 4px; break-inside:avoid}
-  .pj-head{margin-bottom:5px; gap:10px}
+  .pj{padding:7px 0; break-inside:avoid}
+  .pj-head{margin-bottom:6px; gap:10px}
   .pj h3{font-size:13.5pt}
-  .pj h3 small{font-size:7.6pt; margin-left:8px}
+  .pj h3 small{font-size:7.8pt; margin-left:8px}
   .pj-body{gap:0 24px}
-  .pj-body p{font-size:10.2pt; line-height:1.6; margin:0 0 2px}
-  .why{font-size:8.4pt}
-  .facts{font-size:9.4pt; line-height:1.55}
-  .facts li{padding:1.5px 0}
-  .links{margin-top:4px; gap:5px}
-  .links a{padding:1.5px 6px; font-size:7.3pt; border-color:#ccc}
+  .pj-body p{font-size:10pt; line-height:1.62; margin:0 0 3px}
+  .facts{font-size:9.3pt; line-height:1.6}
+  .facts li{padding:2px 0}
+  .links{margin-top:6px; gap:6px}
+  .links a{padding:2px 7px; font-size:7.5pt; border-color:#ccc}
   .howto{display:none}
   .facts li:nth-child(n+5){display:none}
   .why{display:none}
-  footer{margin-top:5px; padding-top:5px; font-size:7.8pt; line-height:1.5}
+  footer{margin-top:8px; padding-top:6px; font-size:8pt; line-height:1.55}
   footer .sign{display:none}
-  footer p{margin:0 0 1px}
+  footer p{margin:0 0 2px}
   footer p:last-of-type{margin:0}
 }
 </style>
@@ -157,50 +156,44 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
 <main>
 
   <div class="lede">
-    <p class="kicker">AI 解决方案 / FDE · 企业知识库 · 内容自动化</p>
-    <h1>把场景做成<br>能交付的 <em>demo</em></h1>
+    <p class="kicker">数据智能体工程师 · 指标口径 · 检索增强 · Agent 工程</p>
+    <h1>把场景做成<br>可核验的 <em>Agent</em> 系统</h1>
     <p class="sub">
-      5 年数据交付：DataWorks、SQL、Python、帆软 BI，服务电网、餐饮、零售客户，产出 20 余张生产报表与
-      20 万条训练数据。2026 年起用 pi-agent / pstack 独立完成 <b>4 个项目</b>——企业知识库、内容流水线、
-      数据分析 Skill 库、桌面客户端，从需求、实现、测试到文档与交接都由我一个人跑完。
-      我不手写算法，但能把场景做到<b>可演示、可核验、可交接</b>。
+      5 年数据开发与分析：DataWorks 日均千万级宽表建模与质量治理、SQL、Python、帆软 BI，服务电网与餐饮连锁业务，落地 20+ 张同源报表、清洗质检 20 万+ 训练文本并完成 2,995 个台区薄弱环节分析。2026 年起独立自研完成 <b>3 套系统</b>——长文档混合检索与 AI 伴读、数据分析 Skill 工作流、音视频内容自动化流水线，全部做到<b>可演示、可核验、可重跑</b>。
     </p>
     <ul class="figures">
-      <li><b>4</b><span>独立项目</span></li>
-      <li><b>143</b><span>book-corpus 提交</span></li>
-      <li><b>4.2 万</b><span>行 Python</span></li>
-      <li><b>23</b><span>集成片</span></li>
+      <li><b>3</b><span>独立自研系统</span></li>
+      <li><b>1,956</b><span>纳管长文档</span></li>
+      <li><b>6.79 万</b><span>行 Python（主仓）</span></li>
+      <li><b>23</b><span>集视频成片</span></li>
       <li><b>9 万+</b><span>抖音播放</span></li>
     </ul>
   </div>
 
   <section>
-    <h2><i>壹</i>四个项目</h2>
-    <p class="secnote">每个项目都有一句问题、一条做法、一组可核对的数字，和一个能点开的东西。</p>
+    <h2><i>壹</i>三个核心项目</h2>
+    <p class="secnote">每个项目都有明确问题、工程边界、定量评测与可点开验证的静态案例。</p>
 
     <article class="pj">
       <div class="pj-head">
         <span class="pj-no">01</span>
-        <h3>企业知识库检索问答<small>书库场景验证 · 2026.10–11</small></h3>
+        <h3>长文档混合检索与 AI 伴读系统<small>book-corpus · 2026.10–11</small></h3>
       </div>
       <div class="pj-body">
         <div>
-          <p>长文档问答的通病是<b>找不到原文、答案不可核对</b>：模型说得像那么回事，用户没法验证。
-            这个项目把书库里 1,817 本、10.8 万章正文（300 万段）做成段落级倒排索引，答案里每条依据都回指
-            <code>books/&lt;uid&gt;/md/章节.md:行号</code>，点开就是原文那一行。</p>
-          <p class="why">为什么值得给客户看：换成合同、法规、设备手册，链路完全一样——查得到、可核对、能交接。
-            配套 ops 控制台管索引与诊断，另有验收测试与脱机静态样例，不依赖云端也能演示。</p>
+          <p>纳管 1,956 本多格式文档（含 466 本 PDF、13.8 万页 OCR），1,823 本已拆章落地 10.85 万章 / 300.6 万段 / 6.99 亿字并切分 110.1 万个向量块。检索问答采用「在线扩词 + BM25 + 向量」三层混合检索与 <code>bge-reranker-v2-m3</code> 分级精排，SSE 流式回答并强制回查 <code>books/&lt;uid&gt;/md/章节.md:行号</code>，查无实据即丢弃。</p>
+          <p class="why">阅读工作台在实战中推翻繁重的预生成“四读工单”体系，重构为「100% 原文直出 + 划词随文工具台」：支持按需生成章节知识地图，并划词流式生成 7 类纯 SVG 关系图与锚定段落的永久旁批；5 个本地服务只绑 <code>127.0.0.1</code>，支持无显卡零依赖降级。</p>
         </div>
         <ul class="facts">
-          <li><span>代码量</span><b>4.2 万行 Python</b></li>
-          <li><span>提交</span><b>143</b></li>
-          <li><span>测试</span><b>46 个测试文件</b></li>
-          <li><span>演示</span><b>89 秒真录 · 15 本可点开</b></li>
-          <li><span>依赖</span><b>标准库 + SQLite FTS5</b></li>
+          <li><span>代码量 / 提交</span><b>6.79 万行 · 225+ commits</b></li>
+          <li><span>测试集</span><b>76 个测试文件 · 120 题 Gold Set</b></li>
+          <li><span>召回 / 精排</span><b>Hit@8 0.925 · PassMRR 0.703</b></li>
+          <li><span>演示样例</span><b>全流程真录 · 公有领域全章可点开</b></li>
+          <li><span>技术栈</span><b>SQLite FTS5 + Qwen3-Embed + bge-reranker</b></li>
         </ul>
       </div>
       <div class="links">
-        <a class="key" href="book-corpus/">看静态样例与录屏 →</a>
+        <a class="key" href="book-corpus/index.html">看伴读与问书案例 + 录屏 →</a>
         <a href="https://github.com/sk123qaq/book-corpus">GitHub / book-corpus</a>
       </div>
     </article>
@@ -208,22 +201,43 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
     <article class="pj">
       <div class="pj-head">
         <span class="pj-no">02</span>
-        <h3>内容生产自动化流水线<small>已发布到抖音 · 2026.09–11</small></h3>
+        <h3>数据分析 Skill 工作流<small>data_analysis_pro · 2026.03–11</small></h3>
       </div>
       <div class="pj-body">
         <div>
-          <p>把外语影视做成本地中文解说成片：<b>ASR 定位原台词 → 写解说词 → TTS 配音 → 按原片台词反推剪辑点 →
-            原声闪避 → 字幕烧录 → 9 项门禁核对</b>。一集 60 分钟的片子压到 22 分钟，29 个切点全部由脚本算出并逐条审计。</p>
-          <p class="why">为什么值得给客户看：这是"批量、稳定、可复制"的内容交付——
-            23 集跑同一套流水线，交付前有门禁、出错有 badcase 表、换人也能接。
-            抖音已发 23 条，9 万+ 播放、2000+ 点击。</p>
+          <p>3 月搭建初版后因早期模型长链路指令遵循不稳而挂起；11 月用碳酸锂产业链真实数据（海关 203 行明细 + 193 日 LC2701 期货 + 576 行会员持仓，6 大主题）跑通实战审计，暴露无泄漏拦截、时序随机 KFold、空目录 Gate 放行等 16 项缺陷，随即完成<b>「Agent 语义判断 + 25 个确定性脚本 + JSON 工件契约」</b>三层重构。</p>
+          <p class="why">所有结论必须写入 <code>claim_registry.json</code> 并绑定真实工件路径，由 9 道硬 Gate（<code>gate_evaluator</code>）与 <code>report_lint</code> 强校验证据等级（report-ready / exploratory / not_usable），缺基线或存泄漏直接阻断，绝不硬写结论。</p>
         </div>
         <ul class="facts">
-          <li><span>原片 → 成片</span><b>60:13 → 22:22</b></li>
-          <li><span>成片</span><b>23 集 · 3 季 + 1 集</b></li>
-          <li><span>片段 / 解说</span><b>29 段 / 8:39</b></li>
-          <li><span>交付门禁</span><b>verify 9 项</b></li>
-          <li><span>保留原声</span><b>13:44</b></li>
+          <li><span>脚本 / 规范</span><b>25 个确定性脚本 · 17 篇规范</b></li>
+          <li><span>分析分支</span><b>描述 / 预测 / 因果 / 实验</b></li>
+          <li><span>准入门禁</span><b>9 道硬 Gate · report_lint</b></li>
+          <li><span>实战审计</span><b>碳酸锂 6 主题（16 缺陷已修）</b></li>
+          <li><span>交接契约</span><b>contract / risk / claim JSON</b></li>
+        </ul>
+      </div>
+      <div class="links">
+        <a class="key" href="data-analysis.html">看碳酸锂审计与 Gate 案例 →</a>
+        <a href="https://github.com/sk123qaq/useful_skill/tree/main/data_analysis_pro">GitHub / data_analysis_pro</a>
+      </div>
+    </article>
+
+    <article class="pj">
+      <div class="pj-head">
+        <span class="pj-no">03</span>
+        <h3>内容生产自动化流水线<small>video-commentary · 2026.09–11</small></h3>
+      </div>
+      <div class="pj-body">
+        <div>
+          <p>将外语影视长片自动制作为中文解说成片：<b>ASR 吞尾补测 → Pilot 分位语速标定 → TTS 合成 + ASR 回读校验 → 语音缝审计 29 段切点 → GPU <code>h264_vaapi</code> 渲染与 <code>.part.mp4</code> 原子替换 → 9 项全片核验</b>。单集制作周期由 2 天压至 2 小时，累计节省约 320 人时。</p>
+          <p class="why">同一套 17 脚本模块化工作流稳定批产 23 集，Pilot 标定将净吐字率 CV 从 6.3% 降至 1.8%，<code>vaapi</code> 较 <code>x264</code> 提速 4.1 倍且支持异常回落 CPU；抖音发布 23 条获 9 万+ 播放、2,000+ 点击。</p>
+        </div>
+        <ul class="facts">
+          <li><span>脚本规模</span><b>17 个脚本 · 4,650+ 行</b></li>
+          <li><span>批量成片</span><b>23 集（单集 2 天 → 2 小时）</b></li>
+          <li><span>质检 / 回归</span><b>verify 9 项 + 9 组离线测试</b></li>
+          <li><span>线上效果</span><b>抖音 9 万+ 播放 · 2,000+ 点击</b></li>
+          <li><span>典型成片</span><b>60:13 → 22:22 · 29 段切点</b></li>
         </ul>
       </div>
       <div class="links">
@@ -232,85 +246,34 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
         <a href="https://v.douyin.com/hrzYgGBNUNE/">抖音代表作品</a>
       </div>
     </article>
-
-    <article class="pj">
-      <div class="pj-head">
-        <span class="pj-no">03</span>
-        <h3>数据分析 Skill 库<small>data_analysis_pro · 2026.03</small></h3>
-      </div>
-      <div class="pj-body">
-        <div>
-          <p>把 EDA → 统计检验 → 建模 → 归因 → 报告固化成可复跑的 pipeline，覆盖漏斗、留存、LTV、A/B 与因果。
-            每条结论由脚本产出证据，<b>gate 规则校验口径</b>，达不到等级就降级输出，不硬写结论。</p>
-          <p class="why">为什么值得给客户看：数据团队的"分析 Copilot"——
-            换一份数据就能重跑，产出 HTML / DOCX / PDF 与运行索引，分析师能复核每一步。</p>
-        </div>
-        <ul class="facts">
-          <li><span>脚本</span><b>25 个</b></li>
-          <li><span>参考文档</span><b>16 篇</b></li>
-          <li><span>产出格式</span><b>HTML / DOCX / PDF</b></li>
-          <li><span>定级</span><b>gate 规则</b></li>
-        </ul>
-      </div>
-      <div class="links">
-        <a href="https://github.com/sk123qaq/useful_skill/tree/main/data_analysis_pro">GitHub / data_analysis_pro</a>
-      </div>
-    </article>
-
-    <article class="pj">
-      <div class="pj-head">
-        <span class="pj-no">04</span>
-        <h3>Linux 网易云客户端<small>工程能力展示 · 2026.09–10</small></h3>
-      </div>
-      <div class="pj-body">
-        <div>
-          <p>PySide6 + mpv 的桌面客户端：扫码登录、四类搜索、583 首喜欢列表 1.3 秒载入、四类 LRU 缓存
-            （50MB–8GB）、歌词与主题。审计出 13 个缺陷并补齐回归用例。</p>
-          <p class="why">为什么放进来：它证明上面那些项目不是只会拼 prompt——
-            能读、能改、能测一个 8 千行的真实客户端。</p>
-        </div>
-        <ul class="facts">
-          <li><span>代码量</span><b>8,178 行 Python</b></li>
-          <li><span>测试</span><b>184 项离线测试</b></li>
-          <li><span>首屏</span><b>1.3 秒</b></li>
-          <li><span>提交</span><b>21</b></li>
-        </ul>
-      </div>
-      <div class="links">
-        <a href="https://github.com/sk123qaq/netease-music-linux">GitHub / netease-music-linux</a>
-      </div>
-    </article>
   </section>
 
   <section class="howto">
-    <h2><i>贰</i>我怎么交付</h2>
+    <h2><i>贰</i>工程原则</h2>
     <div class="points">
       <article>
-        <h4>先定验收，再写代码</h4>
-        <p>每个项目动手前先写清"什么算过"：引用要能回指行号、切点不能落在台词里、gate 达不到就降级。
-          验收标准写在仓库里，不写在聊天记录里。</p>
+        <h4>判断与计算解耦</h4>
+        <p>大模型只做口径理解、路由与语义归纳；切分、排序、泄漏扫描、回查与统计检验全由确定性脚本执行，阶段之间用带 Schema 的 JSON 工件显式交接。</p>
       </article>
       <article>
-        <h4>门禁不过，不发布</h4>
-        <p>book-corpus 有发布门禁，流水线有 9 项核对，数据分析有 gate 定级。
-          失败项带具体定位（字幕行号、章节行号），能定点修，不用从头重跑。</p>
+        <h4>评测与门禁先行</h4>
+        <p>检索调参靠 120 题 Gold Set 4 折交叉验证，数据分析靠 9 道硬 Gate 定级，音视频出片靠 9 项 <code>verify.py</code> 普查——不过门禁不输出。</p>
       </article>
       <article>
-        <h4>交付四件套</h4>
-        <p>成片/页面 + 一页说明 + 部署与交接文档 + 已知局限。客户拿得走、同事接得住，
-          不留下"只有我能跑"的东西。</p>
+        <h4>全链路可溯源</h4>
+        <p>问答每条依据锚定原文文件与真实行号，分析每条结论经 <code>supported_by</code> 绑定工件，旁批锚定正文 <code>block_id</code>，不猜、不编、可重跑复核。</p>
       </article>
     </div>
   </section>
 
   <footer>
-    <p>简历与一页总览：<a href="assets/resume.pdf">史可-简历-AI解决方案-FDE.pdf</a>
-      · 本页可直接 Ctrl/Cmd+P 存成 PDF。</p>
+    <p>完整简历：<a href="assets/resume.pdf">史可-简历-数据智能体.pdf</a>
+      · 本页可直接 Ctrl/Cmd+P 导出为 1 页 A4 总览。</p>
     <p>GitHub：<a href="https://github.com/sk123qaq">github.com/sk123qaq</a>
       · 邮箱：<a href="mailto:2689181501@qq.com">2689181501@qq.com</a>
       · 抖音：<a href="https://v.douyin.com/hrzYgGBNUNE/">代表作品</a></p>
-    <p>北京 · 可出差 / 驻场 · 随时到岗</p>
-    <p class="sign">2026-11 · 所有数字取自仓库与本机产物，可复核</p>
+    <p>北京 · 数据智能体工程师（指标口径 · 检索增强 · Agent 工程）· 随时到岗</p>
+    <p class="sign">2026-11 · 所有数字均取自本地源码仓库与实测日志，可复核</p>
   </footer>
 
 </main>

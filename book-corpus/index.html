@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>四读 · 把一本书裁成四种深度</title>
+<title>长文档混合检索与 AI 伴读系统 · book-corpus</title>
 <style>
 :root{
   --paper:#F4F1E8; --card:#FBF9F3; --ink:#1A1A18; --soft:#6E695E; --faint:#9C9587;
@@ -26,6 +26,7 @@ a{color:inherit}
   font-family:var(--sans); font-size:13px; letter-spacing:.14em; color:var(--faint);
 }
 .bar b{color:var(--ink); font-weight:700; letter-spacing:.06em}
+.bar a{text-decoration:none; border-bottom:1px solid var(--rule)}
 
 /* 题 */
 .lede{padding:64px 0 8px; border-bottom:1px solid var(--rule)}
@@ -34,21 +35,21 @@ a{color:inherit}
   margin:0 0 26px;
 }
 h1{
-  font-size:clamp(44px,6.6vw,82px); line-height:1.08; letter-spacing:-.012em;
+  font-size:clamp(40px,6.2vw,76px); line-height:1.1; letter-spacing:-.012em;
   font-weight:700; margin:0 0 28px;
 }
 h1 em{font-style:normal; color:var(--red)}
 .sub{
-  font-size:19px; line-height:1.95; color:#39362F; max-width:34em; margin:0 0 44px;
+  font-size:18.5px; line-height:1.95; color:#39362F; max-width:38em; margin:0 0 42px;
 }
 .figures{
   list-style:none; padding:26px 0 30px; margin:0;
   display:flex; flex-wrap:wrap; gap:0 0;
   border-top:1px solid var(--rule); font-family:var(--sans);
 }
-.figures li{padding:0 34px; border-left:1px solid var(--rule)}
+.figures li{padding:0 30px; border-left:1px solid var(--rule)}
 .figures li:first-child{padding-left:0; border-left:0}
-.figures b{display:block; font:700 30px/1.3 var(--serif); letter-spacing:0}
+.figures b{display:block; font:700 28px/1.3 var(--serif); letter-spacing:0}
 .figures span{display:block; font-size:12.5px; letter-spacing:.1em; color:var(--faint); margin-top:2px}
 
 /* 片 */
@@ -58,7 +59,7 @@ h1 em{font-style:normal; color:var(--red)}
   border:1px solid #CFC7B5; box-shadow:0 1px 0 #fff inset, 0 18px 44px -30px rgba(40,32,20,.55);
 }
 .film figcaption{
-  margin-top:16px; font-size:14.5px; color:var(--soft); max-width:46em;
+  margin-top:16px; font-size:14.5px; color:var(--soft); max-width:48em;
 }
 .film figcaption i{font-style:normal; color:var(--red)}
 
@@ -78,14 +79,15 @@ h2>i{font-style:normal; color:var(--red); margin-right:14px}
 }
 
 /* 架构图 */
-.arch svg{display:block; width:100%; height:auto; margin-top:4px}
+.arch .scroll{overflow-x:auto; overflow-y:hidden; padding-bottom:6px}
+.arch svg{display:block; width:100%; min-width:780px; height:auto; margin-top:4px}
 .arch figcaption{font-size:13.5px; color:var(--faint); margin-top:10px; font-family:var(--sans)}
 
 /* 静态页 */
 .pages{list-style:none; margin:0; padding:0; border-top:1px solid var(--rule)}
 .pages li{border-bottom:1px solid var(--rule)}
 .pages a{
-  display:grid; grid-template-columns:200px 1fr 24px; gap:24px; align-items:baseline;
+  display:grid; grid-template-columns:220px 1fr 24px; gap:24px; align-items:baseline;
   padding:18px 2px; text-decoration:none; transition:background .12s, padding .12s;
 }
 .pages a:hover{background:#EFEBDF; padding-left:10px; padding-right:10px}
@@ -95,7 +97,9 @@ h2>i{font-style:normal; color:var(--red); margin-right:14px}
 
 /* 尾 */
 footer{margin-top:80px; padding-top:26px; border-top:1px solid var(--ink); font-size:14px; color:var(--soft)}
-footer p{margin:0 0 10px; max-width:52em}
+footer p{margin:0 0 10px; max-width:54em}
+footer a{border-bottom:1px solid var(--rule); text-decoration:none}
+footer a:hover{color:var(--red); border-color:var(--red)}
 footer code{font-family:var(--sans); font-size:12.5px; background:#EAE5D7; padding:1px 5px}
 footer .sign{font-family:var(--sans); font-size:12px; letter-spacing:.14em; color:var(--faint); margin-top:26px}
 @media (max-width:820px){
@@ -110,57 +114,54 @@ footer .sign{font-family:var(--sans); font-size:12px; letter-spacing:.14em; colo
 </head>
 <body>
 
-<div class="bar"><span><b>四读</b> · book-corpus</span><span>静态样例 · 2026-11</span></div>
+<div class="bar"><span><b>史可</b> · 案例 01 · book-corpus</span><span><a href="../index.html">← 项目总览</a></span></div>
 
 <main>
 
   <div class="lede">
-    <p class="kicker">本地书库 · 四种读法 · 逐字回查</p>
-    <h1>把一本书<br>裁成四种<em>深度</em></h1>
-    <p class="sub">同一章原文，裁成速览、标准、深读、研究四档。原文一字不改，讲解只做旁批，
-      每条旁批挂回原文的块号。读到的每一句讲解，都能追回原书的那一行。</p>
+    <p class="kicker">混合检索 · 分级精排 · 100% 原文随文伴读</p>
+    <h1>把长文档做成<br>可<em>回查验证</em>的系统</h1>
+    <p class="sub">纳管 1,956 本多格式文档，落地 10.85 万章与 110.1 万个向量块。检索问答用混合召回 + 交叉编码精排定位有界证据窗，服务端逐行核对原文；阅读页推翻繁重预生成工单，重构为「100% 原文直出 + 划词随文工具台」。</p>
     <ul class="figures">
-      <li><b>15</b><span>本书</span></li>
-      <li><b>1,973</b><span>章原文</span></li>
-      <li><b>629</b><span>万字</span></li>
-      <li><b>4</b><span>档读法</span></li>
-      <li><b>0</b><span>个账号</span></li>
+      <li><b>1,956</b><span>纳管文档</span></li>
+      <li><b>10.85 万</b><span>章原文</span></li>
+      <li><b>110.1 万</b><span>float16 向量</span></li>
+      <li><b>0.925</b><span>书级 Hit@8</span></li>
+      <li><b>0.703</b><span>作答 PassMRR</span></li>
+      <li><b>0</b><span>云端账号</span></li>
     </ul>
   </div>
 
   <figure class="film">
     <video src="demo.mp4" poster="poster.jpg" controls autoplay muted loop playsinline></video>
-    <figcaption>89 秒，全程真录，无旁白：书架 → 书页 → 读本工单 → 四读 → 问书。
-      问书那段模型真跑了 <i>73.8 秒</i>，中间剪掉并打了字说明，其余原速。
-      背景音乐也是脚本合出来的，不是现成的曲子；默认静音，点右下角能听到。</figcaption>
+    <figcaption id="demo-caption">54 秒全程真机录屏（无旁白）：统一入口 → 书架与 100% 原文伴读工作台（知识地图、核心术语、纯 SVG 关系图、划词流式解释）→ 混合检索 + 流式问书与原文逐行高亮回查。
+      仅划词生成等待中段剪辑并标注了实测耗时（24.5 秒），其余全为原速实录；背景音乐由脚本合成，点右下角可开声。</figcaption>
   </figure>
 
   <section class="points">
     <article>
-      <h3>引文不是引用，是回查</h3>
-      <p>答案里的 8 条依据，每条都指回 <code>books/B0001/md/02_第二章优胜记略.md</code> 的某一行。
-        点开右栏就换成原文，命中句高亮。生成时就绑了块号，发布前逐条核对过原文。</p>
+      <h3>混合检索 + 分级精排</h3>
+      <p>放弃静态同义词表与低效全库重排，升级为「在线意图扩词 + BM25（FTS5）+ Qwen3-Embedding 110.1 万块 memmap」三层混合检索，并常驻 <code>bge-reranker-v2-m3</code> 仅切入单书选章与作答选窗。经 120 题 4 折交叉验证，书级 Hit@8 达 0.925、作答首窗命中率 WinHit@1 从 0.358 跃升至 0.650。</p>
     </article>
     <article>
-      <h3>四档是配额，不是风格</h3>
-      <p>C 是留下的原文比例，E 是旁批能占的字数上限：速览 C40–55% · E≤10%，标准 60–75% · E≤25%，
-        深读 80–90% · E≤40%，研究 90–100% · E≤50%。出了带宽，门禁不发布。</p>
+      <h3>SSE 流式与引文逐行回查</h3>
+      <p>采用「检索供给 5 窗 / 1.8 万字有界证据 → 模型归纳不自搜」解耦，回答直连模型 HTTP 实现 SSE 流式分节上屏与暂停续答。所有输出强制经服务端回查 <code>books/&lt;uid&gt;/md/章节.md</code> 真实行号，查无实据即丢弃，不足 2 条降置信度。</p>
     </article>
     <article>
-      <h3>五个服务，零账号</h3>
-      <p>书库是本地 markdown，索引与渲染都是 Python 标准库，五个服务只绑 <code>127.0.0.1</code>。
-        问书两次模型调用：先把口语问法扩成 4 条检索式（带缓存），再据检索到的原文窗口作答；其余全在本地跑。</p>
+      <h3>100% 原文 + 划词伴读台</h3>
+      <p>在实战中推翻繁重的预生成“四读工单”体系，进章即直出 100% 原文，按需生成带短章防注水门控的章节知识地图；拖选正文或点段尾 <code>✦</code> 流式生成 7 类纯 SVG 关系图、讲人话举例、对读翻译与锚定 <code>block_id</code> 的永久旁批。</p>
     </article>
   </section>
 
   <section class="arch">
-    <h2><i>壹</i>两道工序</h2>
+    <h2><i>壹</i>全链路架构</h2>
     <figure style="margin:0">
-      <svg viewBox="-3 -8 1006 552" role="img" aria-label="离线烘焙与在线问书两条链路">
+      <div class="scroll">
+      <svg viewBox="-3 -8 1006 540" role="img" aria-label="入库向量化、在线混合检索精排问答、100%原文伴读台与5端本地服务">
         <defs>
           <style>
             .bx{fill:#FBF9F3;stroke:#CFC7B5;stroke-width:1}
-            .bx-red{fill:#FBF9F3;stroke:#A8442F;stroke-width:1.2}
+            .bx-red{fill:#FBF9F3;stroke:#A8442F;stroke-width:1.25}
             .t{font-family:"Noto Serif CJK SC",serif;font-size:14px;fill:#1A1A18}
             .s{font-family:"Noto Sans CJK SC",sans-serif;font-size:10.5px;fill:#8C8578;letter-spacing:0}
             .lane{font-family:"Noto Sans CJK SC",sans-serif;font-size:11px;fill:#6E695E;letter-spacing:.16em}
@@ -171,130 +172,117 @@ footer .sign{font-family:var(--sans); font-size:12px; letter-spacing:.14em; colo
           </marker>
         </defs>
 
-        <!-- 离线 -->
-        <text class="lane" x="0" y="12">离线 · 生成一章的读本</text>
+        <!-- 离线入库与索引 -->
+        <text class="lane" x="0" y="12">入库与索引 · 全链路原子落盘与断点续跑</text>
         <g>
-          <rect class="bx" x="0" y="28" width="158" height="70"/>
-          <text class="t" x="13" y="56">原文 md 分章</text>
-          <text class="s" x="13" y="76">1,973 章 · 629 万字</text>
+          <rect class="bx" x="0" y="28" width="190" height="72"/>
+          <text class="t" x="14" y="55">11 种格式分级路由</text>
+          <text class="s" x="14" y="77">PDF 文本直抽 / PaddleOCR 13.8万页</text>
 
-          <rect class="bx" x="182" y="28" width="116" height="70"/>
-          <text class="t" x="195" y="56">切块</text>
-          <text class="s" x="195" y="76">37 块 · 未删字</text>
+          <rect class="bx" x="218" y="28" width="180" height="72"/>
+          <text class="t" x="232" y="55">规范化章 md 落盘</text>
+          <text class="s" x="232" y="77">10.85 万章 · 300.6 万段 · 6.99 亿字</text>
 
-          <rect class="bx" x="322" y="28" width="146" height="70"/>
-          <text class="t" x="335" y="56">标注 → 四档</text>
-          <text class="s" x="335" y="76">块级取舍 · 可重放</text>
+          <rect class="bx" x="426" y="28" width="166" height="72"/>
+          <text class="t" x="440" y="55">FTS5 倒排索引</text>
+          <text class="s" x="440" y="77">CJK 二元组 · 纯 BM25 可降级</text>
 
-          <rect class="bx" x="492" y="28" width="130" height="70"/>
-          <text class="t" x="505" y="56">门禁 G1–G9</text>
-          <text class="s" x="505" y="76">C 覆盖 · E 旁批</text>
+          <rect class="bx" x="620" y="28" width="192" height="72"/>
+          <text class="t" x="634" y="55">Qwen3-Embed 向量</text>
+          <text class="s" x="634" y="77">110.1 万块 f16 (2.1GB memmap)</text>
 
-          <rect class="bx" x="646" y="28" width="148" height="70"/>
-          <text class="t" x="659" y="56">渲染</text>
-          <text class="s" x="659" y="76">四档内联一页</text>
-
-          <rect class="bx" x="818" y="28" width="182" height="70"/>
-          <text class="t" x="831" y="56">读本页 HTML</text>
-          <text class="s" x="831" y="76">旁批挂块号 · 翻开即读</text>
+          <rect class="bx" x="840" y="28" width="160" height="72"/>
+          <text class="t" x="854" y="55">正文伴读工作台</text>
+          <text class="s" x="854" y="77">100% 原文 + 导图 + 7 类 SVG</text>
         </g>
         <g>
-          <path class="ar" d="M160,63 L178,63" marker-end="url(#m)"/>
-          <path class="ar" d="M300,63 L318,63" marker-end="url(#m)"/>
-          <path class="ar" d="M470,63 L488,63" marker-end="url(#m)"/>
-          <path class="ar" d="M624,63 L642,63" marker-end="url(#m)"/>
-          <path class="ar" d="M796,63 L814,63" marker-end="url(#m)"/>
+          <path class="ar" d="M190,64 L214,64" marker-end="url(#m)"/>
+          <path class="ar" d="M398,64 L422,64" marker-end="url(#m)"/>
+          <path class="ar" d="M592,64 L616,64" marker-end="url(#m)"/>
+          <path class="ar" d="M812,64 L836,64" marker-end="url(#m)"/>
         </g>
 
-        <!-- 在线 -->
-        <text class="lane" x="0" y="176">在线 · 问一句话（一次模型调用）</text>
+        <!-- 在线检索问答 -->
+        <text class="lane" x="0" y="168">在线问书 · Gold-120 四折调优 + SSE 流式暂停续答</text>
         <g>
-          <rect class="bx" x="0" y="192" width="158" height="70"/>
-          <text class="t" x="13" y="220">一句话的问题</text>
-          <text class="s" x="13" y="240">「精神胜利法有几种？」</text>
+          <rect class="bx" x="0" y="186" width="144" height="72"/>
+          <text class="t" x="14" y="213">01 意图扩词</text>
+          <text class="s" x="14" y="235">在线扩写 + 缓存复用</text>
 
-          <rect class="bx" x="182" y="192" width="124" height="70"/>
-          <text class="t" x="195" y="220">理解问题</text>
-          <text class="s" x="195" y="240">6 组词 · 0.2ms</text>
+          <rect class="bx" x="168" y="186" width="186" height="72"/>
+          <text class="t" x="182" y="213">02 三层混合召回</text>
+          <text class="s" x="182" y="235">BM25 + 向量 · Hit@8 0.925</text>
 
-          <rect class="bx" x="330" y="192" width="108" height="70"/>
-          <text class="t" x="343" y="220">词循环</text>
-          <text class="s" x="343" y="240">2 轮 · 20ms</text>
+          <rect class="bx-red" x="378" y="186" width="212" height="72"/>
+          <text class="t" x="392" y="213">03 分级交叉编码精排</text>
+          <text class="s" x="392" y="235">bge-reranker 切入选章/选窗</text>
 
-          <rect class="bx" x="462" y="192" width="154" height="70"/>
-          <text class="t" x="475" y="220">打分与选章</text>
-          <text class="s" x="475" y="240">评 7 本 · 选 3 章 · 37ms</text>
+          <rect class="bx" x="614" y="186" width="182" height="72"/>
+          <text class="t" x="628" y="213">04 有界证据窗</text>
+          <text class="s" x="628" y="235">≤5 窗 1.8 万字 · WinHit@1 0.65</text>
 
-          <rect class="bx" x="640" y="192" width="128" height="70"/>
-          <text class="t" x="653" y="220">书卡</text>
-          <text class="s" x="653" y="240">主书 + 跨书</text>
-
-          <rect class="bx" x="792" y="192" width="208" height="70"/>
-          <text class="t" x="805" y="220">回答</text>
-          <text class="s" x="805" y="240">分部分 · 置信度 · 73.8s</text>
+          <rect class="bx" x="820" y="186" width="180" height="72"/>
+          <text class="t" x="834" y="213">05 SSE 流式归纳</text>
+          <text class="s" x="834" y="235">分节渲染 · 暂停与断点续答</text>
         </g>
         <g>
-          <path class="ar" d="M160,227 L178,227" marker-end="url(#m)"/>
-          <path class="ar" d="M308,227 L326,227" marker-end="url(#m)"/>
-          <path class="ar" d="M440,227 L458,227" marker-end="url(#m)"/>
-          <path class="ar" d="M618,227 L636,227" marker-end="url(#m)"/>
-          <path class="ar" d="M770,227 L788,227" marker-end="url(#m)"/>
-          <path class="ar" d="M896,264 L896,288 L520,288 L520,304" marker-end="url(#m)"/>
+          <path class="ar" d="M144,222 L164,222" marker-end="url(#m)"/>
+          <path class="ar" d="M354,222 L374,222" marker-end="url(#m)"/>
+          <path class="ar" d="M590,222 L610,222" marker-end="url(#m)"/>
+          <path class="ar" d="M796,222 L816,222" marker-end="url(#m)"/>
+          <path class="ar" d="M910,258 L910,286 L500,286 L500,304" marker-end="url(#m)"/>
         </g>
 
         <!-- 回查 -->
-        <rect class="bx-red" x="0" y="306" width="1000" height="84"/>
-        <text class="t" x="20" y="334" style="font-weight:700">每条引文回查到行</text>
-        <text class="s" x="20" y="356">books/B0001/md/02_第二章优胜记略.md · 命中句高亮 · 右栏就是原文，不跳页</text>
-        <text class="s" x="20" y="376" style="fill:#A8442F">依据、缺口共用一套块号 —— 答案里「没讲到的」也标了出处</text>
+        <rect class="bx-red" x="0" y="308" width="1000" height="84"/>
+        <text class="t" x="20" y="336" style="font-weight:700">服务端强校验：每条引文回查原文真实行号</text>
+        <text class="s" x="20" y="358">不采信模型输出行号，服务端逐行/跨行比对 books/&lt;uid&gt;/md/章节.md，查无实据立即丢弃，有效引文 &lt;2 条自动降置信度</text>
+        <text class="s" x="20" y="378" style="fill:#A8442F">点开任意依据右侧抽屉直出原文并高亮命中行 · 全链路支持无显卡/离线零依赖降级</text>
 
         <!-- 服务 -->
-        <text class="lane" x="0" y="446">运行时 · 只绑 127.0.0.1</text>
+        <text class="lane" x="0" y="446">5 个本地服务 · 只绑 127.0.0.1（外加 18080 向量 / 18081 精排常驻接口）</text>
         <g>
-          <rect class="bx" x="0" y="460" width="112" height="32"/><text class="s" x="13" y="481" style="fill:#1A1A18">8773 入口</text>
-          <rect class="bx" x="128" y="460" width="112" height="32"/><text class="s" x="141" y="481" style="fill:#1A1A18">8771 四读</text>
-          <rect class="bx" x="256" y="460" width="112" height="32"/><text class="s" x="269" y="481" style="fill:#1A1A18">8765 问书</text>
-          <rect class="bx" x="384" y="460" width="112" height="32"/><text class="s" x="397" y="481" style="fill:#1A1A18">8772 日课</text>
-          <rect class="bx" x="512" y="460" width="112" height="32"/><text class="s" x="525" y="481" style="fill:#1A1A18">8770 操作台</text>
-          <text class="s" x="656" y="481">stdlib · 无框架 · 无 Docker · 无账号</text>
+          <rect class="bx" x="0" y="460" width="118" height="32"/><text class="s" x="14" y="481" style="fill:#1A1A18">8773 统一入口</text>
+          <rect class="bx" x="132" y="460" width="118" height="32"/><text class="s" x="146" y="481" style="fill:#1A1A18">8771 伴读工作台</text>
+          <rect class="bx" x="264" y="460" width="118" height="32"/><text class="s" x="278" y="481" style="fill:#1A1A18">8765 检索问答</text>
+          <rect class="bx" x="396" y="460" width="118" height="32"/><text class="s" x="410" y="481" style="fill:#1A1A18">8772 每日日课</text>
+          <rect class="bx" x="528" y="460" width="118" height="32"/><text class="s" x="542" y="481" style="fill:#1A1A18">8770 运维操作台</text>
+          <text class="s" x="668" y="481">6.79 万行 Python · 76 测试文件 · 225+ 提交</text>
         </g>
       </svg>
-      <figcaption>左半是离线：切块、投影、门禁、渲染，全部可重放。右半只发生在提问之后，一次模型调用。</figcaption>
+      </div>
+      <figcaption><span class="hint"></span>核心链路全本地可重跑；无 GPU 或精排服务离线时自动平滑降级回 BM25 / RRF。</figcaption>
     </figure>
   </section>
 
   <section class="pages-wrap">
-    <h2><i>贰</i>自己点</h2>
+    <h2><i>贰</i>脱机可点的静态样例</h2>
     <ul class="pages">
-      <li><a href="pages/home.html"><b>入口</b><span>三个动作：找一段、翻开书、往期日课</span><i>→</i></a></li>
-      <li><a href="pages/shelf.html"><b>书架</b><span>15 本，书脊高度按章数、厚度按字数</span><i>→</i></a></li>
-      <li><a href="pages/book-B0001.html"><b>书页 · 阿Q正传</b><span>逐章工单，四档读本的生成状态</span><i>→</i></a></li>
-      <li><a href="pages/reader-B0001-03.html"><b>读本 · 第三章</b><span>四档同在页内，数字键 1–4 换档，旁批挂依据</span><i>→</i></a></li>
-      <li><a href="pages/answer.html"><b>问书答案</b><span>视频里那一问的完整答案，8 条依据可点</span><i>→</i></a></li>
-      <li><a href="pages/catalog.html"><b>书目</b><span>每本的章数、字数、读本进度</span><i>→</i></a></li>
+      <li><a href="pages/home.html"><b>统一入口</b><span>三个主动作：找一段、翻开书、往期日课</span><i>→</i></a></li>
+      <li><a href="pages/shelf.html"><b>书架</b><span>书墙视图，高度按章数、厚度按字数</span><i>→</i></a></li>
+      <li><a href="pages/book-B1957.html"><b>书页 · 阿Q正传</b><span>9 章目录与已伴读章目汇总</span><i>→</i></a></li>
+      <li><a href="pages/chapter-B1957-03.html"><b>伴读工作台 · 第三章</b><span>100% 原文直出，可切换全章知识地图、核心术语、纯 SVG 关系图与拆解前提旁批</span><i>→</i></a></li>
+      <li><a href="pages/answer.html"><b>研究台 · 问书答案</b><span>三栏会话、可展开 5 阶段检索明细，及右栏《阿Q正传》逐行高亮回查</span><i>→</i></a></li>
+      <li><a href="pages/catalog.html"><b>书目筛选</b><span>按学科分类与关键词筛选书库目录</span><i>→</i></a></li>
     </ul>
   </section>
 
   <section>
-    <h2><i>叁</i>这个样例是什么</h2>
-    <p style="max-width:52em;margin:0 0 18px">
-      真实跑过的一台机器，脱机导出成静态 HTML：没有后端，点不到的都是没导出的页面。
-      视频和答案都是真机真录，模型是 <code style="font-family:var(--sans);font-size:12.5px;background:#EAE5D7;padding:1px 5px">opencode-go/deepseek-v4.1-flash</code>，
-      问书那一次 73.8 秒、8 条引文全部回查通过。
+    <h2><i>叁</i>样例口径与版权说明</h2>
+    <p style="max-width:54em;margin:0 0 18px">
+      真实实例跑在本机，脱机导出为静态 HTML：没有后端，涉及模型实时生成的按钮会提示「静态样例」。
+      问书演示与导出会话均采用实时检索与 SSE 流式作答，8 条引文经服务端逐行核验通过。
     </p>
-    <p style="max-width:52em">
-      静态样例里只导出公有领域《阿Q正传》的全文（9 章）；其余书目只出现书名和单句引文，
-      正文不导出。
+    <p style="max-width:54em">
+      为严格尊重版权，静态样例仅导出公有领域《阿Q正传》（<code>B1957</code>，鲁迅，9 章）的正文与伴读页面；其余有版权书目不导出正文，检索追溯片段仅保留开头示意。
     </p>
   </section>
 
   <footer>
-    <p><b style="font-family:var(--sans);font-size:13px;letter-spacing:.05em">怎么生成</b>　
-      三条命令，按顺序：<code>node tools/export_pages.js</code>（导出静态页）、
-      <code>node tools/record_demo.js</code>（真录四段）、<code>bash tools/make_video.sh</code>（剪成 demo.mp4）。
-      依赖 Playwright 与 ffmpeg，详见 <code>README.md</code>。</p>
-    <p>仓库：<code>book-corpus</code>（代码）· <code>book-corpus-data</code>（书库正文，私有）。</p>
-    <p class="sign">四读 · 静态样例 · 2026-11-10</p>
+    <p>源码仓库：<a href="https://github.com/sk123qaq/book-corpus">github.com/sk123qaq/book-corpus</a>
+      · 其余案例：<a href="../data-analysis.html">02 数据分析 Skill 工作流</a> · <a href="../video-pipeline.html">03 内容生产自动化流水线</a></p>
+    <p>重生成工具：<code>node tools/export_pages.js</code> · <code>node tools/record_demo.js</code> · <code>bash tools/make_video.sh</code>（见 <code>README.md</code>）</p>
+    <p class="sign">长文档混合检索与 AI 伴读系统 · 静态样例 · 2026-11-16</p>
   </footer>
 
 </main>
