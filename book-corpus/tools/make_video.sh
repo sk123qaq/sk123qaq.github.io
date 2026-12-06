@@ -33,17 +33,17 @@ enc () { # enc <in> <out> <ss> <t|-> [extra vf]
   local vf="scale=1920:1080:flags=lanczos,fps=30,format=yuv420p"
   [ -n "$extra" ] && vf="$vf,$extra"
   if [ "$t" = "-" ]; then
-    ffmpeg -v error -y -ss "$ss" -i "$src" -vf "$vf" -c:v libx264 -preset medium -crf 19 -an "$dst"
+    ffmpeg -v error -y -ss "$ss" -i "$src" -vf "$vf" -c:v libx264 -preset medium -crf 21 -an "$dst"
   else
-    ffmpeg -v error -y -ss "$ss" -t "$t" -i "$src" -vf "$vf" -c:v libx264 -preset medium -crf 19 -an "$dst"
+    ffmpeg -v error -y -ss "$ss" -t "$t" -i "$src" -vf "$vf" -c:v libx264 -preset medium -crf 21 -an "$dst"
   fi
 }
 
 echo "— 编码片头与统一入口"
-enc "$CLIPS/card-title.webm" "$SEG/01.mp4" 0.30 4.40 "fade=t=in:st=0:d=0.5"
+enc "$CLIPS/card-title.webm" "$SEG/01.mp4" 0.30 4.00 "fade=t=in:st=0:d=0.5"
 enc "$CLIPS/home.webm"       "$SEG/02.mp4" 0.30 -
 
-echo "— 编码正文伴读工作台 (explainWall=${EXP_WALL}s)"
+echo "— 编码朱批书案伴读工作台 (explainWall=${EXP_WALL}s)"
 if python3 -c "import sys; sys.exit(0 if float('$EXP_WALL') > 9.0 else 1)"; then
   EXP_CUT_END=$(python3 -c "print(round(float('$EXP_AT') + 3.2, 2))")
   EXP_RESUME=$(python3 -c "print(round(float('$EXP_DONE') - 1.5, 2))")
@@ -69,8 +69,9 @@ else
   enc "$CLIPS/ask.webm" "$SEG/04.mp4" 0.30 -
 fi
 
-echo "— 编码片尾"
-enc "$CLIPS/card-outro.webm" "$SEG/05.mp4" 0.30 4.40 "fade=t=out:st=3.7:d=0.7"
+echo "— 编码操作台 v2（总览 + 移动互联）与片尾"
+enc "$CLIPS/ops.webm"        "$SEG/05.mp4" 0.30 -
+enc "$CLIPS/card-outro.webm" "$SEG/06.mp4" 0.30 4.00 "fade=t=out:st=3.3:d=0.7"
 
 : > "$SEG/list.txt"
 for f in "$SEG"/0*.mp4; do echo "file '$f'" >> "$SEG/list.txt"; done
@@ -87,8 +88,8 @@ ffmpeg -v error -y -i "$OUT/demo.mp4" -i "$BUILD/music.wav" -map 0:v:0 -map 1:a:
 mv "$BUILD/demo+mux.mp4" "$OUT/demo.mp4"
 
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$OUT/demo.mp4"
-echo "— 封面 (取伴读知识地图画面)"
-cp "$OUT/shots/02-workbench-map.png" /tmp/poster_src.png 2>/dev/null || true
+echo "— 封面 (取伴读防重叠蓝图画面)"
+cp "$OUT/shots/03-workbench-blueprint.png" /tmp/poster_src.png 2>/dev/null || cp "$OUT/shots/02-workbench-map.png" /tmp/poster_src.png 2>/dev/null || true
 if [ -f /tmp/poster_src.png ]; then
   ffmpeg -v error -y -i /tmp/poster_src.png -q:v 3 "$OUT/poster.jpg"
   rm -f /tmp/poster_src.png

@@ -50,34 +50,34 @@ const c = new URLSearchParams(location.search).get('c') || 'title';
 const brand = `<div class="brand"><span class="marks"><i></i><i></i><i></i></span>书库<small>BOOK-CORPUS</small></div>`;
 const cards = {
   title: `
-    <div class="top">${brand}<div style="font-size:15px;letter-spacing:.18em;color:#8A877C">本地实例 · 1,956 本多格式文档</div></div>
+    <div class="top">${brand}<div style="font-size:15px;letter-spacing:.18em;color:#8A877C">本地实例 · 1,905 本多格式文档</div></div>
     <div class="mid">
-      <div class="eyebrow">混合检索 · 分级精排 · 随文伴读</div>
+      <div class="eyebrow">混合检索 · 7×19 伴读蓝图 · 移动互联</div>
       <h1>把长文档做成<br>可<em>回查验证</em>的系统</h1>
       <div class="rule"></div>
-      <div class="lead">1,823 本已拆章落地 10.85 万章与 110.1 万个向量块 ——<br>BM25 + 向量 + 交叉编码精排、SSE 流式问书，与 100% 原文划词伴读。</div>
+      <div class="lead">1,810 本已拆章落地 11.78 万章与 109.2 万个向量块 ——<br>BM25 + 向量 + 交叉编码精排、7 视角 × 19 防重叠蓝图，与 BanRead 移动互联。</div>
       <div class="stats">
-        <div><b>1,956</b><span>纳 管 文 档</span></div>
-        <div><b>10.85 万</b><span>章 原 文</span></div>
-        <div><b>110.1 万</b><span>向 量 块</span></div>
-        <div><b>0</b><span>云 端 账 号</span></div>
+        <div><b>1,905</b><span>纳 管 文 档</span></div>
+        <div><b>11.78 万</b><span>章 原 文</span></div>
+        <div><b>109.2 万</b><span>向 量 块</span></div>
+        <div><b>7×19</b><span>视角与蓝图</span></div>
       </div>
     </div>
-    <div class="foot"><div>2026 · 11</div><div class="r"><span>SQLite FTS5 + Qwen3-Embed + bge-reranker</span><span>只绑 127.0.0.1</span></div></div>`,
+    <div class="foot"><div>2026 · 12</div><div class="r"><span>SQLite FTS5 + Qwen3-Embed + bge-reranker</span><span>TLA+ 写锁验真 · 仅绑 127.0.0.1</span></div></div>`,
   outro: `
     <div class="top">${brand}<div style="font-size:15px;letter-spacing:.18em;color:#8A877C">github.com/sk123qaq/book-corpus</div></div>
     <div class="mid center">
-      <div class="eyebrow">评测驱动 · 逐行回查</div>
+      <div class="eyebrow">评测驱动 · 形式化验真</div>
       <h1>不猜答案，<br>每句引文回到原文。</h1>
       <div class="rule"></div>
-      <div class="lead">120 题分层 Gold Set 四折调参，全库书级 Hit@8 达 0.925；<br>五个本地服务只绑 127.0.0.1，支持显卡预检与零依赖降级。</div>
+      <div class="lead">120 题分层 Gold Set 四折调参，全库书级 Hit@8 达 0.925；<br>TLA+ 736 态验明写锁互斥，8780 网关鉴权对接 BanRead 离线伴读。</div>
       <div class="stats">
         <div><b>0.925</b><span>书 级 Hit@8</span></div>
         <div><b>0.703</b><span>作 答 PassMRR</span></div>
-        <div><b>100%</b><span>原 文 直 出 伴 读</span></div>
+        <div><b>736 态</b><span>TLA+ 写 锁 验 真</span></div>
       </div>
     </div>
-    <div class="foot"><div>静态样例 · 仅含公有领域《阿Q正传》全文</div><div class="r"><span>2026 · 11</span></div></div>`,
+    <div class="foot"><div>静态样例 · 仅含公有领域《阿Q正传》全文</div><div class="r"><span>2026 · 12</span></div></div>`,
 };
 document.getElementById('frame').innerHTML = cards[c] || cards.title;
 document.title = 'card:' + c;

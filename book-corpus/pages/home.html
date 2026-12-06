@@ -2,9 +2,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>书库 · 今天读哪一页</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
 <style>
-#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:99;
+#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:9999;
   padding:10px 18px;border-radius:2px;background:#211e1a;color:#f3f0e7;font-size:13px;
   letter-spacing:.04em;opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
 #dead-toast.on{opacity:1;transform:translate(-50%,0)}
@@ -20,8 +20,8 @@
       </div>
     </div>
     <div class="dateline">
-      <div><b>2026.11.16</b><span class="sep">/</span>星期一</div>
-      <div>1,819 本可读</div>
+      <div><b>2026.12.06</b><span class="sep">/</span>星期日</div>
+      <div>1,809 本可读</div>
     </div>
   </header>
 
@@ -33,7 +33,7 @@
       </div>
       <ol class="toc">
         <li>
-          <a class="row" href="#" data-dead="「/go/search」" target="_blank" rel="noopener" data-key="1">
+          <a class="row" href="answer.html" rel="noopener" data-key="1">
             <span class="num">壹</span>
             <span>
               <span class="title">找一段</span>
@@ -44,24 +44,24 @@
           </a>
         </li>
         <li>
-          <a class="row" href="#" data-dead="「/go/reading」" target="_blank" rel="noopener" data-key="2">
+          <a class="row" href="shelf.html" rel="noopener" data-key="2">
             <span class="num">贰</span>
             <span>
               <span class="title">翻开书</span>
-              <span class="desc">100% 完整正文直出，按需展开知识地图与划词伴读。</span>
+              <span class="desc">100% 完整正文直出，按需展开知识地图与 7×19 结构蓝图。</span>
             </span>
-            <span class="meta">1,819 本可读</span>
+            <span class="meta">1,809 本可读</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </li>
         <li>
-          <a class="row" href="#" data-dead="「/go/daily」" target="_blank" rel="noopener" data-key="3">
+          <a class="row" href="#" rel="noopener" data-key="3" data-dead="「往期日课」">
             <span class="num">叁</span>
             <span>
               <span class="title">往期日课</span>
               <span class="desc">每天一章，一段话。前面几期都在这里。</span>
             </span>
-            <span class="meta">10 期</span>
+            <span class="meta">12 期</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -79,7 +79,7 @@
     <span class="keys">
       <span><kbd>1</kbd> 找一段</span><span><kbd>2</kbd> 翻开书</span><span><kbd>3</kbd> 往期日课</span>
     </span>
-    <a class="admin" href="#" data-dead="「/go/ops」" target="_blank" rel="noopener">管理</a>
+    <a class="admin" href="ops.html" rel="noopener">管理</a>
   </footer>
 </div>
 
@@ -97,6 +97,27 @@
     clearTimeout(timer);
     timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
   }
+
+  function applyReadingTheme(choice) {
+    var root = document.documentElement;
+    var isNight = choice === 'night';
+    var isCold = choice === 'cold';
+    if (choice === 'night') {
+      var curNight = root.getAttribute('data-theme') === 'night';
+      isNight = !curNight;
+      isCold = root.classList.contains('cold');
+    }
+    if (!isNight) {
+      root.classList.toggle('cold', isCold);
+    }
+    if (document.body) document.body.classList.toggle('night', isNight);
+    var active = isNight ? 'night' : (isCold ? 'cold' : 'warm');
+    root.setAttribute('data-theme', active);
+    document.querySelectorAll('[data-theme-choice]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === active));
+    });
+  }
+
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('[data-dead]');
     if (a) {
@@ -104,41 +125,132 @@
       showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
       return;
     }
-    var btn = e.target.closest && e.target.closest('button');
-    if (!btn) return;
-    // 伴读页离线交互：知识地图 / 术语 / 旁批 / 抽屉 / 节点跳转
-    if (btn.id === 'btn-map' || btn.id === 'btn-terms') {
-      var drawer = document.getElementById('map-drawer');
-      if (drawer) {
-        var on = btn.getAttribute('aria-pressed') === 'true';
-        btn.setAttribute('aria-pressed', String(!on));
-        var mapOn = document.getElementById('btn-map')?.getAttribute('aria-pressed') === 'true';
-        var termOn = document.getElementById('btn-terms')?.getAttribute('aria-pressed') === 'true';
-        drawer.hidden = !(mapOn || termOn);
-        var secs = drawer.querySelector('.map-sections');
-        var terms = drawer.querySelector('.term-pills');
-        if (secs) secs.style.display = mapOn ? '' : 'none';
-        if (terms) terms.style.display = termOn ? '' : 'none';
+
+    // 操作台左侧导航拦截（仅导出总览视图）
+    var opsNav = e.target.closest && e.target.closest('#nav a');
+    if (opsNav) {
+      e.preventDefault();
+      if (opsNav.getAttribute('href') !== '#overview') {
+        showToast('静态样例 · 仅导出操作台总览视图');
       }
       return;
     }
+
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+
+    // 伴读页三色纸张主题切换（暖纸 / 冷纸 / 夜读）
+    if (btn.hasAttribute('data-theme-choice')) {
+      applyReadingTheme(btn.getAttribute('data-theme-choice'));
+      return;
+    }
+
+    // 检索页 / 操作台页 纸昼 / 墨夜切换
+    if (btn.id === 'theme-toggle') {
+      var doc = document.documentElement;
+      if (doc.hasAttribute('data-theme') && doc.getAttribute('data-theme') === 'night') {
+        doc.setAttribute('data-theme', 'light');
+        var m1 = document.querySelector('meta[name="color-scheme"]');
+        if (m1) m1.setAttribute('content', 'light');
+      } else if (document.getElementById('nav')) {
+        doc.setAttribute('data-theme', 'night');
+        var m2 = document.querySelector('meta[name="color-scheme"]');
+        if (m2) m2.setAttribute('content', 'dark');
+      } else {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          var isDark = meta.content === 'dark';
+          meta.content = isDark ? 'light' : 'dark';
+        }
+      }
+      return;
+    }
+
+    // 伴读页：左栏书脊展开/收起
+    if (btn.id === 'btn-spine') {
+      var grid = document.getElementById('wb-grid');
+      if (grid) {
+        var hide = grid.classList.toggle('hide-spine');
+        btn.setAttribute('aria-pressed', String(!hide));
+      }
+      return;
+    }
+
+    // 伴读页：书脊 tab 切换（知识地图 / 核心术语 / 全书目录）
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms' || btn.id === 'btn-toc') {
+      var bMap = document.getElementById('btn-map');
+      var bTerms = document.getElementById('btn-terms');
+      var bToc = document.getElementById('btn-toc');
+      var mapBox = document.getElementById('map-drawer');
+      var tocBox = document.getElementById('toc-drawer');
+      var tab = btn.id === 'btn-toc' ? 'toc' : (btn.id === 'btn-terms' ? 'terms' : 'map');
+      if (bMap) bMap.setAttribute('aria-pressed', String(tab === 'map'));
+      if (bTerms) bTerms.setAttribute('aria-pressed', String(tab === 'terms'));
+      if (bToc) bToc.setAttribute('aria-pressed', String(tab === 'toc'));
+      if (tab === 'toc') {
+        if (mapBox) mapBox.hidden = true;
+        if (tocBox) tocBox.hidden = false;
+      } else {
+        if (tocBox) tocBox.hidden = true;
+        if (mapBox) {
+          mapBox.hidden = false;
+          var mapPane = document.getElementById('static-map-pane');
+          var termPane = document.getElementById('static-terms-pane');
+          if (mapPane && termPane) {
+            mapPane.hidden = tab !== 'map';
+            termPane.hidden = tab !== 'terms';
+          }
+        }
+      }
+      return;
+    }
+
+    // 伴读页：旁批显隐
     if (btn.id === 'btn-toggle-pins') {
       var on = btn.getAttribute('aria-pressed') === 'true';
       btn.setAttribute('aria-pressed', String(!on));
       document.body.classList.toggle('hide-pins', on);
       return;
     }
-    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-close') {
+
+    // 伴读页：右侧伴读抽屉展开/收起
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-top' || btn.id === 'btn-drawer-close' || btn.id === 'btn-drawer-reopen') {
       var dr = document.getElementById('assist-drawer');
-      var grid = document.getElementById('wb-grid');
-      if (dr && grid) {
-        var open = btn.id === 'btn-drawer' ? dr.hidden : false;
+      var grid2 = document.getElementById('wb-grid');
+      if (dr && grid2) {
+        var open = (btn.id === 'btn-drawer-close') ? false : (btn.id === 'btn-drawer-reopen' ? true : dr.hidden);
         dr.hidden = !open;
-        grid.classList.toggle('has-drawer', open);
-        document.getElementById('btn-drawer')?.setAttribute('aria-pressed', String(open));
+        grid2.classList.toggle('has-drawer', open);
+        var b1 = document.getElementById('btn-drawer');
+        var b2 = document.getElementById('btn-drawer-top');
+        var b3 = document.getElementById('btn-drawer-reopen');
+        if (b1) b1.setAttribute('aria-pressed', String(open));
+        if (b2) b2.setAttribute('aria-pressed', String(open));
+        if (b3) b3.hidden = open;
       }
       return;
     }
+
+    // 伴读页：切换已缓存的蓝图预览
+    if (btn.hasAttribute('data-run-blueprint')) {
+      var bpName = btn.getAttribute('data-run-blueprint');
+      var cachedPane = document.querySelector('#static-blueprints [data-static-bp="' + bpName + '"]');
+      var diag = document.getElementById('drawer-diagram');
+      var empty = document.getElementById('drawer-empty');
+      if (cachedPane && diag) {
+        diag.innerHTML = cachedPane.innerHTML;
+        if (empty) empty.hidden = true;
+        document.querySelectorAll('#wb-profile-strip .marg-tool-btn').forEach(function(b){
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        return;
+      }
+      showToast('静态样例 · 该蓝图未预缓存，在线生成需本地运行服务');
+      return;
+    }
+
+    // 伴读页：节点回跳正文
     if (btn.hasAttribute('data-jump')) {
       var bid = btn.getAttribute('data-jump');
       var el = bid && document.getElementById('blk-' + bid);
@@ -149,7 +261,8 @@
       }
       return;
     }
-    // 问书页离线交互：展开/收起 5 阶段条、折叠单行、原文抽屉开关
+
+    // 问书页：展开/收起 5 阶段条、折叠单行、左右栏 tab、原文抽屉开关
     if (btn.classList.contains('strip-bar')) {
       var st = document.getElementById('stages');
       if (st) {
@@ -163,14 +276,32 @@
       if (row) row.classList.toggle('is-open');
       return;
     }
-    if (btn.id === 'drawer-toggle') {
-      var dr = document.getElementById('drawer');
-      if (dr) dr.classList.toggle('is-collapsed');
+    if (btn.id === 'tab-current' || btn.id === 'tab-history') {
+      var isHist = btn.id === 'tab-history';
+      var tc = document.getElementById('tab-current');
+      var th = document.getElementById('tab-history');
+      var pc = document.getElementById('panel-current');
+      var ph = document.getElementById('panel-history');
+      if (tc) { tc.classList.toggle('is-on', !isHist); tc.setAttribute('aria-selected', String(!isHist)); }
+      if (th) { th.classList.toggle('is-on', isHist); th.setAttribute('aria-selected', String(isHist)); }
+      if (pc) { if (isHist) pc.setAttribute('hidden', 'until-found'); else pc.removeAttribute('hidden'); }
+      if (ph) { if (!isHist) ph.setAttribute('hidden', 'until-found'); else ph.removeAttribute('hidden'); }
       return;
     }
-    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .think-opt, [data-reanswer]')) {
+    if (btn.id === 'drawer-toggle') {
+      var dr2 = document.getElementById('drawer');
+      if (dr2) dr2.classList.toggle('is-collapsed');
+      return;
+    }
+
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .drawer-send-btn, [data-run-ext], #btn-pin, [data-reanswer], [data-bp-zoom], [data-bp-zoom-inline]')) {
       e.preventDefault();
       showToast('静态样例 · 在线模型调用需本地运行服务');
+      return;
+    }
+    if (btn.hasAttribute('data-act')) {
+      e.preventDefault();
+      showToast('静态样例 · 运维写操作需本地运行操作台');
     }
   }, true);
 })();

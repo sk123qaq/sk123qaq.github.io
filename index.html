@@ -151,7 +151,7 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
 </head>
 <body>
 
-<div class="bar"><span><b>史可</b> · 项目总览</span><span>2026-11 · 北京</span></div>
+<div class="bar"><span><b>史可</b> · 项目总览</span><span>2026-12 · 北京</span></div>
 
 <main>
 
@@ -163,8 +163,8 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
     </p>
     <ul class="figures">
       <li><b>3</b><span>独立自研系统</span></li>
-      <li><b>1,956</b><span>纳管长文档</span></li>
-      <li><b>6.79 万</b><span>行 Python（主仓）</span></li>
+      <li><b>1,905</b><span>纳管长文档</span></li>
+      <li><b>7.08 万</b><span>行 Python（主仓）</span></li>
       <li><b>23</b><span>集视频成片</span></li>
       <li><b>9 万+</b><span>抖音播放</span></li>
     </ul>
@@ -177,18 +177,18 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
     <article class="pj">
       <div class="pj-head">
         <span class="pj-no">01</span>
-        <h3>长文档混合检索与 AI 伴读系统<small>book-corpus · 2026.10–11</small></h3>
+        <h3>长文档混合检索与 AI 伴读系统<small>book-corpus · 2026.10–12</small></h3>
       </div>
       <div class="pj-body">
         <div>
-          <p>纳管 1,956 本多格式文档（含 466 本 PDF、13.8 万页 OCR），1,823 本已拆章落地 10.85 万章 / 300.6 万段 / 6.99 亿字并切分 110.1 万个向量块。检索问答采用「在线扩词 + BM25 + 向量」三层混合检索与 <code>bge-reranker-v2-m3</code> 分级精排，SSE 流式回答并强制回查 <code>books/&lt;uid&gt;/md/章节.md:行号</code>，查无实据即丢弃。</p>
-          <p class="why">阅读工作台在实战中推翻繁重的预生成“四读工单”体系，重构为「100% 原文直出 + 划词随文工具台」：支持按需生成章节知识地图，并划词流式生成 7 类纯 SVG 关系图与锚定段落的永久旁批；5 个本地服务只绑 <code>127.0.0.1</code>，支持无显卡零依赖降级。</p>
+          <p>纳管 1,905 本多格式文档，1,810 本拆章落地 11.78 万章 / 311.9 万段 / 6.57 亿字，98% 经共享 L0/L1 内核规范化并切分 109.2 万块向量。问答采用「在线扩词 + BM25 + 向量」混合检索与 <code>bge-reranker-v2-m3</code> 精排，SSE 流式输出并强制回查 <code>books/&lt;uid&gt;/md/章节.md:行号</code>，打通检索与伴读双向跳转。</p>
+          <p class="why">朱批书案工作台 100% 原文直出，按学科推导 7 类视角 × 19 种防重叠蓝图与 13 个扩展动作；操作台事件驱动增量同步并经 TLA+ 736 态验明写锁互斥，新增 8780 鉴权移动网关对接 BanRead 安卓端，核心服务只绑 <code>127.0.0.1</code>。</p>
         </div>
         <ul class="facts">
-          <li><span>代码量 / 提交</span><b>6.79 万行 · 225+ commits</b></li>
-          <li><span>测试集</span><b>76 个测试文件 · 120 题 Gold Set</b></li>
+          <li><span>代码量 / 提交</span><b>7.08 万行 · 297 commits</b></li>
+          <li><span>测试 / 验真</span><b>98 文件 725 例 · TLA+ 验锁</b></li>
           <li><span>召回 / 精排</span><b>Hit@8 0.925 · PassMRR 0.703</b></li>
-          <li><span>演示样例</span><b>全流程真录 · 公有领域全章可点开</b></li>
+          <li><span>伴读 / 互联</span><b>7×19 蓝图 · BanRead 同步</b></li>
           <li><span>技术栈</span><b>SQLite FTS5 + Qwen3-Embed + bge-reranker</b></li>
         </ul>
       </div>
@@ -273,7 +273,7 @@ footer .sign{font-size:12px; letter-spacing:.14em; color:var(--faint); margin-to
       · 邮箱：<a href="mailto:2689181501@qq.com">2689181501@qq.com</a>
       · 抖音：<a href="https://v.douyin.com/hrzYgGBNUNE/">代表作品</a></p>
     <p>北京 · 数据智能体工程师（指标口径 · 检索增强 · Agent 工程）· 随时到岗</p>
-    <p class="sign">2026-11 · 所有数字均取自本地源码仓库与实测日志，可复核</p>
+    <p class="sign">2026-12 · 所有数字均取自本地源码仓库与实测日志，可复核</p>
   </footer>
 
 </main>

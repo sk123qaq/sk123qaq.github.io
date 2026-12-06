@@ -1,42 +1,47 @@
-<!DOCTYPE html><html lang="zh-CN"><head>
+<!DOCTYPE html><html lang="zh-CN" data-theme="warm"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="meta-theme-color" content="#F4F1E8">
 
-<title>阅读工作台 · 阿Q正传</title>
+<title>伴读 · 阿Q正传</title>
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/pages.css">
 <link rel="stylesheet" href="assets/theme.css">
 <style>
-#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:99;
+#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:9999;
   padding:10px 18px;border-radius:2px;background:#211e1a;color:#f3f0e7;font-size:13px;
   letter-spacing:.04em;opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
 #dead-toast.on{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body>
-<header class="topbar">
-  <a class="brand" href="shelf.html"><span class="marks"><i></i><i></i><i></i></span>分层读</a>
-  <label class="search">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-    <input id="top-q" placeholder="搜书名、作者、分类或章名" aria-label="搜索">
-    <span class="kbd">/</span>
-  </label>
-  <nav class="nav">
-    <a href="shelf.html">书架</a>
-    <a href="catalog.html">书目</a>
-    <a href="#" data-dead="「/records」">操作日志</a>
-  </nav>
-  <button class="icon-btn theme-btn" data-theme-toggle="" aria-label="切换冷纸版" title="当前暖纸版，点击切换冷纸" aria-pressed="false">
-    <span class="when-warm">冷纸</span><span class="when-cold">暖纸</span>
-  </button>
-  <button class="icon-btn" id="night" aria-label="切换夜读" title="夜读" aria-pressed="false">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"></path></svg>
-  </button>
+<a class="skip-link" href="#main-content">跳至主要内容</a>
+<header class="topbar" id="topbar">
+  <div class="top-left">
+    <a class="brand" href="shelf.html"><span class="brand-seal" aria-hidden="true">伴</span><span class="brand-name" translate="no">伴读</span></a>
+  </div>
+  <div class="top-right">
+    <label class="top-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+      <input id="top-q" type="search" autocomplete="off" placeholder="搜书名、作者或章名…" aria-label="快速搜索书目">
+      <span class="kbd" aria-hidden="true">/</span>
+    </label>
+    <nav class="main-nav" aria-label="伴读主导航">
+      <a class="nav-tab" href="shelf.html">书架</a>
+      <a class="nav-tab" href="catalog.html">书目</a>
+      <a class="nav-tab" href="#" data-dead="「/records」">日志</a>
+    </nav>
+    <div class="theme-seg" role="group" aria-label="纸色主题">
+      <button type="button" data-theme-choice="warm" aria-pressed="true">暖纸</button>
+      <button type="button" data-theme-choice="cold" data-theme-toggle="" aria-pressed="false">冷纸</button>
+      <button type="button" id="night" data-theme-choice="night" aria-pressed="false" aria-label="切换夜读" title="夜读模式">夜读</button>
+    </div>
+  </div>
 </header>
 
-<main class="page">
+<main class="page" id="main-content">
   <div class="crumb" id="crumb"><a href="shelf.html">书架</a><i>/</i><a href="catalog.html">文学</a><i>/</i><span>阿Q正传</span></div>
-  <div id="book-root"><section class="book-hero"><div class="cover" style="background:#1E3A36"><span class="cv-kicker">正文工作台 · B1957</span><span class="cv-title">阿Q正传</span><span class="cv-author">鲁迅</span><span class="cv-stamp">可读</span></div><div class="book-copy"><div class="eyebrow">文学 · 严肃文学小说</div><h1>阿Q正传</h1><p class="sub">鲁迅 · 9 章 · 打开章节即看完整正文</p><div class="book-meta"><span><b>9</b>章</span><span><b>2.1</b>万字</span><span><b>1</b>章有旁批/导图</span><span><b>B1957</b>书目号</span></div><div class="book-subjects"><span>文学</span><span>严肃文学小说</span><span>鲁迅</span></div><div class="book-actions"><a class="btn btn-primary" href="chapter-B1957-01.html">翻开第 01 章 →</a></div></div></section><div class="work book-work"><section><div class="section-title"><h2>章目</h2><span class="lbl">9 章 · 点击直接阅读全文</span></div><div class="ch-list" id="ch-list"><a class="ch-row" href="chapter-B1957-01.html"><span class="ch-n">01</span><span class="ch-title">第一章 序<small>01_第一章序.md · 1,719 字</small></span><span class="ch-chars">1,719 字</span><span class="ch-min">4 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-02.html"><span class="ch-n">02</span><span class="ch-title">第二章 优胜记略<small>02_第二章优胜记略.md · 2,165 字</small></span><span class="ch-chars">2,165 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-03.html"><span class="ch-n">03</span><span class="ch-title">第三章 续优胜记略<small>03_第三章续优胜记略.md · 2,154 字</small></span><span class="ch-chars">2,154 字</span><span class="ch-min">4 分钟</span><span class="ch-state has">导图 · 2 条旁批</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-04.html"><span class="ch-n">04</span><span class="ch-title">第四章 恋爱的悲剧<small>04_第四章恋爱的悲剧.md · 2,603 字</small></span><span class="ch-chars">2,603 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-05.html"><span class="ch-n">05</span><span class="ch-title">第五章 生计问题<small>05_第五章生计问题.md · 2,217 字</small></span><span class="ch-chars">2,217 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-06.html"><span class="ch-n">06</span><span class="ch-title">第六章 从中兴到末路<small>06_第六章从中兴到末路.md · 2,665 字</small></span><span class="ch-chars">2,665 字</span><span class="ch-min">6 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-07.html"><span class="ch-n">07</span><span class="ch-title">第七章 革命<small>07_第七章革命.md · 2,402 字</small></span><span class="ch-chars">2,402 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-08.html"><span class="ch-n">08</span><span class="ch-title">第八章 不准革命<small>08_第八章不准革命.md · 2,513 字</small></span><span class="ch-chars">2,513 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-09.html"><span class="ch-n">09</span><span class="ch-title">第九章 大团圆<small>09_第九章大团圆.md · 2,854 字</small></span><span class="ch-chars">2,854 字</span><span class="ch-min">6 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a></div></section><aside class="ticket" id="book-notes-panel"><div class="ticket-top"><span class="eyebrow">正文伴读工作台</span><span class="ticket-id">B1957</span></div><h3>随文阅读工具</h3><p class="ticket-meta">进章即看 100% 完整正文；划选段落或点击 ✦ 可按需调用讲人话、翻译原意、图解、拆解前提或追问，回答可钉住为永久旁批。</p><div class="existing" id="book-notes-summary"><div class="lbl">近期伴读章目</div><div class="pack-row"><span>第 03 章 · 第三章 续优胜记略</span><a href="chapter-B1957-03.html">继续 →</a></div></div></aside></div></div>
+  <div id="book-root"><section class="book-hero"><div class="cover" style="background:#1E3A36"><span class="cv-kicker">伴读工作台 · B1957</span><span class="cv-title">阿Q正传</span><span class="cv-author">鲁迅</span><span class="cv-stamp">可读</span></div><div class="book-copy"><div class="eyebrow">文学 · 严肃文学小说</div><h1>阿Q正传</h1><p class="sub">鲁迅 · 9 章 · 打开章节即看完整正文</p><div class="book-meta"><span title="md 文件：拆章后的 Markdown 文件数，未合并标题页"><b>9</b>章</span><span title="非空白正文字数，每个 md 文件恰计一次"><b>2.1</b>万字</span><span><b>1</b>章有旁批/导图</span><span><b>B1957</b>书目号</span></div><div class="book-subjects"><span>文学</span><span>严肃文学小说</span><span>鲁迅</span></div><div class="book-actions"><a class="btn btn-primary" href="chapter-B1957-01.html">翻开第 01 章 →</a><a class="btn btn-ghost" href="#" data-dead="「/go/search」" target="_blank" rel="noopener">在本书内检索 ↗</a></div></div></section><div class="work book-work"><section><div class="section-title"><h2>章目</h2><span class="lbl">9 章 · 点击直接阅读全文</span></div><div class="ch-list" id="ch-list"><a class="ch-row" href="chapter-B1957-01.html"><span class="ch-n">01</span><span class="ch-title">第一章 序<small>01_第一章序.md · 1,719 字</small></span><span class="ch-chars">1,719 字</span><span class="ch-min">4 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-02.html"><span class="ch-n">02</span><span class="ch-title">第二章 优胜记略<small>02_第二章优胜记略.md · 2,165 字</small></span><span class="ch-chars">2,165 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-03.html"><span class="ch-n">03</span><span class="ch-title">第三章 续优胜记略<small>03_第三章续优胜记略.md · 2,154 字</small></span><span class="ch-chars">2,154 字</span><span class="ch-min">4 分钟</span><span class="ch-state has">导图 · 1 条旁批</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-04.html"><span class="ch-n">04</span><span class="ch-title">第四章 恋爱的悲剧<small>04_第四章恋爱的悲剧.md · 2,603 字</small></span><span class="ch-chars">2,603 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-05.html"><span class="ch-n">05</span><span class="ch-title">第五章 生计问题<small>05_第五章生计问题.md · 2,217 字</small></span><span class="ch-chars">2,217 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-06.html"><span class="ch-n">06</span><span class="ch-title">第六章 从中兴到末路<small>06_第六章从中兴到末路.md · 2,665 字</small></span><span class="ch-chars">2,665 字</span><span class="ch-min">6 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-07.html"><span class="ch-n">07</span><span class="ch-title">第七章 革命<small>07_第七章革命.md · 2,402 字</small></span><span class="ch-chars">2,402 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-08.html"><span class="ch-n">08</span><span class="ch-title">第八章 不准革命<small>08_第八章不准革命.md · 2,513 字</small></span><span class="ch-chars">2,513 字</span><span class="ch-min">5 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a><a class="ch-row" href="chapter-B1957-09.html"><span class="ch-n">09</span><span class="ch-title">第九章 大团圆<small>09_第九章大团圆.md · 2,854 字</small></span><span class="ch-chars">2,854 字</span><span class="ch-min">6 分钟</span><span class="ch-state">直读全文</span><span class="ch-go" aria-hidden="true">→</span></a></div></section><aside class="ticket" id="book-notes-panel"><div class="ticket-top"><span class="eyebrow">伴读工作台</span><span class="ticket-id">B1957</span></div><h3>随文阅读工具</h3><p class="ticket-meta">进章即看 100% 完整正文；划选段落或点击 ✦ 可按需调用讲人话、翻译原意、图解、拆解前提或追问，回答可钉住为永久旁批。</p><div class="existing" id="book-notes-summary"><div class="lbl">近期伴读章目</div><div class="pack-row"><span>第 03 章 · 第三章 续优胜记略</span><a href="chapter-B1957-03.html">继续 →</a></div></div></aside></div></div>
 </main>
 
 
@@ -57,6 +62,27 @@
     clearTimeout(timer);
     timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
   }
+
+  function applyReadingTheme(choice) {
+    var root = document.documentElement;
+    var isNight = choice === 'night';
+    var isCold = choice === 'cold';
+    if (choice === 'night') {
+      var curNight = root.getAttribute('data-theme') === 'night';
+      isNight = !curNight;
+      isCold = root.classList.contains('cold');
+    }
+    if (!isNight) {
+      root.classList.toggle('cold', isCold);
+    }
+    if (document.body) document.body.classList.toggle('night', isNight);
+    var active = isNight ? 'night' : (isCold ? 'cold' : 'warm');
+    root.setAttribute('data-theme', active);
+    document.querySelectorAll('[data-theme-choice]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === active));
+    });
+  }
+
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('[data-dead]');
     if (a) {
@@ -64,41 +90,132 @@
       showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
       return;
     }
-    var btn = e.target.closest && e.target.closest('button');
-    if (!btn) return;
-    // 伴读页离线交互：知识地图 / 术语 / 旁批 / 抽屉 / 节点跳转
-    if (btn.id === 'btn-map' || btn.id === 'btn-terms') {
-      var drawer = document.getElementById('map-drawer');
-      if (drawer) {
-        var on = btn.getAttribute('aria-pressed') === 'true';
-        btn.setAttribute('aria-pressed', String(!on));
-        var mapOn = document.getElementById('btn-map')?.getAttribute('aria-pressed') === 'true';
-        var termOn = document.getElementById('btn-terms')?.getAttribute('aria-pressed') === 'true';
-        drawer.hidden = !(mapOn || termOn);
-        var secs = drawer.querySelector('.map-sections');
-        var terms = drawer.querySelector('.term-pills');
-        if (secs) secs.style.display = mapOn ? '' : 'none';
-        if (terms) terms.style.display = termOn ? '' : 'none';
+
+    // 操作台左侧导航拦截（仅导出总览视图）
+    var opsNav = e.target.closest && e.target.closest('#nav a');
+    if (opsNav) {
+      e.preventDefault();
+      if (opsNav.getAttribute('href') !== '#overview') {
+        showToast('静态样例 · 仅导出操作台总览视图');
       }
       return;
     }
+
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+
+    // 伴读页三色纸张主题切换（暖纸 / 冷纸 / 夜读）
+    if (btn.hasAttribute('data-theme-choice')) {
+      applyReadingTheme(btn.getAttribute('data-theme-choice'));
+      return;
+    }
+
+    // 检索页 / 操作台页 纸昼 / 墨夜切换
+    if (btn.id === 'theme-toggle') {
+      var doc = document.documentElement;
+      if (doc.hasAttribute('data-theme') && doc.getAttribute('data-theme') === 'night') {
+        doc.setAttribute('data-theme', 'light');
+        var m1 = document.querySelector('meta[name="color-scheme"]');
+        if (m1) m1.setAttribute('content', 'light');
+      } else if (document.getElementById('nav')) {
+        doc.setAttribute('data-theme', 'night');
+        var m2 = document.querySelector('meta[name="color-scheme"]');
+        if (m2) m2.setAttribute('content', 'dark');
+      } else {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          var isDark = meta.content === 'dark';
+          meta.content = isDark ? 'light' : 'dark';
+        }
+      }
+      return;
+    }
+
+    // 伴读页：左栏书脊展开/收起
+    if (btn.id === 'btn-spine') {
+      var grid = document.getElementById('wb-grid');
+      if (grid) {
+        var hide = grid.classList.toggle('hide-spine');
+        btn.setAttribute('aria-pressed', String(!hide));
+      }
+      return;
+    }
+
+    // 伴读页：书脊 tab 切换（知识地图 / 核心术语 / 全书目录）
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms' || btn.id === 'btn-toc') {
+      var bMap = document.getElementById('btn-map');
+      var bTerms = document.getElementById('btn-terms');
+      var bToc = document.getElementById('btn-toc');
+      var mapBox = document.getElementById('map-drawer');
+      var tocBox = document.getElementById('toc-drawer');
+      var tab = btn.id === 'btn-toc' ? 'toc' : (btn.id === 'btn-terms' ? 'terms' : 'map');
+      if (bMap) bMap.setAttribute('aria-pressed', String(tab === 'map'));
+      if (bTerms) bTerms.setAttribute('aria-pressed', String(tab === 'terms'));
+      if (bToc) bToc.setAttribute('aria-pressed', String(tab === 'toc'));
+      if (tab === 'toc') {
+        if (mapBox) mapBox.hidden = true;
+        if (tocBox) tocBox.hidden = false;
+      } else {
+        if (tocBox) tocBox.hidden = true;
+        if (mapBox) {
+          mapBox.hidden = false;
+          var mapPane = document.getElementById('static-map-pane');
+          var termPane = document.getElementById('static-terms-pane');
+          if (mapPane && termPane) {
+            mapPane.hidden = tab !== 'map';
+            termPane.hidden = tab !== 'terms';
+          }
+        }
+      }
+      return;
+    }
+
+    // 伴读页：旁批显隐
     if (btn.id === 'btn-toggle-pins') {
       var on = btn.getAttribute('aria-pressed') === 'true';
       btn.setAttribute('aria-pressed', String(!on));
       document.body.classList.toggle('hide-pins', on);
       return;
     }
-    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-close') {
+
+    // 伴读页：右侧伴读抽屉展开/收起
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-top' || btn.id === 'btn-drawer-close' || btn.id === 'btn-drawer-reopen') {
       var dr = document.getElementById('assist-drawer');
-      var grid = document.getElementById('wb-grid');
-      if (dr && grid) {
-        var open = btn.id === 'btn-drawer' ? dr.hidden : false;
+      var grid2 = document.getElementById('wb-grid');
+      if (dr && grid2) {
+        var open = (btn.id === 'btn-drawer-close') ? false : (btn.id === 'btn-drawer-reopen' ? true : dr.hidden);
         dr.hidden = !open;
-        grid.classList.toggle('has-drawer', open);
-        document.getElementById('btn-drawer')?.setAttribute('aria-pressed', String(open));
+        grid2.classList.toggle('has-drawer', open);
+        var b1 = document.getElementById('btn-drawer');
+        var b2 = document.getElementById('btn-drawer-top');
+        var b3 = document.getElementById('btn-drawer-reopen');
+        if (b1) b1.setAttribute('aria-pressed', String(open));
+        if (b2) b2.setAttribute('aria-pressed', String(open));
+        if (b3) b3.hidden = open;
       }
       return;
     }
+
+    // 伴读页：切换已缓存的蓝图预览
+    if (btn.hasAttribute('data-run-blueprint')) {
+      var bpName = btn.getAttribute('data-run-blueprint');
+      var cachedPane = document.querySelector('#static-blueprints [data-static-bp="' + bpName + '"]');
+      var diag = document.getElementById('drawer-diagram');
+      var empty = document.getElementById('drawer-empty');
+      if (cachedPane && diag) {
+        diag.innerHTML = cachedPane.innerHTML;
+        if (empty) empty.hidden = true;
+        document.querySelectorAll('#wb-profile-strip .marg-tool-btn').forEach(function(b){
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        return;
+      }
+      showToast('静态样例 · 该蓝图未预缓存，在线生成需本地运行服务');
+      return;
+    }
+
+    // 伴读页：节点回跳正文
     if (btn.hasAttribute('data-jump')) {
       var bid = btn.getAttribute('data-jump');
       var el = bid && document.getElementById('blk-' + bid);
@@ -109,7 +226,8 @@
       }
       return;
     }
-    // 问书页离线交互：展开/收起 5 阶段条、折叠单行、原文抽屉开关
+
+    // 问书页：展开/收起 5 阶段条、折叠单行、左右栏 tab、原文抽屉开关
     if (btn.classList.contains('strip-bar')) {
       var st = document.getElementById('stages');
       if (st) {
@@ -123,14 +241,32 @@
       if (row) row.classList.toggle('is-open');
       return;
     }
-    if (btn.id === 'drawer-toggle') {
-      var dr = document.getElementById('drawer');
-      if (dr) dr.classList.toggle('is-collapsed');
+    if (btn.id === 'tab-current' || btn.id === 'tab-history') {
+      var isHist = btn.id === 'tab-history';
+      var tc = document.getElementById('tab-current');
+      var th = document.getElementById('tab-history');
+      var pc = document.getElementById('panel-current');
+      var ph = document.getElementById('panel-history');
+      if (tc) { tc.classList.toggle('is-on', !isHist); tc.setAttribute('aria-selected', String(!isHist)); }
+      if (th) { th.classList.toggle('is-on', isHist); th.setAttribute('aria-selected', String(isHist)); }
+      if (pc) { if (isHist) pc.setAttribute('hidden', 'until-found'); else pc.removeAttribute('hidden'); }
+      if (ph) { if (!isHist) ph.setAttribute('hidden', 'until-found'); else ph.removeAttribute('hidden'); }
       return;
     }
-    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .think-opt, [data-reanswer]')) {
+    if (btn.id === 'drawer-toggle') {
+      var dr2 = document.getElementById('drawer');
+      if (dr2) dr2.classList.toggle('is-collapsed');
+      return;
+    }
+
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .drawer-send-btn, [data-run-ext], #btn-pin, [data-reanswer], [data-bp-zoom], [data-bp-zoom-inline]')) {
       e.preventDefault();
       showToast('静态样例 · 在线模型调用需本地运行服务');
+      return;
+    }
+    if (btn.hasAttribute('data-act')) {
+      e.preventDefault();
+      showToast('静态样例 · 运维写操作需本地运行操作台');
     }
   }, true);
 })();

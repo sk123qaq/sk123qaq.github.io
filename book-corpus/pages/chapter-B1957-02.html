@@ -1,46 +1,87 @@
-<!DOCTYPE html><html lang="zh-CN"><head>
+<!DOCTYPE html><html lang="zh-CN" data-theme="warm" style="--reader-size: 18px; --reader-measure: 680px;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="meta-theme-color" content="#F4F1E8">
 
 <title>第二章 优胜记略 · 阿Q正传</title>
 <link rel="stylesheet" href="assets/tokens.css">
-<link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/pages.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/workbench.css">
 <style>
-#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:99;
+#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:9999;
   padding:10px 18px;border-radius:2px;background:#211e1a;color:#f3f0e7;font-size:13px;
   letter-spacing:.04em;opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
 #dead-toast.on{opacity:1;transform:translate(-50%,0)}
 </style></head>
-<body>
-<header class="topbar">
-  <a class="brand" href="shelf.html"><span class="marks"><i></i><i></i><i></i></span>分层读</a>
-  <label class="search">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-    <input id="top-q" placeholder="搜书名、作者、分类或章名" aria-label="搜索">
-    <span class="kbd">/</span>
-  </label>
-  <nav class="nav">
-    <a href="shelf.html">书架</a>
-    <a href="catalog.html">书目</a>
-    <a href="#" data-dead="「/records」">操作日志</a>
-  </nav>
-  <button class="icon-btn theme-btn" data-theme-toggle="" aria-label="切换冷纸版" title="当前暖纸版，点击切换冷纸" aria-pressed="false">
-    <span class="when-warm">冷纸</span><span class="when-cold">暖纸</span>
-  </button>
-  <button class="icon-btn" id="night" aria-label="切换夜读" title="夜读" aria-pressed="false">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"></path></svg>
-  </button>
+<body class="chapter-desk">
+<a class="skip-link" href="#main-content">跳至主要内容</a>
+<div class="reading-progress" aria-hidden="true"><i id="reading-progress-bar"></i></div>
+
+<header class="topbar desk-topbar" id="topbar">
+  <div class="top-left desk-top-left">
+    <button type="button" class="icon-btn desk-icon-btn" id="btn-spine" aria-pressed="true" aria-label="收起或展开左侧书脊" title="书脊导航（快捷键 [）">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg>
+    </button>
+    <a class="brand desk-brand" href="shelf.html"><span class="brand-seal" aria-hidden="true">伴</span><span class="brand-name desk-brand-text" translate="no">伴读</span></a>
+    <span class="vsep desk-vsep hide-sm" aria-hidden="true"></span>
+    <div class="crumb desk-crumb" id="crumb"><a class="crumb-book" href="book-B1957.html" title="阿Q正传">阿Q正传</a><i>/</i><span class="crumb-ch">第 02 章</span></div>
+  </div>
+
+  <div class="top-right desk-top-right">
+    <label class="top-search search desk-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+      <input id="top-q" type="search" autocomplete="off" placeholder="搜书目或章名" aria-label="搜索">
+      <span class="kbd" aria-hidden="true">/</span>
+    </label>
+    <nav class="main-nav nav desk-nav" aria-label="伴读主导航">
+      <a class="nav-tab" href="shelf.html">书架</a>
+      <a class="nav-tab" href="catalog.html">书目</a>
+      <a class="nav-tab" href="#" data-dead="「/records」">日志</a>
+    </nav>
+    <div class="popover-wrap desk-popover-wrap" id="typo-wrap">
+      <button type="button" class="icon-btn desk-icon-btn desk-typo-btn" id="btn-typo" popovertarget="typo-popover" aria-expanded="false" aria-label="排版设置" title="字号、版宽与专注模式"><span style="font-family:var(--serif);font-weight:700">Aa</span></button>
+      <div class="popover-card desk-popover" id="typo-popover" popover="auto" aria-label="排版设置">
+        <div class="pop-row desk-pop-row">
+          <span class="pop-lbl desk-pop-lbl">正文字号</span>
+          <div class="seg-group desk-seg" role="group" aria-label="正文字号">
+            <button type="button" data-font-size="16" aria-pressed="false">小</button>
+            <button type="button" data-font-size="18" aria-pressed="true">标准</button>
+            <button type="button" data-font-size="20" aria-pressed="false">大</button>
+          </div>
+        </div>
+        <div class="pop-row desk-pop-row">
+          <span class="pop-lbl desk-pop-lbl">阅读版宽</span>
+          <div class="seg-group desk-seg" role="group" aria-label="阅读版宽">
+            <button type="button" data-measure="600" aria-pressed="false">窄</button>
+            <button type="button" data-measure="680" aria-pressed="true">适中</button>
+            <button type="button" data-measure="780" aria-pressed="false">宽</button>
+          </div>
+        </div>
+        <div class="pop-foot desk-pop-foot">
+          <button type="button" class="pop-action desk-pop-action" id="btn-focus-mode" aria-pressed="false">专注阅读（隐藏左右栏）</button>
+        </div>
+      </div>
+    </div>
+    <div class="theme-seg" role="group" aria-label="纸色主题">
+      <button type="button" data-theme-choice="warm" aria-pressed="true">暖纸</button>
+      <button type="button" data-theme-choice="cold" data-theme-toggle="" aria-pressed="false">冷纸</button>
+      <button type="button" id="night" data-theme-choice="night" aria-pressed="false" aria-label="切换夜读" title="夜读模式">夜读</button>
+    </div>
+    <button type="button" class="icon-btn desk-icon-btn" id="btn-drawer-top" aria-pressed="true" aria-label="收起或展开伴读面板" title="伴读面板（快捷键 ]）">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16"></path></svg>
+    </button>
+  </div>
 </header>
 
-<main class="wb-shell">
-  <div class="crumb" id="crumb"><a href="shelf.html">书架</a><i>/</i><a href="book-B1957.html">阿Q正传</a><i>/</i><span>第 02 章</span></div>
-  <div id="wb-root"><section class="wb-head"><div><div class="eyebrow">阿Q正传 · 文学</div><h1>第二章 优胜记略</h1><div class="wb-sub">2,165 字 · 24 个原文块 · 约 5 分钟 · 100% 完整正文直出</div></div><div><a class="btn btn-ghost" href="#" data-dead="「/records」">本章日志 →</a></div></section><div class="wb-toolbar" id="wb-toolbar"><button type="button" class="wb-btn" id="btn-map" aria-pressed="false">知识地图</button><button type="button" class="wb-btn" id="btn-terms" aria-pressed="false">核心术语</button><span class="wb-sep"></span><button type="button" class="wb-btn" id="btn-toggle-pins" aria-pressed="true">旁批 <b id="pin-count">0</b></button><button type="button" class="wb-btn" id="btn-model-box" aria-pressed="false">模型设置</button><span class="wb-spacer"></span><span class="wb-sub" style="font-size:11.5px">提示：拖选任意正文或点段尾 ✦ 唤起图解 / 讲人话 / 翻译 / 拆前提</span><button type="button" class="wb-btn" id="btn-drawer" aria-pressed="false">伴读抽屉</button></div><div class="wb-top-drawer" id="model-box" hidden=""><div class="model-row"><label class="model-field"><span>模型</span><input id="model-input" list="model-options" value="deepseek-v4.1-flash" spellcheck="false" autocomplete="off"></label><label class="model-field effort"><span>推理</span><select id="effort-select"><option value="max">max</option><option value="high" selected="">high</option><option value="medium">medium</option><option value="low">low</option></select></label><datalist id="model-options"><option value="deepseek-v4.1-flash"></option><option value="glm-5.3-flash"></option></datalist></div><p class="model-note">默认 deepseek-v4.1-flash · high；修改后用于伴读与知识地图。</p></div><div class="wb-top-drawer" id="map-drawer" hidden=""></div><div class="wb-grid" id="wb-grid"><article class="reader-column"><div class="reader-body" id="reader-body"><div class="reader-block" id="blk-B01" data-block="B01" data-kind="paragraph"><p>阿Q不独是姓名籍贯有些渺茫，连他先前的“行状” 也渺茫。因为未庄的人们之于阿Q，只要他帮忙，只拿他玩笑，从来没有留心他的“行状”的。而阿Q自己也不说，独有和别人口角的时候，间或瞪着眼楮道：“我们先前——比你阔的多啦！你算是什么东西！”</p><button type="button" class="blk-trigger" data-trigger="B01" title="对第 B01 段伴读">✦</button></div><div class="reader-block" id="blk-B02" data-block="B02" data-kind="paragraph"><p>阿Q没有家，住在未庄的土谷祠 里；也没有固定的职业，只给人家做短工，割麦便割麦，舂米便舂米，撑船便撑船。工作略长久时，他也或住在临时主人的家里，但一完就走了。所以，人们忙碌的时候，也还记起阿Q来，然而记起的是做工，并不是“行状”；一闲空，连阿Q都早忘却，更不必说“行状”了。只是有一回，有一个老头子颂扬说：“阿Q真能做！”这时阿Q赤着膊，懒洋洋的瘦伶仃的正在他面前，别人也摸不着这话是真心还是讥笑，然而阿Q很喜欢。</p><button type="button" class="blk-trigger" data-trigger="B02" title="对第 B02 段伴读">✦</button></div><div class="reader-block" id="blk-B03" data-block="B03" data-kind="paragraph"><p>阿Q又很自尊，所有未庄的居民，全不在他眼神里，甚而至于对于两位“文童”</p><button type="button" class="blk-trigger" data-trigger="B03" title="对第 B03 段伴读">✦</button></div><div class="reader-block" id="blk-B04" data-block="B04" data-kind="paragraph"><p>也有以为不值一笑的神情。夫文童者，将来恐怕要变秀才者也；赵太爷钱太爷大受居民的尊敬，除有钱之外，就因为都是文童的爹爹，而阿Q在精神上独不表格外的崇奉，他想：我的儿子会阔得多啦！加以进了几回城，阿Q自然更自负，然而他又很鄙薄城里人，譬如用三尺三寸宽的木板做成的凳子，未庄人叫“长凳”，他也叫“长凳”，城里人却叫“条凳”，他想：这是错的，可笑！油煎大头鱼，未庄都加上半寸长的葱叶，城里却加上切细的葱丝，他想：这也是错的，可笑！然而未庄人真是不见世面的可笑的乡下人呵，他们没有见过城里的煎鱼！</p><button type="button" class="blk-trigger" data-trigger="B04" title="对第 B04 段伴读">✦</button></div><div class="reader-block" id="blk-B05" data-block="B05" data-kind="paragraph"><p>阿Q“先前阔”，见识高，而且“真能做”，本来几乎是一个“完人”了，但可惜他体质上还有一些缺点。最恼人的是在他头皮上，颇有几处不知于何时的癞疮疤。</p><button type="button" class="blk-trigger" data-trigger="B05" title="对第 B05 段伴读">✦</button></div><div class="reader-block" id="blk-B06" data-block="B06" data-kind="paragraph"><p>这虽然也在他身上，而看阿Q的意思，倒也似乎以为不足贵的，因为他讳说“癞”以及一切近于“赖”的音，后来推而广之，“光”也讳，“亮”也讳，再后来，连“灯”“烛”都讳了。一犯讳，不问有心与无心，阿Q便全疤通红的发起怒来，估量了对手，口讷的他便骂，气力小的他便打；然而不知怎么一回事，总还是阿Q吃亏的时候多。于是他渐渐的变换了方针，大抵改为怒目而视了。</p><button type="button" class="blk-trigger" data-trigger="B06" title="对第 B06 段伴读">✦</button></div><div class="reader-block" id="blk-B07" data-block="B07" data-kind="paragraph"><p>谁知道阿Q采用怒目主义之后，未庄的闲人们便愈喜欢玩笑他。一见面，他们便假作吃惊的说：哙，亮起来了。”</p><button type="button" class="blk-trigger" data-trigger="B07" title="对第 B07 段伴读">✦</button></div><div class="reader-block" id="blk-B08" data-block="B08" data-kind="paragraph"><p>阿Q照例的发了怒，他怒目而视了。</p><button type="button" class="blk-trigger" data-trigger="B08" title="对第 B08 段伴读">✦</button></div><div class="reader-block" id="blk-B09" data-block="B09" data-kind="paragraph"><p>“原来有保险灯在这里！”他们并不怕。</p><button type="button" class="blk-trigger" data-trigger="B09" title="对第 B09 段伴读">✦</button></div><div class="reader-block" id="blk-B10" data-block="B10" data-kind="paragraph"><p>阿Q没有法，只得另外想出报复的话来：“你还不配……”这时候，又仿佛在他头上的是一种高尚的光容的癞头疮，并非平常的癞头疮了；但上文说过，阿Q是有见识的，他立刻知道和“犯忌”有点抵触，便不再往底下说。</p><button type="button" class="blk-trigger" data-trigger="B10" title="对第 B10 段伴读">✦</button></div><div class="reader-block" id="blk-B11" data-block="B11" data-kind="paragraph"><p>闲人还不完，只撩他，于是终而至于打。阿Q在形式上打败了，被人揪住黄辫子，在壁上踫了四五个响头，闲人这才心满意足的得胜的走了，阿Q站了一刻，心里想，“我总算被儿子打了，现在的世界真不像样……”于是也心满意足的得胜的走了。</p><button type="button" class="blk-trigger" data-trigger="B11" title="对第 B11 段伴读">✦</button></div><div class="reader-block" id="blk-B12" data-block="B12" data-kind="paragraph"><p>阿Q想在心里的，后来每每说出口来，所以凡是和阿Q玩笑的人们，几乎全知道他有这一种精神上的胜利法，此后每逢揪住他黄辫子的时候，人就先一着对他说：“阿Q，这不是儿子打老子，是人打畜生。自己说：人打畜生！”</p><button type="button" class="blk-trigger" data-trigger="B12" title="对第 B12 段伴读">✦</button></div><div class="reader-block" id="blk-B13" data-block="B13" data-kind="paragraph"><p>阿Q两只手都捏住了自己的辫根，歪着头，说道：“打虫豸，好不好？我是虫豸——还不放么？”</p><button type="button" class="blk-trigger" data-trigger="B13" title="对第 B13 段伴读">✦</button></div><div class="reader-block" id="blk-B14" data-block="B14" data-kind="paragraph"><p>但虽然是虫豸，闲人也并不放，仍旧在就近什么地方给他踫了五六个响头，这才心满意足的得胜的走了，他以为阿Q这回可遭了瘟。然而不到十秒钟，阿Q也心满意足的得胜的走了，他觉得他是第一个能够自轻自贱的人，除了“自轻自贱”不算外，余下的就是“第一个”。状元 不也是“第一个”么？“你算是什么东西”呢！？</p><button type="button" class="blk-trigger" data-trigger="B14" title="对第 B14 段伴读">✦</button></div><div class="reader-block" id="blk-B15" data-block="B15" data-kind="paragraph"><p>阿Q以如是等等妙法克服怨敌之后，便愉快的跑到酒店里喝几碗酒，又和别人调笑一通，口角一通，又得了胜，愉快的回到土谷祠，放倒头睡着了。假使有钱，他便去押牌宝 ，一推人蹲在地面上，阿Q即汗流满面的夹在这中间，声音他最响：“青龙四百！”</p><button type="button" class="blk-trigger" data-trigger="B15" title="对第 B15 段伴读">✦</button></div><div class="reader-block" id="blk-B16" data-block="B16" data-kind="paragraph"><p>“咳……开……啦！”桩家揭开盒子盖，也是汗流满面的唱。“天门啦……角回啦……！人和穿堂空在那里啦……！阿Q的铜钱拿过来……！”</p><button type="button" class="blk-trigger" data-trigger="B16" title="对第 B16 段伴读">✦</button></div><div class="reader-block" id="blk-B17" data-block="B17" data-kind="paragraph"><p>“穿堂一百——一百五十！”</p><button type="button" class="blk-trigger" data-trigger="B17" title="对第 B17 段伴读">✦</button></div><div class="reader-block" id="blk-B18" data-block="B18" data-kind="paragraph"><p>阿Q的钱便在这样的歌吟之下，渐渐的输入别个汗流满面的人物的腰间。他终于只好挤出堆外，站在后面看，替别人着急，一直到散场，然后恋恋的回到土谷祠，第二天，肿着眼楮去工作。</p><button type="button" class="blk-trigger" data-trigger="B18" title="对第 B18 段伴读">✦</button></div><div class="reader-block" id="blk-B19" data-block="B19" data-kind="paragraph"><p>但真所谓“塞翁失马安知非福”罢，阿Q不幸而赢了一回，他倒几乎失败了。</p><button type="button" class="blk-trigger" data-trigger="B19" title="对第 B19 段伴读">✦</button></div><div class="reader-block" id="blk-B20" data-block="B20" data-kind="paragraph"><p>这是未庄赛神的晚上。这晚上照例有一台戏，戏台左近，也照例有许多的赌摊。做戏的锣鼓，在阿Q耳朵里仿佛在十里之外；他只听得桩家的歌唱了。他赢而又赢，铜钱变成角洋，角洋变成大洋，大洋又成了叠。他兴高采烈得非常：“天门两块！”</p><button type="button" class="blk-trigger" data-trigger="B20" title="对第 B20 段伴读">✦</button></div><div class="reader-block" id="blk-B21" data-block="B21" data-kind="paragraph"><p>他不知道谁和谁为什么打起架来了。骂声打声脚步声，昏头昏脑的一大阵，他才爬起来，赌摊不见了，人们也不见了，身上有几处很似乎有些痛，似乎也挨了几拳几脚似的，几个人诧异的对他看。他如有所失的走进土谷祠，定一定神，知道他的一堆洋钱不见了。赶赛会的赌摊多不是本村人，还到那里去寻根柢呢？</p><button type="button" class="blk-trigger" data-trigger="B21" title="对第 B21 段伴读">✦</button></div><div class="reader-block" id="blk-B22" data-block="B22" data-kind="paragraph"><p>很白很亮的一堆洋钱！而且是他的——现在不见了！说是算被儿子拿去了罢，总还是忽忽不乐；说自己是虫豸罢，也还是忽忽不乐：他这回才有些感到失败的苦痛了。</p><button type="button" class="blk-trigger" data-trigger="B22" title="对第 B22 段伴读">✦</button></div><div class="reader-block" id="blk-B23" data-block="B23" data-kind="paragraph"><p>但他立刻转败为胜了。他擎起右手，用力的在自己脸上连打了两个嘴巴，热剌剌的有些痛；打完之后，便心平气和起来，似乎打的是自己，被打的是别一个自己，不久也就仿佛是自己打了别个一般，——虽然还有些热剌剌，——心满意足的得胜的躺下了。</p><button type="button" class="blk-trigger" data-trigger="B23" title="对第 B23 段伴读">✦</button></div><div class="reader-block" id="blk-B24" data-block="B24" data-kind="paragraph"><p>他睡着了。</p><button type="button" class="blk-trigger" data-trigger="B24" title="对第 B24 段伴读">✦</button></div></div></article><aside class="assist-drawer" id="assist-drawer" hidden=""><div class="drawer-head"><h3 id="drawer-title">随文伴读</h3><div style="display:flex;gap:6px"><button type="button" class="wb-btn" id="btn-pin" disabled="">钉住到段落</button><button type="button" class="wb-btn" id="btn-drawer-close" aria-label="关闭抽屉">×</button></div></div><div class="drawer-body" id="drawer-body"><div class="empty" id="drawer-empty">在左侧正文中拖选一段文字，或点段落右上角 <b>✦</b>，即可流式图解、举例、翻译或拆解前提。</div><div class="drawer-quote" id="drawer-quote" hidden=""></div><div class="drawer-diagram" id="drawer-diagram"></div><div class="drawer-answer" id="drawer-answer"></div><div class="wb-sub" id="drawer-meta" style="margin-top:10px;font-size:11.5px"></div></div><div class="drawer-foot"><form class="drawer-ask" id="drawer-ask-form"><input id="drawer-ask-input" placeholder="针对所选段落继续追问…" aria-label="追问内容"><button type="submit" class="wb-btn primary">追问</button></form></div></aside></div></div>
+<main class="wb-shell" id="main-content">
+  <div id="wb-root"><div class="wb-grid folio-grid has-drawer" id="wb-grid"><aside class="left-spine" id="left-spine" aria-label="章节导览"><div class="spine-book-head" style="--book-cloth:#1E3A36"><a class="spine-book-link" href="book-B1957.html"><span class="spine-cloth-bar" aria-hidden="true"></span><span class="spine-book-meta"><strong class="spine-book-title">阿Q正传</strong><small class="spine-book-sub" id="spine-book-sub">鲁迅 · 第 2 / 9 章</small></span></a></div><div class="spine-tabs wb-toolbar" id="wb-toolbar" role="tablist" aria-label="导览视图"><button type="button" class="spine-tab" id="btn-map" role="tab" aria-pressed="false">知识地图</button><button type="button" class="spine-tab" id="btn-terms" role="tab" aria-pressed="false">核心术语</button><button type="button" class="spine-tab" id="btn-toc" role="tab" aria-pressed="true">全书目录</button></div><div class="spine-scroll" id="spine-scroll"><div class="spine-panel" id="map-drawer" hidden=""></div><div class="spine-panel" id="toc-drawer"><div class="toc-list"><a class="toc-item" href="chapter-B1957-01.html"><span class="toc-n">01</span><span class="toc-t">第一章 序</span></a><a class="toc-item active" href="chapter-B1957-02.html" aria-current="page"><span class="toc-n">02</span><span class="toc-t">第二章 优胜记略</span></a><a class="toc-item" href="chapter-B1957-03.html"><span class="toc-n">03</span><span class="toc-t">第三章 续优胜记略</span><span class="toc-marks"><i class="toc-dot map" title="已建导图"></i><i class="toc-dot pin" title="1 条旁批"></i></span></a><a class="toc-item" href="chapter-B1957-04.html"><span class="toc-n">04</span><span class="toc-t">第四章 恋爱的悲剧</span></a><a class="toc-item" href="chapter-B1957-05.html"><span class="toc-n">05</span><span class="toc-t">第五章 生计问题</span></a><a class="toc-item" href="chapter-B1957-06.html"><span class="toc-n">06</span><span class="toc-t">第六章 从中兴到末路</span></a><a class="toc-item" href="chapter-B1957-07.html"><span class="toc-n">07</span><span class="toc-t">第七章 革命</span></a><a class="toc-item" href="chapter-B1957-08.html"><span class="toc-n">08</span><span class="toc-t">第八章 不准革命</span></a><a class="toc-item" href="chapter-B1957-09.html"><span class="toc-n">09</span><span class="toc-t">第九章 大团圆</span></a></div></div></div><div class="spine-foot"><div class="spine-model-wrap" id="model-box" hidden=""><div class="spine-model-head"><span>伴读模型配置</span></div><div class="model-row"><label class="model-field"><span>模型</span><input id="model-input" list="model-options" value="deepseek-v4.1-flash" spellcheck="false" autocomplete="off"></label><label class="model-field effort"><span>推理</span><select id="effort-select"><option value="max">max</option><option value="high" selected="">high</option><option value="medium">medium</option><option value="low">low</option></select></label><datalist id="model-options"><option value="deepseek-v4.1-flash"></option><option value="glm-5.3-flash"></option></datalist></div><p class="model-note">默认 deepseek-v4.1-flash · high；修改后用于伴读与知识地图。</p></div><div class="spine-perspective-row"><label class="spine-persp-lbl" for="profile-select" title="仅调整本章伴读工具视角，不改动书库人账分类">视角</label><div class="spine-select-wrap"><select class="spine-select" id="profile-select" aria-label="切换阅读视角"><option value="practical">实用型书</option><option value="literature" selected="">想象文学</option><option value="history">历史书</option><option value="science">科学与数学</option><option value="philosophy">哲学书</option><option value="social">社会科学</option><option value="visual">图册与视觉</option></select><svg class="spine-select-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg></div></div><p class="spine-persp-note">小说：宜把握情节连贯与人物命运演变，先沉浸再结构复盘。</p><div class="spine-util-row"><button type="button" class="spine-util-btn" id="btn-toggle-pins" aria-pressed="true" title="显示或隐藏正文内钉住的旁批">旁批 <b id="pin-count">0</b></button><button type="button" class="spine-util-btn" id="btn-model-box" aria-pressed="false" title="模型与推理深度设置">模型</button><button type="button" class="spine-util-btn" id="btn-drawer" aria-pressed="true" title="展开或收起右侧伴读">伴读</button></div><div class="spine-quick-links"><a href="#" data-dead="「/go/search」" target="_blank" rel="noopener">本书内检索 ↗</a><span aria-hidden="true">·</span><a href="#" data-dead="「/records」">本章日志 →</a></div></div></aside><section class="center-page" id="center-page"><div class="page-inner"><div class="arrival-banner" id="arrival-banner" hidden=""></div><header class="book-chapter-title"><div class="kicker"><span>阿Q正传</span><span class="kicker-sep">·</span><span>文学</span><span class="kicker-sep">·</span><span class="kicker-persp">想象文学</span></div><h1>第二章 优胜记略</h1><div class="colophon"><span class="colophon-stats">2,165 字<em>·</em>约 5 分钟<em>·</em>24 段<em>·</em>100% 完整正文直出</span><button type="button" class="colophon-drawer-btn" id="btn-drawer-reopen" hidden="">打开伴读 →</button></div></header><article class="reader-column"><div class="reader-body" id="reader-body"><div class="reader-block" id="blk-B01" data-block="B01" data-kind="paragraph"><p>阿Q不独是姓名籍贯有些渺茫，连他先前的“行状” 也渺茫。因为未庄的人们之于阿Q，只要他帮忙，只拿他玩笑，从来没有留心他的“行状”的。而阿Q自己也不说，独有和别人口角的时候，间或瞪着眼楮道：“我们先前——比你阔的多啦！你算是什么东西！”</p><button type="button" class="blk-trigger" data-trigger="B01" title="对 B01 伴读">✦</button></div><div class="reader-block" id="blk-B02" data-block="B02" data-kind="paragraph"><p>阿Q没有家，住在未庄的土谷祠 里；也没有固定的职业，只给人家做短工，割麦便割麦，舂米便舂米，撑船便撑船。工作略长久时，他也或住在临时主人的家里，但一完就走了。所以，人们忙碌的时候，也还记起阿Q来，然而记起的是做工，并不是“行状”；一闲空，连阿Q都早忘却，更不必说“行状”了。只是有一回，有一个老头子颂扬说：“阿Q真能做！”这时阿Q赤着膊，懒洋洋的瘦伶仃的正在他面前，别人也摸不着这话是真心还是讥笑，然而阿Q很喜欢。</p><button type="button" class="blk-trigger" data-trigger="B02" title="对 B02 伴读">✦</button></div><div class="reader-block" id="blk-B03" data-block="B03" data-kind="paragraph"><p>阿Q又很自尊，所有未庄的居民，全不在他眼神里，甚而至于对于两位“文童”</p><button type="button" class="blk-trigger" data-trigger="B03" title="对 B03 伴读">✦</button></div><div class="reader-block" id="blk-B04" data-block="B04" data-kind="paragraph"><p>也有以为不值一笑的神情。夫文童者，将来恐怕要变秀才者也；赵太爷钱太爷大受居民的尊敬，除有钱之外，就因为都是文童的爹爹，而阿Q在精神上独不表格外的崇奉，他想：我的儿子会阔得多啦！加以进了几回城，阿Q自然更自负，然而他又很鄙薄城里人，譬如用三尺三寸宽的木板做成的凳子，未庄人叫“长凳”，他也叫“长凳”，城里人却叫“条凳”，他想：这是错的，可笑！油煎大头鱼，未庄都加上半寸长的葱叶，城里却加上切细的葱丝，他想：这也是错的，可笑！然而未庄人真是不见世面的可笑的乡下人呵，他们没有见过城里的煎鱼！</p><button type="button" class="blk-trigger" data-trigger="B04" title="对 B04 伴读">✦</button></div><div class="reader-block" id="blk-B05" data-block="B05" data-kind="paragraph"><p>阿Q“先前阔”，见识高，而且“真能做”，本来几乎是一个“完人”了，但可惜他体质上还有一些缺点。最恼人的是在他头皮上，颇有几处不知于何时的癞疮疤。</p><button type="button" class="blk-trigger" data-trigger="B05" title="对 B05 伴读">✦</button></div><div class="reader-block" id="blk-B06" data-block="B06" data-kind="paragraph"><p>这虽然也在他身上，而看阿Q的意思，倒也似乎以为不足贵的，因为他讳说“癞”以及一切近于“赖”的音，后来推而广之，“光”也讳，“亮”也讳，再后来，连“灯”“烛”都讳了。一犯讳，不问有心与无心，阿Q便全疤通红的发起怒来，估量了对手，口讷的他便骂，气力小的他便打；然而不知怎么一回事，总还是阿Q吃亏的时候多。于是他渐渐的变换了方针，大抵改为怒目而视了。</p><button type="button" class="blk-trigger" data-trigger="B06" title="对 B06 伴读">✦</button></div><div class="reader-block" id="blk-B07" data-block="B07" data-kind="paragraph"><p>谁知道阿Q采用怒目主义之后，未庄的闲人们便愈喜欢玩笑他。一见面，他们便假作吃惊的说：哙，亮起来了。”</p><button type="button" class="blk-trigger" data-trigger="B07" title="对 B07 伴读">✦</button></div><div class="reader-block" id="blk-B08" data-block="B08" data-kind="paragraph"><p>阿Q照例的发了怒，他怒目而视了。</p><button type="button" class="blk-trigger" data-trigger="B08" title="对 B08 伴读">✦</button></div><div class="reader-block" id="blk-B09" data-block="B09" data-kind="paragraph"><p>“原来有保险灯在这里！”他们并不怕。</p><button type="button" class="blk-trigger" data-trigger="B09" title="对 B09 伴读">✦</button></div><div class="reader-block" id="blk-B10" data-block="B10" data-kind="paragraph"><p>阿Q没有法，只得另外想出报复的话来：“你还不配……”这时候，又仿佛在他头上的是一种高尚的光容的癞头疮，并非平常的癞头疮了；但上文说过，阿Q是有见识的，他立刻知道和“犯忌”有点抵触，便不再往底下说。</p><button type="button" class="blk-trigger" data-trigger="B10" title="对 B10 伴读">✦</button></div><div class="reader-block" id="blk-B11" data-block="B11" data-kind="paragraph"><p>闲人还不完，只撩他，于是终而至于打。阿Q在形式上打败了，被人揪住黄辫子，在壁上踫了四五个响头，闲人这才心满意足的得胜的走了，阿Q站了一刻，心里想，“我总算被儿子打了，现在的世界真不像样……”于是也心满意足的得胜的走了。</p><button type="button" class="blk-trigger" data-trigger="B11" title="对 B11 伴读">✦</button></div><div class="reader-block" id="blk-B12" data-block="B12" data-kind="paragraph"><p>阿Q想在心里的，后来每每说出口来，所以凡是和阿Q玩笑的人们，几乎全知道他有这一种精神上的胜利法，此后每逢揪住他黄辫子的时候，人就先一着对他说：“阿Q，这不是儿子打老子，是人打畜生。自己说：人打畜生！”</p><button type="button" class="blk-trigger" data-trigger="B12" title="对 B12 伴读">✦</button></div><div class="reader-block" id="blk-B13" data-block="B13" data-kind="paragraph"><p>阿Q两只手都捏住了自己的辫根，歪着头，说道：“打虫豸，好不好？我是虫豸——还不放么？”</p><button type="button" class="blk-trigger" data-trigger="B13" title="对 B13 伴读">✦</button></div><div class="reader-block" id="blk-B14" data-block="B14" data-kind="paragraph"><p>但虽然是虫豸，闲人也并不放，仍旧在就近什么地方给他踫了五六个响头，这才心满意足的得胜的走了，他以为阿Q这回可遭了瘟。然而不到十秒钟，阿Q也心满意足的得胜的走了，他觉得他是第一个能够自轻自贱的人，除了“自轻自贱”不算外，余下的就是“第一个”。状元 不也是“第一个”么？“你算是什么东西”呢！？</p><button type="button" class="blk-trigger" data-trigger="B14" title="对 B14 伴读">✦</button></div><div class="reader-block" id="blk-B15" data-block="B15" data-kind="paragraph"><p>阿Q以如是等等妙法克服怨敌之后，便愉快的跑到酒店里喝几碗酒，又和别人调笑一通，口角一通，又得了胜，愉快的回到土谷祠，放倒头睡着了。假使有钱，他便去押牌宝 ，一推人蹲在地面上，阿Q即汗流满面的夹在这中间，声音他最响：“青龙四百！”</p><button type="button" class="blk-trigger" data-trigger="B15" title="对 B15 伴读">✦</button></div><div class="reader-block" id="blk-B16" data-block="B16" data-kind="paragraph"><p>“咳……开……啦！”桩家揭开盒子盖，也是汗流满面的唱。“天门啦……角回啦……！人和穿堂空在那里啦……！阿Q的铜钱拿过来……！”</p><button type="button" class="blk-trigger" data-trigger="B16" title="对 B16 伴读">✦</button></div><div class="reader-block" id="blk-B17" data-block="B17" data-kind="paragraph"><p>“穿堂一百——一百五十！”</p><button type="button" class="blk-trigger" data-trigger="B17" title="对 B17 伴读">✦</button></div><div class="reader-block" id="blk-B18" data-block="B18" data-kind="paragraph"><p>阿Q的钱便在这样的歌吟之下，渐渐的输入别个汗流满面的人物的腰间。他终于只好挤出堆外，站在后面看，替别人着急，一直到散场，然后恋恋的回到土谷祠，第二天，肿着眼楮去工作。</p><button type="button" class="blk-trigger" data-trigger="B18" title="对 B18 伴读">✦</button></div><div class="reader-block" id="blk-B19" data-block="B19" data-kind="paragraph"><p>但真所谓“塞翁失马安知非福”罢，阿Q不幸而赢了一回，他倒几乎失败了。</p><button type="button" class="blk-trigger" data-trigger="B19" title="对 B19 伴读">✦</button></div><div class="reader-block" id="blk-B20" data-block="B20" data-kind="paragraph"><p>这是未庄赛神的晚上。这晚上照例有一台戏，戏台左近，也照例有许多的赌摊。做戏的锣鼓，在阿Q耳朵里仿佛在十里之外；他只听得桩家的歌唱了。他赢而又赢，铜钱变成角洋，角洋变成大洋，大洋又成了叠。他兴高采烈得非常：“天门两块！”</p><button type="button" class="blk-trigger" data-trigger="B20" title="对 B20 伴读">✦</button></div><div class="reader-block" id="blk-B21" data-block="B21" data-kind="paragraph"><p>他不知道谁和谁为什么打起架来了。骂声打声脚步声，昏头昏脑的一大阵，他才爬起来，赌摊不见了，人们也不见了，身上有几处很似乎有些痛，似乎也挨了几拳几脚似的，几个人诧异的对他看。他如有所失的走进土谷祠，定一定神，知道他的一堆洋钱不见了。赶赛会的赌摊多不是本村人，还到那里去寻根柢呢？</p><button type="button" class="blk-trigger" data-trigger="B21" title="对 B21 伴读">✦</button></div><div class="reader-block" id="blk-B22" data-block="B22" data-kind="paragraph"><p>很白很亮的一堆洋钱！而且是他的——现在不见了！说是算被儿子拿去了罢，总还是忽忽不乐；说自己是虫豸罢，也还是忽忽不乐：他这回才有些感到失败的苦痛了。</p><button type="button" class="blk-trigger" data-trigger="B22" title="对 B22 伴读">✦</button></div><div class="reader-block" id="blk-B23" data-block="B23" data-kind="paragraph"><p>但他立刻转败为胜了。他擎起右手，用力的在自己脸上连打了两个嘴巴，热剌剌的有些痛；打完之后，便心平气和起来，似乎打的是自己，被打的是别一个自己，不久也就仿佛是自己打了别个一般，——虽然还有些热剌剌，——心满意足的得胜的躺下了。</p><button type="button" class="blk-trigger" data-trigger="B23" title="对 B23 伴读">✦</button></div><div class="reader-block" id="blk-B24" data-block="B24" data-kind="paragraph"><p>他睡着了。</p><button type="button" class="blk-trigger" data-trigger="B24" title="对 B24 伴读">✦</button></div></div></article><nav class="chapter-pager" id="chapter-pager" aria-label="章节翻页"><div class="ch-pager-grid"><a class="ch-pager-card prev" href="chapter-B1957-01.html"><span class="ch-pager-dir">← 上一章</span><strong>第一章 序</strong></a><a class="ch-pager-mid" href="book-B1957.html">全部章目（9）</a><a class="ch-pager-card next" href="chapter-B1957-03.html"><span class="ch-pager-dir">下一章 →</span><strong>第三章 续优胜记略</strong></a></div></nav></div></section><aside class="assist-drawer right-marginalia" id="assist-drawer" aria-label="朱批伴读"><div class="drawer-head"><div class="drawer-head-left"><span class="drawer-seal" aria-hidden="true">批</span><h3 id="drawer-title">伴读</h3></div><div class="drawer-head-actions"><button type="button" class="desk-ghost-btn" id="btn-pin" disabled="" title="将当前回答固定到对应段落下方">钉住到段落</button><button type="button" class="desk-icon-btn sm" id="btn-drawer-close" aria-label="收起抽屉" title="收起伴读（]）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div></div><div class="marg-deck"><div class="marg-scope-row"><div class="marg-tabs" role="tablist"><button type="button" id="tab-scope-chapter" data-scope-tab="chapter" class="active">全章 · 24段</button><button type="button" id="tab-scope-selection" data-scope-tab="selection" disabled="">选段精读</button></div><span class="scope-pill cache-legend" id="strip-scope-pill" title="实线带 ✓ 标记的工具已有全章缓存，点击立即可看；虚线框工具尚未缓存，点击将调用模型"><span class="cache-legend-mark" aria-hidden="true">✓</span><span>已缓存 0/5</span></span></div><div class="marg-tool-ribbon" id="wb-profile-strip"><div class="marg-ribbon-btns"><button type="button" class="marg-tool-btn is-uncached" data-run-blueprint="tension_curve" data-tool-key="diagram:tension_curve" data-cache-key="literature_diagram_tension_curve" aria-pressed="false" title="提炼 6–9 个关键戏剧节拍与情绪起伏 · 尚未生成全章缓存，点击调用模型"><span>叙事张力曲线</span></button><button type="button" class="marg-tool-btn is-uncached" data-run-blueprint="relation_graph" data-tool-key="diagram:relation_graph" data-cache-key="literature_diagram_relation_graph" aria-pressed="false" title="按阵营分群展示核心人物关系、不对称信息与变化 · 尚未生成全章缓存，点击调用模型"><span>人物与阵营图谱</span></button><button type="button" class="marg-tool-btn is-uncached" data-run-blueprint="spatial_route" data-tool-key="diagram:spatial_route" data-cache-key="literature_diagram_spatial_route" aria-pressed="false" title="自适应二维地点动线或封闭舞台调度图 · 尚未生成全章缓存，点击调用模型"><span>空间与舞台动线</span></button><button type="button" class="marg-tool-btn is-uncached" data-run-ext="narrative_clues" data-tool-key="ext:narrative_clues" data-cache-key="literature_narrative_clues_narrative_clues" aria-pressed="false" title="梳理视角切换、时间结构、草蛇灰线与信息差（严禁剧透） · 尚未生成全章缓存，点击调用模型"><span>叙事视角与伏笔线索</span></button><button type="button" class="marg-tool-btn is-uncached" data-run-ext="imagery" data-tool-key="ext:imagery" data-cache-key="literature_imagery_imagery" aria-pressed="false" title="分三区提纯核心意象、舞台潜台词与声景名句细读 · 尚未生成全章缓存，点击调用模型"><span>意象、潜台词与细读</span></button></div></div></div><div class="drawer-scope-bar" id="drawer-scope-bar" hidden=""></div><div class="drawer-body" id="drawer-body"><div class="marg-empty" id="drawer-empty"><div class="marg-empty-kicker">想象文学 · 随文伴读</div><p class="marg-empty-lead">在正文里划选任意句子，或点击段尾 <b>✦</b>，即可对局部精读、讲人话或拆解前提；未选段时，上方工具直接分析全章。</p><p class="marg-empty-goal">重沉浸与体验：把握叙事张力、人物阵营、舞台/空间动线、伏笔视角与细读意象</p><div class="marg-empty-actions"><button type="button" class="desk-primary-btn" id="btn-quick-first-bp">用「叙事张力曲线」总览全章 →</button></div></div><div class="drawer-quote" id="drawer-quote" hidden=""></div><div class="drawer-diagram" id="drawer-diagram"></div><div class="drawer-answer" id="drawer-answer"></div><div class="drawer-meta" id="drawer-meta"></div></div><div class="drawer-foot"><form class="drawer-ask" id="drawer-ask-form"><input id="drawer-ask-input" placeholder="对全章或所选段落提问…" aria-label="追问内容"><button type="submit" class="drawer-send-btn">追问</button></form></div></aside></div></div>
 </main>
 
-<div class="selection-bar" id="selection-bar" role="toolbar" aria-label="划词伴读工具"><button type="button" data-action="explain">讲人话举例</button><button type="button" data-action="translate">翻译原意</button><button type="button" data-action="diagram">图解此段</button><button type="button" data-action="critique">拆解前提</button><button type="button" data-action="ask">自由追问</button></div>
+<div class="desk-backdrop" id="desk-backdrop" hidden=""></div>
+<div class="selection-bar" id="selection-bar" role="toolbar" aria-label="划词伴读工具"><div class="selection-bar-row"><span class="selection-bar-lbl">细读</span><button type="button" data-action="explain">讲人话举例</button><button type="button" data-action="translate">翻译原意</button><button type="button" data-action="critique">拆解前提</button><button type="button" data-action="ask">自由追问</button><span class="selection-bar-sep" aria-hidden="true"></span><button type="button" data-action="search-related" title="在其他书中找相关内容，并按阈值选书回答">跨书找相关 ↗</button></div><div class="selection-bar-row selection-bar-sub"><span class="selection-bar-lbl">想象文学</span><button type="button" class="sel-bp" data-action="diagram" data-blueprint="tension_curve" title="提炼 6–9 个关键戏剧节拍与情绪起伏">叙事张力曲线</button><button type="button" class="sel-bp" data-action="diagram" data-blueprint="relation_graph" title="按阵营分群展示核心人物关系、不对称信息与变化">人物与阵营图谱</button><button type="button" class="sel-bp" data-action="diagram" data-blueprint="spatial_route" title="自适应二维地点动线或封闭舞台调度图">空间与舞台动线</button><button type="button" class="sel-ext" data-action="narrative_clues" title="梳理视角切换、时间结构、草蛇灰线与信息差（严禁剧透）">叙事视角与伏笔线索</button><button type="button" class="sel-ext" data-action="imagery" title="分三区提纯核心意象、舞台潜台词与声景名句细读">意象、潜台词与细读</button></div></div>
+<div class="fn-return-bar" id="fn-return-bar" hidden="" role="region" aria-label="注释返回条"></div>
+<div class="fn-tip-popover" id="fn-tip-popover" popover="auto" aria-label="注释提示"></div>
+
 
 
 
@@ -60,6 +101,27 @@
     clearTimeout(timer);
     timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
   }
+
+  function applyReadingTheme(choice) {
+    var root = document.documentElement;
+    var isNight = choice === 'night';
+    var isCold = choice === 'cold';
+    if (choice === 'night') {
+      var curNight = root.getAttribute('data-theme') === 'night';
+      isNight = !curNight;
+      isCold = root.classList.contains('cold');
+    }
+    if (!isNight) {
+      root.classList.toggle('cold', isCold);
+    }
+    if (document.body) document.body.classList.toggle('night', isNight);
+    var active = isNight ? 'night' : (isCold ? 'cold' : 'warm');
+    root.setAttribute('data-theme', active);
+    document.querySelectorAll('[data-theme-choice]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === active));
+    });
+  }
+
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('[data-dead]');
     if (a) {
@@ -67,41 +129,132 @@
       showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
       return;
     }
-    var btn = e.target.closest && e.target.closest('button');
-    if (!btn) return;
-    // 伴读页离线交互：知识地图 / 术语 / 旁批 / 抽屉 / 节点跳转
-    if (btn.id === 'btn-map' || btn.id === 'btn-terms') {
-      var drawer = document.getElementById('map-drawer');
-      if (drawer) {
-        var on = btn.getAttribute('aria-pressed') === 'true';
-        btn.setAttribute('aria-pressed', String(!on));
-        var mapOn = document.getElementById('btn-map')?.getAttribute('aria-pressed') === 'true';
-        var termOn = document.getElementById('btn-terms')?.getAttribute('aria-pressed') === 'true';
-        drawer.hidden = !(mapOn || termOn);
-        var secs = drawer.querySelector('.map-sections');
-        var terms = drawer.querySelector('.term-pills');
-        if (secs) secs.style.display = mapOn ? '' : 'none';
-        if (terms) terms.style.display = termOn ? '' : 'none';
+
+    // 操作台左侧导航拦截（仅导出总览视图）
+    var opsNav = e.target.closest && e.target.closest('#nav a');
+    if (opsNav) {
+      e.preventDefault();
+      if (opsNav.getAttribute('href') !== '#overview') {
+        showToast('静态样例 · 仅导出操作台总览视图');
       }
       return;
     }
+
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+
+    // 伴读页三色纸张主题切换（暖纸 / 冷纸 / 夜读）
+    if (btn.hasAttribute('data-theme-choice')) {
+      applyReadingTheme(btn.getAttribute('data-theme-choice'));
+      return;
+    }
+
+    // 检索页 / 操作台页 纸昼 / 墨夜切换
+    if (btn.id === 'theme-toggle') {
+      var doc = document.documentElement;
+      if (doc.hasAttribute('data-theme') && doc.getAttribute('data-theme') === 'night') {
+        doc.setAttribute('data-theme', 'light');
+        var m1 = document.querySelector('meta[name="color-scheme"]');
+        if (m1) m1.setAttribute('content', 'light');
+      } else if (document.getElementById('nav')) {
+        doc.setAttribute('data-theme', 'night');
+        var m2 = document.querySelector('meta[name="color-scheme"]');
+        if (m2) m2.setAttribute('content', 'dark');
+      } else {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          var isDark = meta.content === 'dark';
+          meta.content = isDark ? 'light' : 'dark';
+        }
+      }
+      return;
+    }
+
+    // 伴读页：左栏书脊展开/收起
+    if (btn.id === 'btn-spine') {
+      var grid = document.getElementById('wb-grid');
+      if (grid) {
+        var hide = grid.classList.toggle('hide-spine');
+        btn.setAttribute('aria-pressed', String(!hide));
+      }
+      return;
+    }
+
+    // 伴读页：书脊 tab 切换（知识地图 / 核心术语 / 全书目录）
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms' || btn.id === 'btn-toc') {
+      var bMap = document.getElementById('btn-map');
+      var bTerms = document.getElementById('btn-terms');
+      var bToc = document.getElementById('btn-toc');
+      var mapBox = document.getElementById('map-drawer');
+      var tocBox = document.getElementById('toc-drawer');
+      var tab = btn.id === 'btn-toc' ? 'toc' : (btn.id === 'btn-terms' ? 'terms' : 'map');
+      if (bMap) bMap.setAttribute('aria-pressed', String(tab === 'map'));
+      if (bTerms) bTerms.setAttribute('aria-pressed', String(tab === 'terms'));
+      if (bToc) bToc.setAttribute('aria-pressed', String(tab === 'toc'));
+      if (tab === 'toc') {
+        if (mapBox) mapBox.hidden = true;
+        if (tocBox) tocBox.hidden = false;
+      } else {
+        if (tocBox) tocBox.hidden = true;
+        if (mapBox) {
+          mapBox.hidden = false;
+          var mapPane = document.getElementById('static-map-pane');
+          var termPane = document.getElementById('static-terms-pane');
+          if (mapPane && termPane) {
+            mapPane.hidden = tab !== 'map';
+            termPane.hidden = tab !== 'terms';
+          }
+        }
+      }
+      return;
+    }
+
+    // 伴读页：旁批显隐
     if (btn.id === 'btn-toggle-pins') {
       var on = btn.getAttribute('aria-pressed') === 'true';
       btn.setAttribute('aria-pressed', String(!on));
       document.body.classList.toggle('hide-pins', on);
       return;
     }
-    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-close') {
+
+    // 伴读页：右侧伴读抽屉展开/收起
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-top' || btn.id === 'btn-drawer-close' || btn.id === 'btn-drawer-reopen') {
       var dr = document.getElementById('assist-drawer');
-      var grid = document.getElementById('wb-grid');
-      if (dr && grid) {
-        var open = btn.id === 'btn-drawer' ? dr.hidden : false;
+      var grid2 = document.getElementById('wb-grid');
+      if (dr && grid2) {
+        var open = (btn.id === 'btn-drawer-close') ? false : (btn.id === 'btn-drawer-reopen' ? true : dr.hidden);
         dr.hidden = !open;
-        grid.classList.toggle('has-drawer', open);
-        document.getElementById('btn-drawer')?.setAttribute('aria-pressed', String(open));
+        grid2.classList.toggle('has-drawer', open);
+        var b1 = document.getElementById('btn-drawer');
+        var b2 = document.getElementById('btn-drawer-top');
+        var b3 = document.getElementById('btn-drawer-reopen');
+        if (b1) b1.setAttribute('aria-pressed', String(open));
+        if (b2) b2.setAttribute('aria-pressed', String(open));
+        if (b3) b3.hidden = open;
       }
       return;
     }
+
+    // 伴读页：切换已缓存的蓝图预览
+    if (btn.hasAttribute('data-run-blueprint')) {
+      var bpName = btn.getAttribute('data-run-blueprint');
+      var cachedPane = document.querySelector('#static-blueprints [data-static-bp="' + bpName + '"]');
+      var diag = document.getElementById('drawer-diagram');
+      var empty = document.getElementById('drawer-empty');
+      if (cachedPane && diag) {
+        diag.innerHTML = cachedPane.innerHTML;
+        if (empty) empty.hidden = true;
+        document.querySelectorAll('#wb-profile-strip .marg-tool-btn').forEach(function(b){
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        return;
+      }
+      showToast('静态样例 · 该蓝图未预缓存，在线生成需本地运行服务');
+      return;
+    }
+
+    // 伴读页：节点回跳正文
     if (btn.hasAttribute('data-jump')) {
       var bid = btn.getAttribute('data-jump');
       var el = bid && document.getElementById('blk-' + bid);
@@ -112,7 +265,8 @@
       }
       return;
     }
-    // 问书页离线交互：展开/收起 5 阶段条、折叠单行、原文抽屉开关
+
+    // 问书页：展开/收起 5 阶段条、折叠单行、左右栏 tab、原文抽屉开关
     if (btn.classList.contains('strip-bar')) {
       var st = document.getElementById('stages');
       if (st) {
@@ -126,14 +280,32 @@
       if (row) row.classList.toggle('is-open');
       return;
     }
-    if (btn.id === 'drawer-toggle') {
-      var dr = document.getElementById('drawer');
-      if (dr) dr.classList.toggle('is-collapsed');
+    if (btn.id === 'tab-current' || btn.id === 'tab-history') {
+      var isHist = btn.id === 'tab-history';
+      var tc = document.getElementById('tab-current');
+      var th = document.getElementById('tab-history');
+      var pc = document.getElementById('panel-current');
+      var ph = document.getElementById('panel-history');
+      if (tc) { tc.classList.toggle('is-on', !isHist); tc.setAttribute('aria-selected', String(!isHist)); }
+      if (th) { th.classList.toggle('is-on', isHist); th.setAttribute('aria-selected', String(isHist)); }
+      if (pc) { if (isHist) pc.setAttribute('hidden', 'until-found'); else pc.removeAttribute('hidden'); }
+      if (ph) { if (!isHist) ph.setAttribute('hidden', 'until-found'); else ph.removeAttribute('hidden'); }
       return;
     }
-    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .think-opt, [data-reanswer]')) {
+    if (btn.id === 'drawer-toggle') {
+      var dr2 = document.getElementById('drawer');
+      if (dr2) dr2.classList.toggle('is-collapsed');
+      return;
+    }
+
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .drawer-send-btn, [data-run-ext], #btn-pin, [data-reanswer], [data-bp-zoom], [data-bp-zoom-inline]')) {
       e.preventDefault();
       showToast('静态样例 · 在线模型调用需本地运行服务');
+      return;
+    }
+    if (btn.hasAttribute('data-act')) {
+      e.preventDefault();
+      showToast('静态样例 · 运维写操作需本地运行操作台');
     }
   }, true);
 })();

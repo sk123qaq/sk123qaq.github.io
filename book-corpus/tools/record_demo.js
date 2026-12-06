@@ -1,5 +1,5 @@
 // 录一遍新版 book-corpus 的真实操作：
-//   8773 统一入口 → 8771 正文伴读工作台（知识地图/术语/SVG图解/划词旁批）→ 8765 研究台（混合检索/SSE流式问书/引文回查）
+//   8773 统一入口 → 8771 朱批书案伴读（知识地图/术语/7×19防重叠蓝图/划词流式解释）→ 8765 研究台（混合检索/5阶段明细/SSE流式问书/引文回查）→ 8770 操作台 v2（总览/移动互联）
 //
 //   node book-corpus/tools/record_demo.js
 //   bash book-corpus/tools/make_video.sh
@@ -17,6 +17,7 @@ const SHOTS = path.join(__dirname, '..', 'shots');
 const HOME = 'http://127.0.0.1:8773/';
 const READING = 'http://127.0.0.1:8771';
 const DEMO = 'http://127.0.0.1:8765/';
+const OPS = 'http://127.0.0.1:8770/#overview';
 
 const VIEW = { width: 1920, height: 1080 };
 
@@ -153,29 +154,44 @@ async function recorder(browser, name, fn) {
   marks.title = await recorder(browser, 'card-title', async (page) => {
     await page.goto('file://' + path.join(__dirname, 'cards.html') + '?c=title');
     await page.waitForTimeout(260);
-    await sleep(4200);
+    await sleep(4000);
   });
 
   // ---------------------------------------------------------------- 统一入口 8773
   marks.home = await recorder(browser, 'home', async (page) => {
+    await page.route(HOME, async (route) => {
+      const resp = await route.fetch();
+      let body = await resp.text();
+      body = body.replace(
+        /<article class="slip">[\s\S]*?<\/article>/,
+        '<article class="slip"><div class="slip-head"><span>今日日课</span><span class="issue">第 012 期</span></div>' +
+          '<p class="kicker">《阿Q正传》 · 第三章 续优胜记略</p>' +
+          '<h2>打的既有名，被打的也就托庇有了名</h2>' +
+          '<blockquote class="quote">「他付过地保二百文酒钱，愤愤的躺下了，后来想：“现在的世界太不成话，儿子打老子……”」</blockquote>' +
+          '<p class="excerpt">每日一章由本地定时生成，点击可在伴读工作台直跳本章原文、展开知识地图与结构蓝图。</p>' +
+          '<a class="read" href="/go/daily" target="_blank" rel="noopener">读这一期 <span aria-hidden="true">→</span></a>' +
+          '<div class="slip-foot"><span>每日一章</span><span>本地私有</span></div></article>',
+      );
+      await route.fulfill({ response: resp, body });
+    });
     await page.goto(HOME, { waitUntil: 'load' });
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(900);
     await hoverTo(page, '.row[data-key="1"]');
-    await sleep(750);
+    await sleep(650);
     await hoverTo(page, '.row[data-key="2"]');
-    await sleep(750);
+    await sleep(650);
     await hoverTo(page, '.row[data-key="3"]');
-    await sleep(750);
+    await sleep(650);
     await hoverTo(page, '.admin');
-    await sleep(700);
+    await sleep(650);
   });
 
-  // ------------------------------------------ 书架 → 书页 → 正文伴读工作台 8771
+  // ------------------------------------------ 书架 → 书页 → 朱批书案伴读工作台 8771
   marks.browse = await recorder(browser, 'browse', async (page, m, t0) => {
     await page.goto(READING + '/', { waitUntil: 'networkidle' });
     // 过滤非职场展示书目，确保录屏书墙仅展示经典文学/社科/科幻/历史等书目
     await page.evaluate(async () => {
-      const badTitle = /BDSM|Erotic|Femdom|Sklavin|Crimson Kings|Fck|超害羞|高H|1V1/i;
+      const badTitle = /BDSM|Erotic|Femdom|Sklavin|Crimson Kings|Fck|Domineering|超害羞|高H|1V1/i;
       const badSubj = /两性与情色|图册与写真|漫画与画集/;
       const res = await fetch('/api/shelf').then((r) => r.json()).catch(() => ({ books: [] }));
       const hiddenUids = new Set(
@@ -192,43 +208,59 @@ async function recorder(browser, name, fn) {
         const uid = a ? a.getAttribute('href').split('/').pop() : '';
         if (hiddenUids.has(uid) || badTitle.test(tr.innerText) || badSubj.test(tr.innerText)) tr.remove();
       });
+      document.querySelectorAll('#filters button, #chips button').forEach((b) => {
+        if (badSubj.test(b.innerText)) b.remove();
+      });
     });
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(900);
     await still(page, '01-shelf');
 
     // 进入阿Q正传书页（B1957）
     await hoverTo(page, 'a.spine[href="/book/B1957"]');
-    await sleep(650);
+    await sleep(550);
     await page.mouse.down();
     await sleep(70);
     await page.mouse.up();
     await page.waitForURL(/\/book\/B1957/, { timeout: 15000 });
     await page.waitForSelector('.ch-row', { timeout: 15000 });
-    await page.waitForTimeout(1100);
+    await page.waitForTimeout(900);
 
     // 打开第三章《续优胜记略》：100% 原文直出
     await hoverTo(page, '.ch-row[href="/chapter/B1957/03"]');
-    await sleep(650);
+    await sleep(550);
     await page.mouse.down();
     await sleep(70);
     await page.mouse.up();
     await page.waitForURL(/\/chapter\/B1957\/03/, { timeout: 15000 });
     await page.waitForSelector('#btn-map', { timeout: 15000 });
-    await page.waitForTimeout(900);
+    await page.waitForSelector('#wb-profile-strip', { timeout: 15000 });
+    await page.waitForTimeout(800);
 
-    // 展开全章知识地图与核心术语
-    await clickAt(page, '#btn-map', 0, 500);
-    await clickAt(page, '#btn-terms', 0, 700);
+    // 确认展开左栏知识地图，并停顿展示新版朱批书案三分栏
+    await clickAt(page, '#btn-map', 0, 600);
     await still(page, '02-workbench-map');
+    await clickAt(page, '#btn-terms', 0, 700);
+    await clickAt(page, '#btn-map', 0, 450);
 
-    // 点击地图节点跳转到 B03，展示已钉住的 B02「拆解前提」与 B16 纯 SVG 关系图
-    await clickAt(page, '.map-node[data-jump="B03"]', 0, 1200);
-    await hoverTo(page, '#blk-B16 .assist-svg');
-    await sleep(1400);
-    await still(page, '03-workbench-svg');
+    // 先点右栏「叙事张力曲线」展示内联 SVG 曲线
+    await clickAt(page, '#wb-profile-strip [data-run-blueprint="tension_curve"]', 0, 750);
+    await page.waitForSelector('#drawer-diagram svg, #drawer-diagram .bp-card', { timeout: 15000 });
+    await sleep(650);
+
+    // 再点「人物与阵营图谱」展示阵营卡片，并点「全览 ⤢」弹出宽屏 SVG 图谱
+    await clickAt(page, '#wb-profile-strip [data-run-blueprint="relation_graph"]', 0, 700);
+    await page.waitForSelector('#drawer-diagram [data-bp-zoom]', { timeout: 15000 });
+    await clickAt(page, '#drawer-diagram [data-bp-zoom]', 0, 850);
+    await page.waitForSelector('#zoom-modal svg', { timeout: 15000 });
+    await sleep(950);
+    await still(page, '03-workbench-blueprint');
+    await clickAt(page, '#btn-zoom-close', 0, 450);
+
+    // 点击地图节点跳转到 B03
+    await clickAt(page, '#map-drawer [data-jump="B03"]', 0, 900);
 
     // 在 B03 点击段尾 ✦ 唤起随文工具条，并点击「讲人话举例」触发右侧伴读抽屉实时流式生成
-    await clickAt(page, '[data-trigger="B03"]', 0, 700);
+    await clickAt(page, '[data-trigger="B03"]', 0, 650);
     at(m, 'explainAt', t0);
     await clickAt(page, '#selection-bar [data-action="explain"]', 0, 0);
     const tExp = Date.now();
@@ -239,21 +271,21 @@ async function recorder(browser, name, fn) {
     }, null, { timeout: 120000 });
     at(m, 'explainDoneAt', t0);
     m.explainWall = (Date.now() - tExp) / 1000;
-    await sleep(2200);
+    await sleep(1800);
   });
 
-  // ---------------------------------------------------------------- 研究台 8765：混合检索 + SSE 流式问书 + 引文回查
+  // ---------------------------------------------------------------- 研究台 8765：混合检索 + 5 阶段链路 + SSE 流式问书 + 引文回查
   marks.ask = await recorder(browser, 'ask', async (page, m, t0) => {
     await page.goto(DEMO, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(800);
     const newBtn = await page.$('#new-session');
     if (newBtn && await newBtn.isVisible()) {
       await clickAt(page, '#new-session', 0, 400);
     }
     const q = '《阿Q正传》里，阿Q在未庄的「精神胜利法」具体有哪几种表现？';
     await clickAt(page, '#q', 0, 260);
-    await page.keyboard.type(q, { delay: 48 });
-    await sleep(450);
+    await page.keyboard.type(q, { delay: 45 });
+    await sleep(400);
     await clickAt(page, '#send', 0, 0);
     at(m, 'sendAt', t0);
 
@@ -264,27 +296,58 @@ async function recorder(browser, name, fn) {
     at(m, 'answerAt', t0);
     const meta = await page.evaluate(() => {
       const hit = document.body.innerText.match(/检索\s*([0-9.]+)\s*s\s*·\s*回答\s*([0-9.]+)\s*s/);
-      return hit ? { search: hit[1], answer: hit[2] } : { search: '', answer: '' };
+      const sid = new URL(location.href).searchParams.get('session') || '';
+      return { search: hit ? hit[1] : '', answer: hit ? hit[2] : '', sessionId: sid };
     });
     m.searchSec = meta.search;
     m.answerSec = meta.answer;
+    m.sessionId = meta.sessionId;
 
-    await sleep(1100);
-    // 展开 5 阶段检索进度条展示混合检索/打分/书卡耗时的真实明细
-    await clickAt(page, '.strip-bar', 0, 1400);
-    await clickAt(page, '.strip-bar', 0, 600);
-    // 滚一点回答区，确保右栏已高亮命中行
-    await wheel(page, 900, 700, 180, 3, 60);
     await sleep(900);
+    // 展开 5 阶段检索进度条展示混合检索/打分/书卡耗时的真实明细
+    await clickAt(page, '.strip-bar', 0, 1200);
+    await clickAt(page, '.strip-bar', 0, 500);
+    // 点击首条引文并在右栏确认逐行高亮回查
+    const firstCite = page.locator('[data-cite]').first();
+    if (await firstCite.count()) {
+      await clickAt(page, '[data-cite]', 0, 800);
+    }
+    await wheel(page, 900, 700, 160, 3, 60);
+    await sleep(700);
     await still(page, '04-qa-citation');
-    await sleep(1200);
+    await sleep(1000);
+  });
+
+  // ---------------------------------------------------------------- 操作台 v2 8770：总览 + 移动互联
+  marks.ops = await recorder(browser, 'ops', async (page) => {
+    await page.goto(OPS, { waitUntil: 'networkidle' });
+    await page.waitForSelector('.hero-card', { timeout: 15000 });
+    await page.waitForTimeout(1000);
+    await still(page, '05-ops-overview');
+    await hoverTo(page, '.track-board');
+    await sleep(800);
+    await clickAt(page, '#nav a[href="#mobile"]', 0, 1200);
+    // 过滤非职场展示书目并屏蔽真实局域网 Token / QR 明文预览
+    await page.evaluate(() => {
+      const badTitle = /BDSM|Erotic|Femdom|Sklavin|Crimson Kings|Fck|Domineering|超害羞|高H|1V1/i;
+      const badSubj = /两性与情色|图册与写真|漫画与画集/;
+      document.querySelectorAll('#view tr, #view li, #view .card-row').forEach((el) => {
+        if (badTitle.test(el.innerText || '') || badSubj.test(el.innerText || '')) el.remove();
+      });
+      document.querySelectorAll('.code, pre').forEach((el) => {
+        if (/token=|#t=/.test(el.textContent || '')) {
+          el.textContent = el.textContent.replace(/(token=|#t=)[^\s&]+/g, '$1••••••••');
+        }
+      });
+    });
+    await sleep(1300);
   });
 
   // ---------------------------------------------------------------- 片尾
   marks.outro = await recorder(browser, 'card-outro', async (page) => {
     await page.goto('file://' + path.join(__dirname, 'cards.html') + '?c=outro');
     await page.waitForTimeout(260);
-    await sleep(4200);
+    await sleep(4000);
   });
 
   await browser.close();

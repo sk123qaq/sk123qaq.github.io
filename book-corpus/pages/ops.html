@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4F1E8" id="meta-theme-color">
+
+<title>书库操作台</title>
+<link rel="stylesheet" href="assets/ops.css">
+<style>
+#dead-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);z-index:9999;
+  padding:10px 18px;border-radius:2px;background:#211e1a;color:#f3f0e7;font-size:13px;
+  letter-spacing:.04em;opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+#dead-toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head>
+<body>
+<a class="skip-link" href="#view">跳到主内容</a>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="主导航与工作区快捷入口">
+    <a class="brand" href="#overview">
+      <span class="brand-seal" aria-hidden="true">书</span>
+      <span class="brand-meta">
+        <span class="brand-title">书库操作台</span>
+        <span class="brand-sub">个人藏书工作区</span>
+      </span>
+    </a>
+    <nav class="side" id="nav" aria-label="功能分区"><a href="#overview" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span class="nav-label">总览</span></a><a href="#import" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg><span class="nav-label">新书入库</span></a><a href="#ledger" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg><span class="nav-label">书目与分类</span></a><a href="#split" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg><span class="nav-label">正文生产</span><span class="badge">41</span></a><a href="#maintain" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg><span class="nav-label">同步与维护</span></a><a href="#mobile" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.2"></rect><path d="M10 18h4"></path><path d="M15 6.5a3 3 0 0 1 0 4.2"></path><path d="M12.5 8.6h.01"></path></svg><span class="nav-label">移动互联</span></a><a href="#logs" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h10"></path></svg><span class="nav-label">任务与日志</span></a></nav>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <ul class="stats" id="stats" role="list"><li class="stat">藏书<b>1,905</b></li><li class="stat ok">可读<b>1,809</b></li><li class="stat warn">待转<b>41</b></li><li class="stat ok">索引<b>已同步</b></li></ul>
+        <div class="topbar-tools">
+          <span class="stamp" id="stats-stamp" title="统计于 2026-12-06 20:51:26（来自统一统计基准，与各应用同源）">统计于 <b id="stamp-time">20:51</b></span>
+          <span class="tool-divider" id="stamp-divider" aria-hidden="true"></span>
+          <button type="button" class="btn compact" id="btn-status-refresh" data-act="status-refresh" aria-label="刷新书库状态">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6"></path><path d="M13.5 2.5v2.6h-2.6"></path></svg>
+            <span>刷新</span>
+          </button>
+          <button type="button" class="btn ghost compact" id="theme-toggle" data-act="theme-toggle" aria-pressed="false" aria-label="切换墨夜主题">
+            <span class="icon-swap" id="theme-icon-swap" aria-hidden="true">
+              <svg class="icon-a" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7z"></path></svg>
+              <svg class="icon-b" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"></path></svg>
+            </span>
+            <span id="theme-label">墨夜</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"><div class="page-head">
+      <h1 id="main-heading">总览</h1>
+    </div>
+    <section class="hero-card section" aria-labelledby="hero-verdict">
+      <div class="hero-main">
+        <h2 class="verdict" id="hero-verdict">书库整体运转正常，有 2 项待关注</h2>
+        <dl class="hero-ledger cols-3"><div class="ledger-item">
+      <dt class="ledger-label">全文索引</dt>
+      <dd class="ledger-val">114,907 <span class="ledger-unit">/ 117,794 章</span></dd>
+      <dd class="ledger-sub">已滤除前后页与空章 2,887 章</dd>
+    </div><div class="ledger-item">
+      <dt class="ledger-label">政策存档</dt>
+      <dd class="ledger-val">54 <span class="ledger-unit">本</span></dd>
+      <dd class="ledger-sub">图册 54 · 非中英文 0（不转不删）</dd>
+    </div><div class="ledger-item">
+      <dt class="ledger-label">无正文绘本</dt>
+      <dd class="ledger-val">1 <span class="ledger-unit">本</span></dd>
+      <dd class="ledger-sub">已拆 0 章（无正文可检索）</dd>
+    </div></dl>
+      </div>
+      <div class="hero-meter">
+        <div class="meter-top">
+          <span class="meter-title">正文可读率</span>
+          <span class="meter-pct">95.0%</span>
+        </div>
+        <div class="meter-bar" role="img" aria-label="正文可读率 95.0%">
+          <div class="meter-seg meter-fill-ok" style="width:95.0%"></div>
+          <div class="meter-seg meter-fill-warn" style="width:2.2%"></div>
+          <div class="meter-seg meter-fill-arch" style="width:2.8%"></div>
+        </div>
+        <div class="meter-legend">
+          <span class="legend-item"><span class="swatch ok" aria-hidden="true"></span>已有正文 <span class="sub-num">95.0%</span></span>
+          <span class="legend-item"><span class="swatch warn" aria-hidden="true"></span>待转 <span class="sub-num">2.2%</span></span>
+          <span class="legend-item"><span class="swatch arch" aria-hidden="true"></span>政策存档 <span class="sub-num">2.8%</span></span>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="sec-pipeline">
+    <div class="section-head">
+      <h2 id="sec-pipeline">流水线六环节</h2>
+    </div>
+    <div class="track-board" data-linked-wired="1">
+      <div class="track-grid"><a class="track-stage" href="#import" data-stage="inbox">
+          <span class="track-watermark" aria-hidden="true">01</span>
+          <span class="pipe-cue" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8.5 3.5"></path><path d="M4.2 3.5H8.5v4.3"></path></svg></span>
+          <div class="track-rail" aria-hidden="true"><span class="track-node"></span></div>
+          <div class="track-title"><span class="track-step-num" aria-hidden="true">01</span>收书</div>
+          <span class="status ok">正常</span>
+        </a><a class="track-stage" href="#ledger" data-stage="ledger">
+          <span class="track-watermark" aria-hidden="true">02</span>
+          <span class="pipe-cue" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8.5 3.5"></path><path d="M4.2 3.5H8.5v4.3"></path></svg></span>
+          <div class="track-rail" aria-hidden="true"><span class="track-node"></span></div>
+          <div class="track-title"><span class="track-step-num" aria-hidden="true">02</span>入账</div>
+          <span class="status ok">正常</span>
+        </a><a class="track-stage" href="#maintain" data-stage="views">
+          <span class="track-watermark" aria-hidden="true">03</span>
+          <span class="pipe-cue" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8.5 3.5"></path><path d="M4.2 3.5H8.5v4.3"></path></svg></span>
+          <div class="track-rail" aria-hidden="true"><span class="track-node"></span></div>
+          <div class="track-title"><span class="track-step-num" aria-hidden="true">03</span>上架</div>
+          <span class="status ok">正常</span>
+        </a><a class="track-stage is-warn" href="#pdf" data-stage="split">
+          <span class="track-watermark" aria-hidden="true">04</span>
+          <span class="pipe-cue" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8.5 3.5"></path><path d="M4.2 3.5H8.5v4.3"></path></svg></span>
+          <div class="track-rail" aria-hidden="true"><span class="track-node"></span></div>
+          <div class="track-title"><span class="track-step-num" aria-hidden="true">04</span>正文生产</div>
+          <span class="status half">待转 41</span>
+        </a><a class="track-stage" href="#maintain" data-stage="index">
+          <span class="track-watermark" aria-hidden="true">05</span>
+          <span class="pipe-cue" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8.5 3.5"></path><path d="M4.2 3.5H8.5v4.3"></path></svg></span>
+          <div class="track-rail" aria-hidden="true"><span class="track-node"></span></div>
+          <div class="track-title"><span class="track-step-num" aria-hidden="true">05</span>可检索</div>
+          <span class="status ok">正常</span>
+        </a><a class="track-stage is-warn" href="#maintain" data-stage="audit">
+          <span class="track-watermark" aria-hidden="true">06</span>
+          <span class="pipe-cue" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8.5 3.5"></path><path d="M4.2 3.5H8.5v4.3"></path></svg></span>
+          <div class="track-rail" aria-hidden="true"><span class="track-node"></span></div>
+          <div class="track-title"><span class="track-step-num" aria-hidden="true">06</span>体检</div>
+          <span class="status half">1 条提醒</span>
+        </a></div>
+      <div class="track-alerts">
+        <a class="track-alert" href="#pdf" data-link-stage="split">
+          <span class="alert-dot" aria-hidden="true"></span>
+          <span><strong>待转 PDF 41 本</strong> · 政策存档书已自动跳过</span>
+          <span class="alert-act">去处理 →</span>
+        </a><a class="track-alert" href="#maintain" data-link-stage="audit">
+          <span class="alert-dot" aria-hidden="true"></span>
+          <span><strong>体检有 1 条提醒</strong> · 可在维护页查看明细</span>
+          <span class="alert-act">去查看 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+    <section aria-labelledby="sec-apps">
+    <div class="section-head">
+      <h2 id="sec-apps">书库应用入口</h2>
+      <button type="button" class="btn compact" data-act="services-refresh">刷新</button>
+    </div>
+    <div class="svc-bar"><div class="svc-item is-on">
+        <div class="svc-info">
+          <div class="svc-title-row">
+            <span class="svc-name">首页</span>
+            <span class="svc-state on"><span class="svc-dot on" aria-hidden="true"></span>运行中</span>
+          </div>
+          <div class="svc-sub">全库书架与统一入口</div>
+        </div>
+        <div class="svc-actions">
+          <a class="btn compact svc-open" href="home.html" target="_blank" rel="noopener">打开 ↗</a>
+        </div>
+      </div><div class="svc-item is-on">
+        <div class="svc-info">
+          <div class="svc-title-row">
+            <span class="svc-name">找一段</span>
+            <span class="svc-state on"><span class="svc-dot on" aria-hidden="true"></span>运行中</span>
+          </div>
+          <div class="svc-sub">自然语言检索与段落引用</div>
+        </div>
+        <div class="svc-actions">
+          <a class="btn compact svc-open" href="answer.html" target="_blank" rel="noopener">打开 ↗</a>
+        </div>
+      </div><div class="svc-item is-on">
+        <div class="svc-info">
+          <div class="svc-title-row">
+            <span class="svc-name">翻开书</span>
+            <span class="svc-state on"><span class="svc-dot on" aria-hidden="true"></span>运行中</span>
+          </div>
+          <div class="svc-sub">逐章正文阅读与批注</div>
+        </div>
+        <div class="svc-actions">
+          <a class="btn compact svc-open" href="shelf.html" target="_blank" rel="noopener">打开 ↗</a>
+        </div>
+      </div><div class="svc-item is-off">
+        <div class="svc-info">
+          <div class="svc-title-row">
+            <span class="svc-name">往期日课</span>
+            <span class="svc-state off"><span class="svc-dot off" aria-hidden="true"></span>未启动</span>
+          </div>
+          <div class="svc-sub">每日推荐一章只读版</div>
+        </div>
+        <div class="svc-actions">
+          <button type="button" class="btn compact svc-start" data-act="service-start" data-key="daily">▶ 启动</button>
+        </div>
+      </div><div class="svc-item is-off">
+        <div class="svc-info">
+          <div class="svc-title-row">
+            <span class="svc-name">移动网关</span>
+            <span class="svc-state off"><span class="svc-dot off" aria-hidden="true"></span>未启动</span>
+          </div>
+          <div class="svc-sub">伴读配对与手机传书</div>
+        </div>
+        <div class="svc-actions">
+          <button type="button" class="btn compact svc-start" data-act="service-start" data-key="mobile">▶ 启动</button>
+        </div>
+      </div></div>
+  </section></main>
+  </div>
+</div>
+<div id="modal"></div>
+<div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+
+
+<script>
+(function(){
+  var box = document.createElement('div');
+  box.id = 'dead-toast';
+  document.body.appendChild(box);
+  var timer = 0;
+  function showToast(msg) {
+    box.textContent = msg;
+    box.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ box.classList.remove('on'); }, 2200);
+  }
+
+  function applyReadingTheme(choice) {
+    var root = document.documentElement;
+    var isNight = choice === 'night';
+    var isCold = choice === 'cold';
+    if (choice === 'night') {
+      var curNight = root.getAttribute('data-theme') === 'night';
+      isNight = !curNight;
+      isCold = root.classList.contains('cold');
+    }
+    if (!isNight) {
+      root.classList.toggle('cold', isCold);
+    }
+    if (document.body) document.body.classList.toggle('night', isNight);
+    var active = isNight ? 'night' : (isCold ? 'cold' : 'warm');
+    root.setAttribute('data-theme', active);
+    document.querySelectorAll('[data-theme-choice]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === active));
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-dead]');
+    if (a) {
+      e.preventDefault();
+      showToast('静态样例 · ' + (a.getAttribute('data-dead') || '这一页') + '没有导出');
+      return;
+    }
+
+    // 操作台左侧导航拦截（仅导出总览视图）
+    var opsNav = e.target.closest && e.target.closest('#nav a');
+    if (opsNav) {
+      e.preventDefault();
+      if (opsNav.getAttribute('href') !== '#overview') {
+        showToast('静态样例 · 仅导出操作台总览视图');
+      }
+      return;
+    }
+
+    var btn = e.target.closest && e.target.closest('button');
+    if (!btn) return;
+
+    // 伴读页三色纸张主题切换（暖纸 / 冷纸 / 夜读）
+    if (btn.hasAttribute('data-theme-choice')) {
+      applyReadingTheme(btn.getAttribute('data-theme-choice'));
+      return;
+    }
+
+    // 检索页 / 操作台页 纸昼 / 墨夜切换
+    if (btn.id === 'theme-toggle') {
+      var doc = document.documentElement;
+      if (doc.hasAttribute('data-theme') && doc.getAttribute('data-theme') === 'night') {
+        doc.setAttribute('data-theme', 'light');
+        var m1 = document.querySelector('meta[name="color-scheme"]');
+        if (m1) m1.setAttribute('content', 'light');
+      } else if (document.getElementById('nav')) {
+        doc.setAttribute('data-theme', 'night');
+        var m2 = document.querySelector('meta[name="color-scheme"]');
+        if (m2) m2.setAttribute('content', 'dark');
+      } else {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          var isDark = meta.content === 'dark';
+          meta.content = isDark ? 'light' : 'dark';
+        }
+      }
+      return;
+    }
+
+    // 伴读页：左栏书脊展开/收起
+    if (btn.id === 'btn-spine') {
+      var grid = document.getElementById('wb-grid');
+      if (grid) {
+        var hide = grid.classList.toggle('hide-spine');
+        btn.setAttribute('aria-pressed', String(!hide));
+      }
+      return;
+    }
+
+    // 伴读页：书脊 tab 切换（知识地图 / 核心术语 / 全书目录）
+    if (btn.id === 'btn-map' || btn.id === 'btn-terms' || btn.id === 'btn-toc') {
+      var bMap = document.getElementById('btn-map');
+      var bTerms = document.getElementById('btn-terms');
+      var bToc = document.getElementById('btn-toc');
+      var mapBox = document.getElementById('map-drawer');
+      var tocBox = document.getElementById('toc-drawer');
+      var tab = btn.id === 'btn-toc' ? 'toc' : (btn.id === 'btn-terms' ? 'terms' : 'map');
+      if (bMap) bMap.setAttribute('aria-pressed', String(tab === 'map'));
+      if (bTerms) bTerms.setAttribute('aria-pressed', String(tab === 'terms'));
+      if (bToc) bToc.setAttribute('aria-pressed', String(tab === 'toc'));
+      if (tab === 'toc') {
+        if (mapBox) mapBox.hidden = true;
+        if (tocBox) tocBox.hidden = false;
+      } else {
+        if (tocBox) tocBox.hidden = true;
+        if (mapBox) {
+          mapBox.hidden = false;
+          var mapPane = document.getElementById('static-map-pane');
+          var termPane = document.getElementById('static-terms-pane');
+          if (mapPane && termPane) {
+            mapPane.hidden = tab !== 'map';
+            termPane.hidden = tab !== 'terms';
+          }
+        }
+      }
+      return;
+    }
+
+    // 伴读页：旁批显隐
+    if (btn.id === 'btn-toggle-pins') {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      document.body.classList.toggle('hide-pins', on);
+      return;
+    }
+
+    // 伴读页：右侧伴读抽屉展开/收起
+    if (btn.id === 'btn-drawer' || btn.id === 'btn-drawer-top' || btn.id === 'btn-drawer-close' || btn.id === 'btn-drawer-reopen') {
+      var dr = document.getElementById('assist-drawer');
+      var grid2 = document.getElementById('wb-grid');
+      if (dr && grid2) {
+        var open = (btn.id === 'btn-drawer-close') ? false : (btn.id === 'btn-drawer-reopen' ? true : dr.hidden);
+        dr.hidden = !open;
+        grid2.classList.toggle('has-drawer', open);
+        var b1 = document.getElementById('btn-drawer');
+        var b2 = document.getElementById('btn-drawer-top');
+        var b3 = document.getElementById('btn-drawer-reopen');
+        if (b1) b1.setAttribute('aria-pressed', String(open));
+        if (b2) b2.setAttribute('aria-pressed', String(open));
+        if (b3) b3.hidden = open;
+      }
+      return;
+    }
+
+    // 伴读页：切换已缓存的蓝图预览
+    if (btn.hasAttribute('data-run-blueprint')) {
+      var bpName = btn.getAttribute('data-run-blueprint');
+      var cachedPane = document.querySelector('#static-blueprints [data-static-bp="' + bpName + '"]');
+      var diag = document.getElementById('drawer-diagram');
+      var empty = document.getElementById('drawer-empty');
+      if (cachedPane && diag) {
+        diag.innerHTML = cachedPane.innerHTML;
+        if (empty) empty.hidden = true;
+        document.querySelectorAll('#wb-profile-strip .marg-tool-btn').forEach(function(b){
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        return;
+      }
+      showToast('静态样例 · 该蓝图未预缓存，在线生成需本地运行服务');
+      return;
+    }
+
+    // 伴读页：节点回跳正文
+    if (btn.hasAttribute('data-jump')) {
+      var bid = btn.getAttribute('data-jump');
+      var el = bid && document.getElementById('blk-' + bid);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash');
+        setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+      }
+      return;
+    }
+
+    // 问书页：展开/收起 5 阶段条、折叠单行、左右栏 tab、原文抽屉开关
+    if (btn.classList.contains('strip-bar')) {
+      var st = document.getElementById('stages');
+      if (st) {
+        var isOpen = st.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      }
+      return;
+    }
+    if (btn.classList.contains('stage-row-head')) {
+      var row = btn.closest('.stage-row');
+      if (row) row.classList.toggle('is-open');
+      return;
+    }
+    if (btn.id === 'tab-current' || btn.id === 'tab-history') {
+      var isHist = btn.id === 'tab-history';
+      var tc = document.getElementById('tab-current');
+      var th = document.getElementById('tab-history');
+      var pc = document.getElementById('panel-current');
+      var ph = document.getElementById('panel-history');
+      if (tc) { tc.classList.toggle('is-on', !isHist); tc.setAttribute('aria-selected', String(!isHist)); }
+      if (th) { th.classList.toggle('is-on', isHist); th.setAttribute('aria-selected', String(isHist)); }
+      if (pc) { if (isHist) pc.setAttribute('hidden', 'until-found'); else pc.removeAttribute('hidden'); }
+      if (ph) { if (!isHist) ph.setAttribute('hidden', 'until-found'); else ph.removeAttribute('hidden'); }
+      return;
+    }
+    if (btn.id === 'drawer-toggle') {
+      var dr2 = document.getElementById('drawer');
+      if (dr2) dr2.classList.toggle('is-collapsed');
+      return;
+    }
+
+    if (btn.matches('#send, #btn-gen-map, #btn-gen-map-force, .blk-trigger, .pin-del, #new-session, .drawer-send-btn, [data-run-ext], #btn-pin, [data-reanswer], [data-bp-zoom], [data-bp-zoom-inline]')) {
+      e.preventDefault();
+      showToast('静态样例 · 在线模型调用需本地运行服务');
+      return;
+    }
+    if (btn.hasAttribute('data-act')) {
+      e.preventDefault();
+      showToast('静态样例 · 运维写操作需本地运行操作台');
+    }
+  }, true);
+})();
+</script></body></html>
